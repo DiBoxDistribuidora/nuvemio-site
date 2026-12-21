@@ -1,3 +1,5 @@
+@font-face{font-family:Outfit;src:url(assets/fontes/outfit.woff2) format("woff2");font-weight:100 900;font-display:swap}
+@font-face{font-family:Inter;src:url(assets/fontes/inter.woff2) format("woff2");font-weight:100 900;font-display:swap}
 /* Guia do painel com a IO. oficial (Ficha oficial — IO., 20/12/2026) */
 .brand img{width:184px;height:47px}
 .brand span{display:none}
@@ -290,3 +292,36 @@ small{font-size:12px}
 .brand{padding-block:18px 15px!important}.sidebar footer{padding-block:14px}
 .zap .zap-topo .marca-texto,.workspace .marca-texto{all:unset;display:inline}.zap .zap-topo .marca-texto .marca,.workspace .marca-texto .marca{all:unset;color:#fe7f1d}
 .abas-fluxo{margin-bottom:14px}
+
+/* ===== Sistema de leitura =====
+   1. O que se clica: MAIÚSCULAS em negrito  2. O que se lê: escrita normal, 16px  3. Apoio: 14px, mais claro que antes */
+:root{--botao:700 13px/1.2 Inter,"Segoe UI",system-ui,sans-serif;--botao-espaco:.045em;--leitura:16px;--apoio:14px;--cor-leitura:#dbe4f5;--cor-apoio:#b9c8de}
+.nav-item>span:nth-child(2),.site-link,.button,#period button,.voz-btn,.cena-ver,.cena-ver b,.guia .controles button{font:var(--botao);letter-spacing:var(--botao-espaco);text-transform:uppercase}
+.caixa-normal{text-transform:none;letter-spacing:.02em}
+/* menu */
+.nav-item>span:nth-child(2){color:#e6edf8;white-space:nowrap}.nav-item{padding-block:11px}.nav-item.selected>span:nth-child(2){color:#fff}
+.menu-status{width:8px;height:8px;border-radius:50%;overflow:hidden;font-size:0;border:1.5px solid #8ea3bf;justify-self:end}
+.menu-status.on{background:#4fd1a1;border-color:#4fd1a1}
+/* botões: principal cheio, secundário com contorno */
+.site-link,.button,#period button{padding:11px 16px;border-radius:10px}
+.voz-btn{padding:9px 15px}.voz-btn .voz-icone,.cena-ver span{font-size:12px}
+.guia .controles button{font-size:12px;padding:6px 8px}
+.flow-node strong,.no-n8n strong{font-weight:700}
+:is(button,a,summary):focus-visible{outline:2px solid #ffb37a;outline-offset:2px}
+/* informação */
+.heading p,.equipe-pontos span,.persona span,.panel>p,.flow-details p,td,.module label{font-size:var(--leitura);line-height:1.55;color:var(--cor-leitura)}
+.equipe-resumo,.equipe-intro p{font-size:17px;line-height:1.6;color:var(--cor-leitura)}
+.metric p,.empty,.module small,.channel-grid p{font-size:var(--apoio);color:var(--cor-apoio)}
+.equipe-pontos strong{font-size:var(--leitura)}
+.flow-node .tag,.tag{line-height:1.35}
+@media(max-width:740px){.nav-item{padding-block:8px}.menu-status{display:none}.site-link,.button,#period button{padding:10px 12px}.cena-ver{padding:10px 15px}.equipe-resumo,.equipe-intro p{font-size:16px}.abas-fluxo .button{white-space:normal;text-align:left}}
+.sidebar nav#menu{grid-template-columns:minmax(0,1fr);padding-inline:10px}.nav-item{grid-template-columns:1.15rem minmax(0,1fr) auto;column-gap:8px}
+@media(max-width:740px){.sidebar nav#menu{grid-template-columns:none}}
+.guia .controles{flex-wrap:nowrap;padding-right:44px}
+
+/* família Nuvem: Outfit nos títulos, Inter no resto */
+:root,body,button,input{font-family:Inter,"Segoe UI",system-ui,sans-serif}
+.heading h1,.equipe-texto h2,.metric strong,.panel h2,.panel h3,.guia h2{font-family:Outfit,Inter,sans-serif}
+.heading h1{letter-spacing:-.025em}.metric strong{letter-spacing:-.02em}.equipe-texto h2 small{font-family:Inter,sans-serif}
+.guia h2{font-size:17px;font-weight:600}
+.equipe-pontos li{align-content:start}

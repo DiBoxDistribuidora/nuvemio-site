@@ -537,7 +537,7 @@ function render() {
     if (selected) button.setAttribute('aria-current','page');
     else button.removeAttribute('aria-current');
     const status = button.querySelector('.menu-status');
-    if (status) status.textContent = dashboard?.toggles[button.dataset.key] ? 'Ligado' : 'Desativado';
+    if (status) { const ligado = !!dashboard?.toggles[button.dataset.key]; status.textContent = ligado ? 'Ligado' : 'Desativado'; status.title = 'Módulo '+status.textContent.toLowerCase(); status.classList.toggle('on', ligado); }
   }
   content.replaceChildren();
   if (!dashboard) return;

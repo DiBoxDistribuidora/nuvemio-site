@@ -102,6 +102,8 @@ function ioIr(index, scroll){
   if (scroll) {
     const falta = ioAlvo.getBoundingClientRect().top - ioAltura() - 14;
     if (Math.abs(falta) > 20) scrollTo({ top: Math.max(0, scrollY + falta), behavior: ioCalmo ? 'auto' : 'smooth' });
+    // imagens que carregam no caminho empurram a página: confere a posição uma vez
+    const alvo = ioAlvo; setTimeout(()=>{ if (ioAlvo !== alvo || cenaAtual || !alvo.isConnected) return; const d = alvo.getBoundingClientRect().top - ioAltura() - 14; if (d > 40 && d < innerHeight * 1.5) scrollTo({ top: scrollY + d, behavior: ioCalmo ? 'auto' : 'smooth' }); }, 1100);
   }
   ioPosicionar(); setTimeout(ioPosicionar, scroll ? 450 : 30);
 }
@@ -188,5 +190,16 @@ function marcar(raiz){
     f.append(n.data.slice(i)); n.replaceWith(f);
   }
 }
-marcar(document.body);
-new MutationObserver(()=>marcar(document.body)).observe(document.querySelector('.workspace'), {childList:true, subtree:true});
+// Assinatura da família Nuvem nos títulos grandes: última letra e ponto em laranja, como nos logos e no slogan "a um Clique."
+function assinar(h){
+  const n = h.firstChild; if (!n || n.nodeType !== 3) return;
+  const t = n.data.trimEnd(); if (!/[a-zà-ú]$/i.test(t)) return;
+  const f = document.createElement('span'); f.className = 'marca-texto';
+  const k = t.endsWith('n8n') ? 0 : 1; // n8n é marca de terceiro: só o ponto fica laranja
+  f.append(t.slice(0, t.length-k), element('span', t.slice(t.length-k)+'.', 'marca')); n.replaceWith(f, ' ');
+}
+function identidade(){ marcar(document.body); document.querySelectorAll('#title,.equipe-texto h2').forEach(assinar); }
+identidade();
+new MutationObserver(identidade).observe(document.querySelector('.workspace'), {childList:true, subtree:true});
+// n8n é marca: continua em minúsculas mesmo dentro do menu em maiúsculas
+menu.querySelectorAll('.nav-item span:nth-child(2)').forEach(s=>{ if (s.textContent.endsWith('n8n')) { s.textContent = s.textContent.slice(0,-3); s.append(element('span','n8n','caixa-normal')); } });

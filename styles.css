@@ -1,3 +1,5 @@
+@font-face{font-family:Outfit;src:url(assets/fontes/outfit.woff2) format("woff2");font-weight:100 900;font-display:swap}
+@font-face{font-family:Inter;src:url(assets/fontes/inter.woff2) format("woff2");font-weight:100 900;font-display:swap}
 :root{--navy:#01183D;--deep:#0B2A5B;--orange:#FE7103;--ink:#01183D;--gray:#4A5568;--soft:#C9D3E3;--mist:#F5F7FA;--line:#E2E8F0;--bg:#FFFFFF;color-scheme:light}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 *{box-sizing:border-box;min-width:0}
@@ -46,3 +48,8 @@ a:focus-visible,.btn:focus-visible{outline:3px solid var(--orange);outline-offse
 @media(max-width:900px){.hgrid,.two{grid-template-columns:minmax(0,1fr);gap:40px}.art{max-width:380px}.grid,.steps,.princ{grid-template-columns:minmax(0,1fr)}.band{padding:72px 0}.hero{padding:64px 0 80px}}
 @media(max-width:600px){.menu{gap:18px}.menu a{font-size:15px}.logo{height:44px}}
 .legal ul,.legal ol{color:var(--gray);padding-left:1.3em;margin:0 0 1em}.legal li{margin-bottom:.4em}.legal a{color:var(--orange)}
+
+.marca{color:var(--orange)}
+.kick.casa{color:var(--ink)}
+.menu a{font:700 13px/1.2 Inter,sans-serif;letter-spacing:.045em;text-transform:uppercase}
+@media(max-width:600px){.bar{gap:4px 16px;padding-block:10px}.menu{gap:18px}.menu a{font-size:12px;letter-spacing:.02em;padding:6px 0}.logo{height:44px}}
