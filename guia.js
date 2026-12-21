@@ -36,6 +36,9 @@ loadExample();
 const lessons = [
   ['executiva','Como ler o painel','Comece pelo período no topo. Altere as datas e clique em Aplicar para filtrar as telas. Os exemplos estão em 18 de dezembro. Aqui você compara atendimento, mídia e pedidos pagos.'],
   ['executiva','Receita, retorno e tendência','Leia o faturamento junto com o investimento. O ROAS relaciona receita atribuída e gasto de mídia. Explore o gráfico e confira no fim da tela quando cada fonte informou dados.'],
+  ['equipe','Conheça a equipe de IA','Agora conheça quem trabalha na operação. Cada canal tem um personagem com ficha oficial, o mesmo em todo lugar. Começo pelo DIO., o diretor de IA: ele fala com o dono pelo WhatsApp e só age com o seu “ok”.'],
+  ['equipe','IO. · prazer, sou eu!','Essa sou eu, a IO.! Moro no painel, explico cada tela e aviso quando algo pede atenção. Repare na minha estrela: ela só pulsa quando há um alerta de verdade.'],
+  ['equipe','Personas do Comercial','No WhatsApp comercial, a atendente vende no número da própria empresa. A Dandara atende a Nuvem Go. e a Duda está em piloto numa distribuidora parceira. A sua empresa ganha a sua, com nome, voz e regras próprias.'],
   ['esteira','Workflow · siga um pedido','Esta é a Esteira de IA. Clique nos blocos para ler sua função e o último sinal. IO.ADS capta o contato, a Dandara atende e o IO.ORD prepara o pedido.'],
   ['esteira','Workflow · quem confirma cada etapa?','O Bling registra o pedido e o estoque. Em IO.GOV, Telegram trata aprovações e Supabase guarda os eventos. Consulte o status de cada bloco antes de interpretar a operação.', 'bling'],
   ['bastidores','IO.AGT // Dandara · Como a conversa entra','A operação nasceu de uma dificuldade do atacado: seguir a mesma venda entre anúncios, conversas, estoque e pagamento. Aqui você pode abrir os nós do n8n. A entrada do Chatwoot verifica a assinatura e separa a cotação autorizada do registro da mensagem.', 'entrada'],
@@ -52,8 +55,8 @@ const lessons = [
 ];
 
 // ===== IO. oficial: vai até o que está explicando, fala e muda de expressão =====
-const ioAlvos = ['#period','.panel.chart','.flow-map','.flow-details','.abas-fluxo','.mapa-janela','.mapa-janela','.mapa-janela','#content .metrics','#content .table-wrap','.channel-grid','#content .module','#content .metrics','#content .table-wrap','#content .table-wrap'];
-const ioHumor = ['feliz','neutra','processando','neutra','processando','processando','neutra','processando','alerta','neutra','feliz','piscadinha','feliz','neutra','alerta'];
+const ioAlvos = ['#period','.panel.chart','#eq-dio','#eq-io','#eq-comercial','.flow-map','.flow-details','.abas-fluxo','.mapa-janela','.mapa-janela','.mapa-janela','#content .metrics','#content .table-wrap','.channel-grid','#content .module','#content .metrics','#content .table-wrap','#content .table-wrap'];
+const ioHumor = ['feliz','neutra','feliz','piscadinha','feliz','processando','neutra','processando','processando','neutra','processando','alerta','neutra','feliz','piscadinha','feliz','neutra','alerta'];
 const ioEl = byId('io'), ioFoco = byId('io-foco'), balao = document.querySelector('.guia');
 const ioCalmo = matchMedia('(prefers-reduced-motion: reduce)').matches;
 let ioAlvo = null, ioDigita, ioX = null;

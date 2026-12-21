@@ -1,6 +1,7 @@
 const { sections, trafficSources, summarize } = (() => {
 const sections = [
   { key:'executiva', label:'Visão executiva', icon:'▦' },
+  { key:'equipe', label:'Equipe de IA', icon:'☺' },
   { key:'esteira', label:'Esteira de IA (Ao Vivo)', icon:'⤳' },
   { key:'bastidores', label:'Workflow técnico · n8n', icon:'⌘' },
   { key:'atendimento', label:'Central WhatsApp', icon:'◉' },
@@ -429,6 +430,7 @@ const pct = input=>input == null ? '—' : percent.format(input);
 const roas = input=>input == null ? '—' : number.format(Math.round(input*100)/100) + '×';
 const descriptions = {
   executiva:'Pedidos pagos, atendimento e sinais da operação.',
+  equipe:'DIO., IO. e as personas do Comercial: quem trabalha por você em cada canal.',
   esteira:'Da captação ao pedido pago, com os pontos de decisão e os sinais de cada integração.',
   atendimento:'Mensagens da caixa da empresa, fila e acesso ao atendimento humano.',
   trafego:'Google Ads, GA4 e Meta Ads com acompanhamento de vendas atribuídas.',
@@ -446,7 +448,7 @@ let disposeView;
 let chartDemo = false;
 const plannedChannels = new Map();
 document.body.dataset.tenant = id;
-document.title = tenant.name + ' | Nuvem IO.';
+document.title = 'Nuvem IO. | Inteligência Operacional';
 byId('account').textContent = tenant.name;
 byId('logo').src = 'assets/' + tenant.logo;
 byId('logo').alt = tenant.name;
@@ -549,6 +551,9 @@ function render() {
   switch (current) {
     case 'bastidores':
       mostrarBastidores(content);
+      break;
+    case 'equipe':
+      mostrarEquipe(content);
       break;
     case 'executiva': {
       metrics(['Faturamento pago',money(data.paidGross),tenant.erp],['Pedidos fechados',value(data.closed),tenant.erp],
