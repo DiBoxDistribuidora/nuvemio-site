@@ -17,7 +17,7 @@ const equipe = [
     ],
     zap:{titulo:'· Diretor de IA', avatar:'assets/equipe/dio-sorriso.jpg', rotulo:'Conversa ilustrativa · dados da ronda de 20/12', quem:'Dono da loja', quemEn:'Store owner', pt:'Diretor, como foi a semana? Me manda o relatório?', en:'DIO., introduce yourself to Meta!'},
     expressoes:[['analisando','Analisando números'],['sorriso','Sorriso padrão'],['pensativo','Pensativo'],['comemorando','Comemorando'],['piscadinha','Piscadinha']],
-    pasta:'dio', vozes:{pt:'assets/vozes/dio-pt.mp3', en:'assets/vozes/dio-en.mp3'}
+    pasta:'dio', vozes:{pt:'assets/vozes/dio-pt.mp3?v=2', en:'assets/vozes/dio-en.mp3?v=2'}, videos:{pt:'assets/videos/dio-pt.mp4'}
   },
   {
     id:'eq-io', canal:'App Nuvem IO.', nome:'IO.', cargo:'Assistente visual',
@@ -30,7 +30,7 @@ const equipe = [
       ['Relatórios e alertas','Resume a operação e aponta o que mudou desde a última visita.']
     ],
     expressoes:[['neutra','Neutra'],['feliz','Feliz'],['processando','Processando'],['alerta','Alerta'],['comemorando','Comemorando'],['piscadinha','Piscadinha']],
-    pasta:'io', vozes:{pt:'assets/vozes/io-pt.mp3', en:'assets/vozes/io-en.mp3'}
+    pasta:'io', vozes:{pt:'assets/vozes/io-pt.mp3?v=2', en:'assets/vozes/io-en.mp3?v=2'}
   },
   {
     id:'eq-comercial', canal:'WhatsApp comercial', nome:'Personas do Comercial', cargo:'Atendentes de IA',
