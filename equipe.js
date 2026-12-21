@@ -43,7 +43,7 @@ const equipe = [
     ],
     personas:[
       ['Dandara','Nuvem Go., atacado digital B2B','Cliente nº 1 · em operação','assets/equipe/dandara-sorrindo.jpg'],
-      ['Duda','Distribuidora parceira','Piloto','']
+      ['Duda','DiBox Distribuidora, atacado B2B','Cliente nº 2 · piloto','']
     ],
     expressoes:[['neutra','Neutra'],['sorrindo','Sorrindo'],['explicando','Explicando'],['surpresa','Surpresa positiva'],['piscando','Piscando'],['apontando','Apontando']],
     pasta:'dandara', legendaExpressoes:'Ficha oficial da Dandara · seis expressões de referência'
