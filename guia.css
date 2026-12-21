@@ -248,3 +248,28 @@ body{overflow-x:clip}
   .layout:not(.recolhido) .equipe-visual{width:min(320px,100%);justify-self:center}
 }
 .equipe-texto{min-width:0}
+
+/* balão discreto: menor, sem cabeçalho e com botões leves */
+.palco{padding-block:10px 12px}
+.io{width:108px}
+.guia{width:min(470px,100%);margin-left:142px;min-height:0;padding:11px 16px 9px;border-radius:20px;border-color:#fa853488;box-shadow:0 8px 22px #02081255}
+.guia[data-lado=direita]{margin-right:142px}
+.guia::before{width:14px;height:14px;left:-8px;top:calc(var(--bico,44px) - 7px);border-color:#fa853488}
+.guia[data-lado=direita]::before{right:-8px}
+.guia-top strong{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.guia-top span{position:absolute;right:16px;bottom:14px;font-size:.75rem}
+.guia h2{margin:0 0 2px;font-size:.95rem}
+.guia p{margin:0 0 5px;font-size:.84rem;line-height:1.42}
+.guia .controles{gap:4px;margin-left:-8px}
+.guia .controles button{min-height:0;padding:5px 8px;border:0;border-radius:8px;background:none;box-shadow:none;color:#b4c9dd;font-size:.8rem}
+.guia .controles button:hover{background:#ffffff14;color:#fff}
+.guia .controles #proximo{color:#ffb37a;font-weight:600}
+.guia .controles button:disabled{opacity:.4}
+@media(max-width:740px){
+  .palco{padding:7px 10px 8px}.io{width:58px}
+  .guia{width:100%;margin-left:72px;padding:9px 12px 6px;border-radius:16px}
+  .guia[data-lado=direita]{margin-right:72px;margin-left:0}
+  .guia h2{font-size:.9rem;margin:0 0 1px}.guia p{font-size:.8rem;line-height:1.36;margin-bottom:3px}
+  .guia-top span{right:12px;bottom:12px}
+  .guia .controles button{padding:7px 8px}
+}
