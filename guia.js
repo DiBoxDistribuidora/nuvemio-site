@@ -71,63 +71,34 @@ function ioFalar(texto){
   let i = 0; ioEl.classList.add('falando');
   ioDigita = setInterval(()=>{ i += 2; ja.textContent = texto.slice(0,i); falta.textContent = texto.slice(i); if (i >= texto.length) { clearInterval(ioDigita); p.textContent = texto; ioEl.classList.remove('falando'); } }, 24);
 }
-function ioSobrepoe(a, r){
-  if (!r) return 0;
-  const w = Math.max(0, Math.min(a.r, r.right + 10) - Math.max(a.l, r.left - 10));
-  const h = Math.max(0, Math.min(a.b, r.bottom + 10) - Math.max(a.t, r.top - 10));
-  return w * h;
-}
+// O balão é uma faixa no alto, com espaço próprio: nunca cobre o conteúdo. A IO. mora nele e dá um pulo até o que explica.
+balao.prepend(ioEl);
+let ioVisita = false, ioVolta;
+function ioAltura(){ const h = balao.offsetHeight + 20; document.documentElement.style.setProperty('--guia-h', h + 'px'); return h; }
 function ioPosicionar(){
-  const vw = innerWidth, vh = innerHeight, celular = vw <= 740;
-  const io = ioEl.offsetWidth || 132, ioH = io * 0.75;
+  const vh = innerHeight, topo = balao.getBoundingClientRect(), largura = ioEl.offsetWidth;
+  ioAltura();
   let r = ioAlvo && ioAlvo.isConnected ? ioAlvo.getBoundingClientRect() : null;
-  if (r && (r.bottom < 60 || r.top > vh - 40)) r = null;
-  if (r) { ioFoco.classList.add('on'); Object.assign(ioFoco.style,{left:(r.left-6)+'px',top:(r.top-6)+'px',width:(r.width+12)+'px',height:(Math.min(r.height,vh-r.top-10)+12)+'px'}); }
+  if (r && (r.bottom < topo.bottom + 20 || r.top > vh - 40)) r = null;
+  if (r) { const t = Math.max(r.top - 6, topo.bottom + 4); ioFoco.classList.add('on'); Object.assign(ioFoco.style,{left:(r.left-6)+'px',top:t+'px',width:(r.width+12)+'px',height:Math.max(0,Math.min(r.bottom+6,vh-4)-t)+'px'}); }
   else ioFoco.classList.remove('on');
-  if (celular) { ioEl.style.left = (vw - io - 16) + 'px'; ioEl.style.top = Math.max(70, balao.getBoundingClientRect().top - ioEl.offsetHeight + 4) + 'px'; return; }
-  const w = document.querySelector('.workspace').getBoundingClientRect();
-  const bw = balao.offsetWidth, bh = balao.offsetHeight, gap = 22;
-  const minX = w.left + 12, maxX = vw - bw - io * 0.45, minY = 84 + ioH, maxY = vh - bh - 14;
-  const cx = v => Math.min(Math.max(v, minX), maxX), cy = v => Math.min(Math.max(v, minY), maxY);
-  // posições candidatas do balão (a IO. fica em cima dele, no canto do lado do alvo)
-  const cands = [];
-  if (r) {
-    cands.push({x: r.right + gap, y: r.top + ioH * 0.6, lado: 'esquerda'});
-    cands.push({x: r.left - gap - bw, y: r.top + ioH * 0.6, lado: 'direita'});
-    cands.push({x: r.right - bw, y: r.bottom + gap + ioH, lado: 'direita'});
-    cands.push({x: r.left, y: r.bottom + gap + ioH, lado: 'esquerda'});
-    cands.push({x: r.right - bw, y: r.top - gap - bh, lado: 'direita'});
-    cands.push({x: maxX, y: maxY, lado: 'direita'});
-    cands.push({x: minX, y: maxY, lado: 'esquerda'});
-    cands.push({x: maxX, y: minY, lado: 'direita'});
-  } else cands.push({x: w.left + (w.width - bw) / 2, y: vh * 0.38, lado: 'esquerda'});
-  let melhor = null;
-  cands.forEach((c, k) => {
-    const x = cx(c.x), y = cy(c.y);
-    const caixa = {l: x - io * 0.35, r: x + bw + io * 0.35, t: y - ioH - 10, b: y + bh};
-    const nota = ioSobrepoe(caixa, r) * 10 + k * 400 + (r ? Math.hypot(x + bw/2 - (r.left + r.width/2), y - (r.top + r.height/2)) : 0);
-    if (!melhor || nota < melhor.nota) melhor = {x, y, lado: c.lado, nota};
-  });
-  const bx = melhor.x, by = melhor.y;
-  // IO. no canto de cima do balão, do lado voltado para o alvo
-  const x = Math.min(Math.max(melhor.lado === 'esquerda' ? bx - io * 0.32 : bx + bw - io * 0.68, w.left + 4), vw - io * 1.15);
-  const y = Math.max(64, by - ioH - 6);
+  let x = innerWidth <= 740 ? 8 : 16, y = innerWidth <= 740 ? 12 : Math.max(16, (balao.offsetHeight - ioEl.offsetHeight) / 2 + 6);
+  if (ioVisita && r) { x = Math.min(r.right, innerWidth - 24) - largura * 0.9 - topo.left; y = Math.max(r.top, topo.bottom) - topo.top - largura * 0.25; }
   if (ioX !== null && Math.abs(ioX - x) > 40 && !ioCalmo) { ioEl.style.setProperty('--inclina', (x > ioX ? 8 : -8) + 'deg'); ioEl.style.setProperty('--deriva', (x > ioX ? -22 : 22) + 'px'); ioEl.classList.add('voando'); clearTimeout(ioEl._t); ioEl._t = setTimeout(()=>ioEl.classList.remove('voando'), 900); }
-  ioX = x;
-  ioEl.style.left = x + 'px'; ioEl.style.top = y + 'px';
-  balao.dataset.lado = 'cima'; balao.style.left = bx + 'px'; balao.style.top = by + 'px';
+  ioX = x; ioEl.style.left = x + 'px'; ioEl.style.top = y + 'px';
 }
 function ioIr(index, scroll){
   ioHumorSet(ioHumor[index] || 'neutra');
   ioAlvo = document.querySelector(ioAlvos[index]) || byId('content');
   if (scroll) {
-    const r = ioAlvo.getBoundingClientRect();
-    const alvoTopo = (r.height > innerHeight * 0.5 && innerWidth > 740) ? Math.min(400, innerHeight * 0.45) : 140;
-    if (Math.abs(r.top - alvoTopo) > 40) scrollTo({ top: Math.max(0, scrollY + r.top - alvoTopo), behavior: ioCalmo ? 'auto' : 'smooth' });
+    const falta = ioAlvo.getBoundingClientRect().top - ioAltura() - 14;
+    if (Math.abs(falta) > 20) scrollTo({ top: Math.max(0, scrollY + falta), behavior: ioCalmo ? 'auto' : 'smooth' });
   }
+  clearTimeout(ioVolta); ioVisita = false;
+  if (scroll && !ioCalmo && innerWidth > 740) { setTimeout(()=>{ ioVisita = true; ioPosicionar(); }, 500); ioVolta = setTimeout(()=>{ ioVisita = false; ioPosicionar(); }, 2600); }
   setTimeout(ioPosicionar, scroll ? 450 : 30);
 }
-function ioFim(){ ioAlvo = null; ioHumorSet('comemorando'); ioPosicionar(); }
+function ioFim(){ ioAlvo = null; ioVisita = false; clearTimeout(ioVolta); ioHumorSet('comemorando'); ioPosicionar(); }
 let ioRaf; addEventListener('scroll', ()=>{ cancelAnimationFrame(ioRaf); ioRaf = requestAnimationFrame(ioPosicionar); }, {passive:true});
 addEventListener('resize', ioPosicionar);
 setInterval(()=>{ if (ioCalmo || /processando|comemorando/.test(ioEl.className)) return; ioEl.classList.add('piscando'); setTimeout(()=>ioEl.classList.remove('piscando'),140); }, 3800);

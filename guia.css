@@ -3,9 +3,9 @@
 .brand span{display:none}
 
 /* Balão de fala */
-.guia{position:fixed;z-index:31;left:0;top:0;width:min(380px,calc(100vw - 32px));box-sizing:border-box;padding:16px 18px 14px;background:#101d31f2;color:#eff5ff;border:1px solid #fa8534;border-radius:16px;box-shadow:0 18px 48px #020812aa,0 0 0 1px #ffffff10 inset;backdrop-filter:blur(14px);transition:left .9s cubic-bezier(.45,.05,.25,1),top .9s cubic-bezier(.45,.05,.25,1),opacity .3s}
-.guia::before{content:"";position:absolute;width:14px;height:14px;background:#101d31;border:1px solid #fa8534;transform:rotate(45deg);top:var(--seta-y,28px)}
-.guia[data-lado=cima]::before{display:none}
+.guia{position:sticky;order:1;z-index:31;top:10px;margin:12px clamp(12px,3vw,48px) 0;min-height:104px;box-sizing:border-box;padding:12px 18px 12px 142px;background:#101d31f7;color:#eff5ff;border:1px solid #fa8534;border-radius:16px;box-shadow:0 14px 34px #02081288,0 0 0 1px #ffffff10 inset;backdrop-filter:blur(14px);transition:opacity .3s}
+.workspace{display:flex;flex-direction:column}.workspace>main{order:2;width:100%;min-width:0;box-sizing:border-box;margin:0 auto}
+.equipe-card{scroll-margin-top:var(--guia-h,150px)}
 .guia p .falta{visibility:hidden}
 .guia-top,.controles{display:flex;align-items:center;gap:.55rem;flex-wrap:wrap}
 .guia-top strong{font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;color:#ffbd87}
@@ -22,7 +22,7 @@
 #io-foco.on{opacity:1}
 
 /* A IO. */
-.io{position:fixed;z-index:30;left:0;top:0;width:132px;pointer-events:none;transition:left .9s cubic-bezier(.45,.05,.25,1),top .9s cubic-bezier(.45,.05,.25,1)}
+.io{position:absolute;z-index:30;left:0;top:0;width:104px;pointer-events:none;transition:left .9s cubic-bezier(.45,.05,.25,1),top .9s cubic-bezier(.45,.05,.25,1)}
 .io-flutua{position:relative;animation:io-flutua 3.2s ease-in-out infinite;transition:transform .5s}
 .io.voando .io-flutua{transform:rotate(var(--inclina,0deg)) scale(.96)}
 .io-corpo{display:block;width:100%;height:auto;filter:drop-shadow(0 8px 14px #02081266)}
@@ -73,9 +73,10 @@
 
 /* Celular: IO. no canto e balão embaixo */
 @media(max-width:740px){
-  .io{width:84px}
-  .guia{left:12px!important;right:12px;top:auto!important;bottom:12px;width:auto;max-height:44vh;overflow:auto;font-size:.9rem;padding-top:14px}
-  .guia::before{display:none}
+  .io{width:58px}
+  .guia{top:6px;margin:8px 10px 0;min-height:0;padding:10px 12px 10px 78px;font-size:.86rem}
+  .guia h2{font-size:.98rem;margin:3px 0 2px}.guia p{font-size:.84rem;line-height:1.38;margin-bottom:8px}
+  .guia .controles button{padding:5px 11px;font-size:.8rem}
   .guia p{min-height:0}
   .controles a{margin-left:0}
 }
