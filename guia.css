@@ -325,3 +325,11 @@ small{font-size:12px}
 .heading h1{letter-spacing:-.025em}.metric strong{letter-spacing:-.02em}.equipe-texto h2 small{font-family:Inter,sans-serif}
 .guia h2{font-size:17px;font-weight:600}
 .equipe-pontos li{align-content:start}
+
+/* moldura passeando pelos itens, com a estrela da IO. no canto */
+#io-foco.passeando{transition:left .55s cubic-bezier(.45,.05,.25,1),top .55s cubic-bezier(.45,.05,.25,1),width .55s,height .55s,opacity .4s}
+@media(prefers-reduced-motion:reduce){#io-foco.passeando{transition:none}}
+/* voo livre: posição e inclinação vêm do guia.js */
+#io{position:fixed;left:0;top:0;transition:none;will-change:transform;transform-origin:50% 43%}
+.io-rastro-livre{position:fixed;z-index:29}
+.guia::before{transition:opacity .25s}.guia.sozinho::before{opacity:0}
