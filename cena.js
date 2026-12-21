@@ -161,7 +161,7 @@ const cenaCalma = matchMedia('(prefers-reduced-motion: reduce)').matches;
 function criarRosto(chave, img){
   const r = rostos[chave]; if (!r) return null;
   const cv = document.createElement('canvas'); cv.className = 'rosto';
-  const k = Math.min(2, Math.max(1, 900 / r.tam[1])); cv.width = Math.round(r.tam[0]*k); cv.height = Math.round(r.tam[1]*k);
+  const k = 640 / r.tam[1]; cv.width = Math.round(r.tam[0]*k); cv.height = Math.round(r.tam[1]*k);
   const gl = cv.getContext('webgl',{antialias:false,preserveDrawingBuffer:true}); if (!gl) return null;
   const sh = (tipo,src)=>{ const s = gl.createShader(tipo); gl.shaderSource(s,src); gl.compileShader(s); return s; };
   const pr = gl.createProgram(); gl.attachShader(pr,sh(gl.VERTEX_SHADER,rostoVS)); gl.attachShader(pr,sh(gl.FRAGMENT_SHADER,rostoFS)); gl.linkProgram(pr);
@@ -174,7 +174,7 @@ function criarRosto(chave, img){
   for (const n of ['meia','sag','ang','queixo','dentes']) gl.uniform1f(u(n),r[n]);
   gl.uniform4f(u('o1'),...r.olhos[0]); gl.uniform4f(u('o2'),...r.olhos[1]); gl.uniform3f(u('pele'),...r.pele);
   const L = {abre:u('abre'),gira:u('gira'),resp:u('resp'),pisca:u('pisca'),mov:u('mov')};
-  let pronto = false, visivel = true, abre = 0, ener = 0, viva = 0, prox = 2, t0 = performance.now(), ant = 0;
+  let ultimoQuadro = 0, pronto = false, visivel = true, abre = 0, ener = 0, viva = 0, prox = 2, t0 = performance.now(), ant = 0;
   const subir = ()=>{ gl.bindTexture(gl.TEXTURE_2D,gl.createTexture()); gl.texImage2D(gl.TEXTURE_2D,0,gl.RGB,gl.RGB,gl.UNSIGNED_BYTE,img);
     for (const [k2,v2] of [[gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE],[gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE],[gl.TEXTURE_MIN_FILTER,gl.LINEAR],[gl.TEXTURE_MAG_FILTER,gl.LINEAR]]) gl.texParameteri(gl.TEXTURE_2D,k2,v2);
     pronto = true; desenhar(0,0); cv.classList.add('pronto'); };
@@ -196,7 +196,7 @@ function criarRosto(chave, img){
   (function laco(agora){
     if (!cv.isConnected && ant) return; // a página mudou de módulo
     if (cv.isConnected) ant = 1;
-    if (pronto && visivel) desenhar((agora-t0)/1000, cenaAtual && cenaAtual.rosto === api ? cenaAtual.nivel() : 0);
+    if (pronto && visivel && agora - ultimoQuadro > 41 && !(cenaAtual && (cenaAtual.temVideo || cenaAtual.rosto !== api)) && !document.hidden) { ultimoQuadro = agora; desenhar((agora-t0)/1000, cenaAtual && cenaAtual.rosto === api ? cenaAtual.nivel() : 0); }
     requestAnimationFrame(laco);
   })(t0);
   if (img.complete && img.naturalWidth) subir(); else img.addEventListener('load',subir,{once:true});
@@ -248,6 +248,8 @@ let cenaAtual = null;
 function pararCena(){ const c = cenaAtual; cenaAtual = null; if (c) c.fim(); document.body.classList.remove('em-cena'); }
 function pausarTour(){ if (typeof playing !== 'undefined' && playing){ playing = false; clearTimeout(timer); byId('pausa').textContent = 'Retomar'; } }
 
+const midias = new Map();
+function priorizar(a){ for (const [m,solta] of [...midias]) if (m !== a && m.isConnected === false && !(m.buffered.length && m.buffered.end(m.buffered.length-1) >= (m.duration||1e9)-.3)) solta(); }
 function montarCena(p, visual, chave){
   const nome = p.nomeVoz || p.nome;
   let rosto = null, io = null;
@@ -274,26 +276,54 @@ function montarCena(p, visual, chave){
     chat.montar('pt');
   }
   const botoes = {};
+  const barra = element('div',null,'cena-barra'); barra.append(element('i')); visual.append(barra);
+  const guardados = {};
+  function midia(lang){
+    if (guardados[lang]) return guardados[lang];
+    const v = p.videos && p.videos[lang], a = v ? document.createElement('video') : new Audio();
+    a.preload = 'auto'; a.src = v || p.vozes[lang]; if (v) { a.playsInline = true; a.className = 'cena-video'; }
+    a.load(); midias.set(a, ()=>{ delete guardados[lang]; midias.delete(a); a.removeAttribute('src'); a.load(); }); return guardados[lang] = a;
+  }
+  const vigia = new IntersectionObserver(e=>{ if (!e[0].isIntersecting) return; vigia.disconnect(); if (navigator.connection && navigator.connection.saveData) return; midia('pt'); setTimeout(()=>{ if (!cenaAtual) midia('en'); },2500); },{threshold:.25});
+  vigia.observe(visual);
   function tocar(lang){
     const repetido = cenaAtual && cenaAtual.p === p && cenaAtual.lang === lang; pararCena(); if (repetido) return;
     pausarTour(); document.body.classList.add('em-cena');
-    const f = falas[chave+'-'+lang], temVideo = p.videos && p.videos[lang], a = temVideo ? document.createElement('video') : new Audio(p.vozes[lang]), espera = [];
-    if (temVideo){ a.src = p.videos[lang]; a.playsInline = true; a.preload = 'auto'; a.className = 'cena-video'; visual.insertBefore(a, legenda); } let raf = 0, ultima = -1;
+    const f = falas[chave+'-'+lang], temVideo = p.videos && p.videos[lang], a = midia(lang), espera = [], sinal = new AbortController(), ouvir = {signal:sinal.signal};
+    if (temVideo) visual.insertBefore(a, legenda);
+    if (a.error) a.load();
+    priorizar(a); let raf = 0, ultima = -1;
     // libera o som no toque (iPhone) e só fala depois da pergunta
     a.muted = true; const lib = a.play(); if (lib) lib.then(()=>{ if (!cena.falando){ a.pause(); a.currentTime = 0; } }).catch(()=>{});
-    const cena = cenaAtual = {p,lang,rosto,falando:false,
+    const cena = cenaAtual = {p,lang,rosto,temVideo:!!temVideo,falando:false,
       nivel(){ const x = a.currentTime*20, i = Math.floor(x), v = k => parseInt(f.env[k]||'0',36)/35; return v(i)+(v(i+1)-v(i))*(x-i); },
-      fim(){ espera.forEach(clearTimeout); cancelAnimationFrame(raf); cena.falando=false; a.pause(); if (temVideo) a.remove(); ver.hidden=false; legenda.textContent=''; visual.classList.remove('falando');
+      fim(){ espera.forEach(clearTimeout); cancelAnimationFrame(raf); cena.falando=false; sinal.abort(); a.pause(); if (a.readyState && a.currentTime) a.currentTime = 0; if (temVideo) { a.classList.remove('on'); a.remove(); } visual.classList.remove('carregando'); ver.hidden=false; legenda.textContent=''; visual.classList.remove('falando');
         if (botoes[lang]) botoes[lang].classList.remove('tocando');
         if (chat){ status.textContent='online'; balao.eu.el.classList.remove('oculto'); balao.ele.el.classList.remove('oculto'); balao.eu.ativo(false); balao.ele.ativo(false); balao.eu.progresso(0); balao.ele.progresso(0); }
         if (io){ io.className='io io-cena feliz'; pousar(io); aviso.classList.remove('on'); } } };
     const dep = (ms,fn)=>espera.push(setTimeout(()=>{ if (cenaAtual === cena) fn(); },ms));
-    ver.hidden = true; if (botoes[lang]) botoes[lang].classList.add('tocando');
+    ver.hidden = true; visual.classList.add('carregando'); if (botoes[lang]) botoes[lang].classList.add('tocando');
+    // a barra enche enquanto o vídeo chega; a fala começa assim que houver vídeo suficiente
+    const progresso = ()=>{ let q = 0; try { q = a.buffered.length ? a.buffered.end(a.buffered.length-1)/(a.duration||f.dur) : 0; } catch {} barra.firstChild.style.width = Math.max(12, Math.min(100, q*100))+'%'; };
+    progresso(); a.addEventListener('progress',progresso,ouvir);
+    // só começa quando o que já chegou, mais o que vai chegar tocando, cobre a fala inteira
+    const chegou = ()=>{ try { return a.buffered.length ? a.buffered.end(a.buffered.length-1) : 0; } catch { return 0; } };
+    const base0 = chegou(), t0 = performance.now();
+    const quandoPronto = fn => { let foi = false;
+      const ver1 = ()=>{ if (foi || cenaAtual !== cena) return; progresso();
+        const dur = a.duration || f.dur, tem = chegou(), passou = (performance.now()-t0)/1000, ritmo = (tem-base0)/Math.max(.3,passou);
+        const limite = passou > 25 && a.readyState >= 3;
+        if (limite || (a.readyState >= 3 && (tem >= dur-.3 || tem + ritmo*tem*.8 >= dur && tem > 2))) { foi = true; return fn(); }
+        dep(120,ver1); };
+      ver1(); };
+    a.addEventListener('waiting',()=>{ if (cena.falando) visual.classList.add('carregando'); },ouvir);
+    a.addEventListener('playing',()=>{ if (cena.falando) visual.classList.remove('carregando'); },ouvir);
     const falar = ()=>{
+      visual.classList.remove('carregando');
       if (chat){ status.textContent='online'; balao.ele.el.classList.remove('oculto'); balao.ele.ativo(true); }
-      visual.classList.add('falando'); if (temVideo) a.classList.add('on'); a.muted=false; a.currentTime=0; cena.falando=true;
+      visual.classList.add('falando'); if (temVideo) a.classList.add('on'); a.muted=false; if (a.currentTime > .01) a.currentTime=0; cena.falando=true;
       a.play().catch(()=>{ if (cenaAtual===cena) pararCena(); });
-      a.addEventListener('ended',()=>dep(500,pararCena)); a.addEventListener('error',()=>{ if (cenaAtual===cena) pararCena(); });
+      a.addEventListener('ended',()=>dep(500,pararCena),ouvir); a.addEventListener('error',()=>{ if (cenaAtual===cena) pararCena(); },ouvir);
       (function quadro(){
         if (cenaAtual !== cena) return; if (!visual.isConnected){ pararCena(); return; }
         const t = a.currentTime; let k = 0; f.legenda.forEach((l,i)=>{ if (t >= l[0]) k = i; });
@@ -306,13 +336,13 @@ function montarCena(p, visual, chave){
     if (chat){
       chat.montar(lang); balao.eu.el.classList.add('oculto'); balao.ele.el.classList.add('oculto');
       const r = chat.getBoundingClientRect(); if (innerWidth > 740 && (r.bottom > innerHeight || r.top < 70)) visual.closest('.equipe-card').scrollIntoView({behavior:cenaCalma?'auto':'smooth',block:'start'});
-      dep(250,()=>{ balao.eu.el.classList.remove('oculto'); balao.eu.ativo(true); legenda.textContent = zap[lang==='pt'?'quem':'quemEn']+': “'+zap[lang]+'”';
-        const ini = performance.now(); (function anda(){ if (cenaAtual!==cena||cena.falando) return; const x=(performance.now()-ini)/2600; balao.eu.progresso(Math.min(1,x)); if (x<1) requestAnimationFrame(anda); else balao.eu.ativo(false); })(); });
-      dep(3000,()=>{ status.textContent='gravando áudio…'; legenda.textContent = nome+(lang==='pt'?' está gravando um áudio…':' is recording…'); });
-      dep(4100,falar);
+      dep(0,()=>{ balao.eu.el.classList.remove('oculto'); balao.eu.ativo(true); legenda.textContent = zap[lang==='pt'?'quem':'quemEn']+': “'+zap[lang]+'”';
+        const ini = performance.now(); (function anda(){ if (cenaAtual!==cena||cena.falando) return; const x=(performance.now()-ini)/1000; balao.eu.progresso(Math.min(1,x)); if (x<1) requestAnimationFrame(anda); else balao.eu.ativo(false); })(); });
+      dep(1000,()=>{ status.textContent='gravando áudio…'; legenda.textContent = nome+(lang==='pt'?' está gravando um áudio…':' is recording…'); });
+      dep(1500,()=>quandoPronto(falar));
     } else {
       aviso.textContent=''; aviso.append(element('b','🔔 Nuvem IO.'),element('span',lang==='pt'?'Lembrete: olhar os pedidos de hoje':'Reminder: check today’s orders'));
-      dep(150,()=>{ aviso.classList.add('on'); io.className='io io-cena alerta'; }); dep(1500,falar);
+      dep(0,()=>{ aviso.classList.add('on'); io.className='io io-cena alerta'; }); dep(700,()=>quandoPronto(falar));
     }
   }
   ver.addEventListener('click',()=>tocar('pt'));

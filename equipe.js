@@ -17,7 +17,7 @@ const equipe = [
     ],
     zap:{titulo:'· Diretor de IA', avatar:'assets/equipe/dio-sorriso.jpg', rotulo:'Conversa ilustrativa · dados da ronda de 20/12', quem:'Dono da loja', quemEn:'Store owner', pt:'Diretor, como foi a semana? Me manda o relatório?', en:'DIO., introduce yourself to Meta!'},
     expressoes:[['analisando','Analisando números'],['sorriso','Sorriso padrão'],['pensativo','Pensativo'],['comemorando','Comemorando'],['piscadinha','Piscadinha']],
-    pasta:'dio', vozes:{pt:'assets/vozes/dio-pt.mp3?v=2', en:'assets/vozes/dio-en.mp3?v=2'}, videos:{pt:'assets/videos/dio-pt.mp4', en:'assets/videos/dio-en.mp4'}
+    pasta:'dio', vozes:{pt:'assets/vozes/dio-pt.mp3?v=2', en:'assets/vozes/dio-en.mp3?v=2'}, videos:{pt:'assets/videos/dio-pt.mp4?v=2', en:'assets/videos/dio-en.mp4?v=2'}
   },
   {
     id:'eq-io', canal:'App Nuvem IO.', nome:'IO.', cargo:'Assistente visual',
@@ -48,7 +48,7 @@ const equipe = [
     ],
     zap:{titulo:'· Nuvem Go.', avatar:'assets/equipe/dandara-sorrindo.jpg', rotulo:'Conversa ilustrativa', quem:'Cliente', quemEn:'Customer', pt:'Oi! Quero comprar no atacado, pode me ajudar?', en:'Dandara, say hi to Meta!'},
     expressoes:[['neutra','Neutra'],['sorrindo','Sorrindo'],['explicando','Explicando'],['surpresa','Surpresa positiva'],['piscando','Piscando'],['apontando','Apontando']],
-    pasta:'dandara', vozes:{pt:'assets/vozes/dandara-pt.mp3', en:'assets/vozes/dandara-en.mp3'}, videos:{pt:'assets/videos/dandara-pt.mp4', en:'assets/videos/dandara-en.mp4'}, nomeVoz:'Dandara', legendaExpressoes:'Ficha oficial da Dandara · seis expressões de referência'
+    pasta:'dandara', vozes:{pt:'assets/vozes/dandara-pt.mp3', en:'assets/vozes/dandara-en.mp3'}, videos:{pt:'assets/videos/dandara-pt.mp4?v=2', en:'assets/videos/dandara-en.mp4?v=2'}, nomeVoz:'Dandara', legendaExpressoes:'Ficha oficial da Dandara · seis expressões de referência'
   }
 ];
 

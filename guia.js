@@ -124,6 +124,7 @@ function ioVoar(rumo){
 }
 (function ioLaco(agora){
   requestAnimationFrame(ioLaco); if (!agora) return;
+  if (cenaAtual || document.hidden) { ioVoo.t = agora; return; }
   const v = ioVoo, dt = Math.min(.034, (agora - v.t)/1000 || .016); v.t = agora;
   const d = ioDestino(), L = ioEl.offsetWidth, H = ioEl.offsetHeight, s = agora/1000;
   if (v.x === null || ioCalmo) { v.x = d.x; v.y = d.y; v.vx = v.vy = 0; }
@@ -278,6 +279,6 @@ function assinar(h){
 }
 function identidade(){ marcar(document.body); document.querySelectorAll('#title,.equipe-texto h2').forEach(assinar); }
 identidade();
-new MutationObserver(identidade).observe(document.querySelector('.workspace'), {childList:true, subtree:true});
+let ioMarcaEspera; new MutationObserver(ms=>{ if (ioMarcaEspera || ms.every(m=>m.target.closest && m.target.closest('.zap-audios,.equipe-visual,.ja,.falta,#io,.palco>.io-rastro'))) return; ioMarcaEspera = setTimeout(()=>{ ioMarcaEspera = 0; identidade(); }, 0); }).observe(document.querySelector('.workspace'), {childList:true, subtree:true});
 // n8n é marca: continua em minúsculas mesmo dentro do menu em maiúsculas
 menu.querySelectorAll('.nav-item span:nth-child(2)').forEach(s=>{ if (s.textContent.endsWith('n8n')) { s.textContent = s.textContent.slice(0,-3); s.append(element('span','n8n','caixa-normal')); } });
