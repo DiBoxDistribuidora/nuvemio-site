@@ -2,7 +2,7 @@ const { sections, trafficSources, summarize } = (() => {
 const sections = [
   { key:'executiva', label:'Visão executiva', icon:'▦' },
   { key:'equipe', label:'Equipe de IA', icon:'☺' },
-  { key:'esteira', label:'Esteira de IA (Ao Vivo)', icon:'⤳' },
+  { key:'esteira', label:'Esteira de IA ao vivo', icon:'⤳' },
   { key:'bastidores', label:'Workflow técnico · n8n', icon:'⌘' },
   { key:'atendimento', label:'Central WhatsApp', icon:'◉' },
   { key:'trafego', label:'Tráfego pago e site', icon:'↗', optional:true },
@@ -209,7 +209,7 @@ function pipeline(container,tenant,id,result,selected,onSelect) {
   const data = result.data;
   const live = result.mode === 'live';
   const lanes = [
-    ['IO.ADS · Captação & Mídia',[
+    ['IO.ADS · Captação e mídia',[
       ['google_ads','Google Ads','Campanhas de busca e Shopping podem direcionar para a loja ou para o atendimento.'],
       ['meta_ads','Meta Ads','Anúncios podem iniciar conversas ou levar ao checkout. A atribuição até o pagamento depende de vínculo confirmado.'],
       ['ga4','GA4','Mede visitas e eventos do site ao longo da jornada de captação.'],
@@ -220,17 +220,17 @@ function pipeline(container,tenant,id,result,selected,onSelect) {
       ['chatwoot','Chatwoot','Recebe mensagens nesta caixa. Um atendente pode assumir a conversa.'],
       ['agente_ia',go ? 'IO.AGT // Dandara' : 'IO.AGT // Duda','Qualifica o atendimento e transfere exceções para a equipe.']
     ]],
-    ['IO.ORD · Fechamento & Conversor de Pedidos',[
+    ['IO.ORD · Fechamento e conversor de pedidos',[
       ['carrinho','Fechamento de carrinho','Consolida o pedido e verifica as condições comerciais.'],
       [go ? 'm19' : 'pedidos_dibox',go ? 'Motor n8n · M19' : 'Motor n8n · DiBox',go
         ? 'Usa a referência NG- e a reserva do estoque. A publicação depende do T01.'
         : 'O fluxo da DiBox encaminha pedidos ao Olist e registra sinais de sincronização.'],
       ['loja',go ? 'Nuvemshop' : 'Loja virtual',go ? 'O checkout direto também pode gerar um pedido para integração com o Bling.' : 'O canal de venda usa seu checkout e encaminha o pedido ao ERP.']
     ]],
-    ['IO.ERP · Sincronização ERP',[
+    ['IO.ERP · Sincronização do ERP',[
       [tenant.erpKey,tenant.erp,go ? 'Registra o pedido, valida NG- quando a referência chega ao ERP e atualiza a posição de estoque.' : 'Registra os pedidos exclusivos da DiBox e fornece estoque e repasses.']
     ]],
-    ['IO.GOV · Governança, Telegram & Telemetria Ao Vivo',[
+    ['IO.GOV · Governança, Telegram e telemetria ao vivo',[
       ['telegram','Aprovações Telegram','Decisões acima do limite seguem para aprovação humana. Recusas e bloqueios são registrados.'],
       ['supabase','Registro Supabase','Eventos e resultados são registrados com o escopo da empresa.'],
       ['painel','Painel Nuvem IO.','Os indicadores são consultados periodicamente pela função privada da empresa.']

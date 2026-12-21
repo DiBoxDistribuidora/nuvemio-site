@@ -173,3 +173,20 @@ document.addEventListener('visibilitychange',()=>{
 const abrirBastidores = location.hash === '#workflow';
 if (abrirBastidores) playing = false;
 present(abrirBastidores ? lessons.findIndex(step => step[0] === 'bastidores') : 0,false);
+
+// ===== Marca nos textos: como nos logos, a última letra e o ponto ficam em laranja (Nuvem IO., Nuvem Go., DIO. e IO.) =====
+// Códigos de módulo (IO.ADS, IO.ORD...), botões, conversas e legendas dos vídeos ficam de fora.
+const marcaRegra = /(?<![A-Za-zÀ-ú])(Nuvem I|Nuvem G|DI|I)(O\.|o\.)(?![A-Z])/g;
+function marcar(raiz){
+  const w = document.createTreeWalker(raiz, NodeFilter.SHOW_TEXT, n => {
+    marcaRegra.lastIndex = 0;
+    return !n.parentElement.closest('.marca,.falta,.ja,button,select,option,script,style,svg,canvas,.msg,.cena-legenda') && marcaRegra.test(n.data) ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_SKIP; });
+  const nos = []; while (w.nextNode()) nos.push(w.currentNode);
+  for (const n of nos) {
+    const f = document.createElement('span'); f.className = 'marca-texto'; let i = 0;
+    for (const m of n.data.matchAll(marcaRegra)) { f.append(n.data.slice(i, m.index) + m[1]); f.append(element('span', m[2], 'marca')); i = m.index + m[0].length; }
+    f.append(n.data.slice(i)); n.replaceWith(f);
+  }
+}
+marcar(document.body);
+new MutationObserver(()=>marcar(document.body)).observe(document.querySelector('.workspace'), {childList:true, subtree:true});
