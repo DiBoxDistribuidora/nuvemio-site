@@ -1,7 +1,7 @@
 // ===== Equipe de IA: DIO., IO. e as personas do Comercial =====
 const equipe = [
   {
-    id:'eq-dio', canal:'WhatsApp executivo', nome:'DIO.', cargo:'Diretor de IA',
+    id:'eq-dio', canal:'WhatsApp executivo', nome:'DIO.', artigo:'o', cargo:'Diretor de IA',
     foto:'assets/equipe/dio-relatorio.jpg', alt:'DIO., diretor de IA: homem de óculos e blazer azul-marinho, sorrindo e mostrando um tablet com gráfico de crescimento',
     resumo:'O DIO. leva a diretoria para o bolso do dono. Ele conversa com o dono e os sócios pelo WhatsApp e responde com os números da própria operação.',
     pontos:[
@@ -15,6 +15,7 @@ const equipe = [
       ['ele','Tudo em ordem! Às 19h16 a ronda confirmou 1.234 ofertas ativas nas 4 vitrines. Nenhuma entrou ou saiu.'],
       ['fonte','Quadro da operação · 20/12 · 19h16']
     ],
+    zap:{titulo:'· Diretor de IA', avatar:'assets/equipe/dio-sorriso.jpg', rotulo:'Conversa ilustrativa · dados da ronda de 20/12', quem:'Dono da loja', quemEn:'Store owner', pt:'Diretor, como foi a semana? Me manda o relatório?', en:'DIO., introduce yourself to Meta!'},
     expressoes:[['analisando','Analisando números'],['sorriso','Sorriso padrão'],['pensativo','Pensativo'],['comemorando','Comemorando'],['piscadinha','Piscadinha']],
     pasta:'dio', vozes:{pt:'assets/vozes/dio-pt.mp3', en:'assets/vozes/dio-en.mp3'}
   },
@@ -45,6 +46,7 @@ const equipe = [
       ['Dandara','Nuvem Go., atacado digital B2B','Cliente nº 1 · em operação','assets/equipe/dandara-sorrindo.jpg'],
       ['Duda','DiBox Distribuidora, atacado B2B','Cliente nº 2 · piloto','']
     ],
+    zap:{titulo:'· Nuvem Go.', avatar:'assets/equipe/dandara-sorrindo.jpg', rotulo:'Conversa ilustrativa', quem:'Cliente', quemEn:'Customer', pt:'Oi! Quero comprar no atacado, pode me ajudar?', en:'Dandara, say hi to Meta!'},
     expressoes:[['neutra','Neutra'],['sorrindo','Sorrindo'],['explicando','Explicando'],['surpresa','Surpresa positiva'],['piscando','Piscando'],['apontando','Apontando']],
     pasta:'dandara', vozes:{pt:'assets/vozes/dandara-pt.mp3', en:'assets/vozes/dandara-en.mp3'}, nomeVoz:'Dandara', legendaExpressoes:'Ficha oficial da Dandara · seis expressões de referência'
   }
@@ -65,27 +67,20 @@ function mostrarEquipe(alvo) {
       visual.append(img);
     } else {
       visual.classList.add('equipe-io');
-      const io = element('div',null,'equipe-io-boneco');
-      const corpo = element('img'); corpo.src='assets/io-corpo-branca.png'; corpo.alt='IO., nuvem branca pixelada com visor azul-marinho';
-      const est = element('img',null,'equipe-io-estrela'); est.src='assets/io-estrela.png'; est.alt='';
-      io.append(corpo,est); visual.append(io);
     }
+
+    const cena = montarCena(p, visual, p.pasta);
 
     const texto = element('div',null,'equipe-texto');
     texto.append(element('span',p.canal,'equipe-canal'));
     const h = element('h2'); h.append(p.nome+' ', element('small',p.cargo)); texto.append(h);
     texto.append(element('p',p.resumo,'equipe-resumo'));
-    if (p.vozes) texto.append(botoesVoz(p));
+    if (p.vozes) texto.append(botoesVoz(p, cena));
+    if (cena.chat) texto.append(cena.chat);
     const lista = element('ul',null,'equipe-pontos');
     for (const [t,d] of p.pontos) { const li = element('li'); li.append(element('strong',t),element('span',d)); lista.append(li); }
     texto.append(lista);
 
-    if (p.conversa) {
-      const chat = element('div',null,'equipe-chat');
-      chat.append(element('span','Conversa ilustrativa com dados reais','equipe-chat-rot'));
-      for (const [quem,msg] of p.conversa) chat.append(element('div',msg,'msg '+quem));
-      texto.append(chat);
-    }
     if (p.personas) {
       const pes = element('div',null,'equipe-personas');
       for (const [nome,emp,sit,img] of p.personas) {
@@ -120,22 +115,15 @@ function mostrarEquipe(alvo) {
 }
 
 // ===== Vozes: ouvir cada personagem em português e inglês =====
-let vozAtual = null, vozBotao = null;
-function pararVoz(){ if (vozAtual){ vozAtual.pause(); vozAtual = null; } if (vozBotao){ vozBotao.classList.remove('tocando'); vozBotao = null; } }
-function botoesVoz(p){
+function botoesVoz(p, cena){
   const linha = element('div',null,'equipe-vozes');
-  linha.append(element('span','Ouça '+(p.nomeVoz||p.nome)+':','equipe-vozes-rot'));
+  linha.append(element('span','Veja e ouça '+(p.nomeVoz||p.nome)+':','equipe-vozes-rot'));
   for (const [lang,rot] of [['pt','🇧🇷 Português'],['en','🇺🇸 English']]){
     const b = element('button',null,'voz-btn'); b.type='button';
     b.append(element('span','▶','voz-icone'), element('span',rot));
-    b.setAttribute('aria-label','Ouvir '+(p.nomeVoz||p.nome)+' em '+(lang==='pt'?'português':'inglês'));
-    b.addEventListener('click',()=>{
-      const mesmo = vozBotao === b; pararVoz(); if (mesmo) return;
-      const a = new Audio(p.vozes[lang]); vozAtual = a; vozBotao = b; b.classList.add('tocando');
-      a.addEventListener('ended',pararVoz); a.addEventListener('error',()=>{ pararVoz(); b.disabled = true; b.title='Áudio em breve'; });
-      a.play().catch(pararVoz);
-    });
-    linha.append(b);
+    b.setAttribute('aria-label','Ver e ouvir '+(p.nomeVoz||p.nome)+' em '+(lang==='pt'?'português':'inglês'));
+    b.addEventListener('click',()=>cena.tocar(lang));
+    cena.botoes[lang] = b; linha.append(b);
   }
   return linha;
 }

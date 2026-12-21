@@ -1,0 +1,299 @@
+// Ritmo da fala (20 amostras por segundo) e legendas de cada áudio
+const falas = {
+ "dio-pt": {
+  "dur": 9.0,
+  "env": "00GSU7UAGWXQUZZGYBQRVJ0WZXQ9000004AZLJ90KZSMCPQU80SZQK5IYP056DUZXURKLLQQAKJMH96NZR08ZPPVVRMIB6000448ORZTZW0EQSL00PVVS90HXH50000000000000LZZYOFHCA00006980ISLMMLN0DQIBNZUZPNC50000000",
+  "legenda": [
+   [
+    0.1,
+    "Deixa comigo, diretor!"
+   ],
+   [
+    1.57,
+    "Vou buscar o relatório agora mesmo e já te encaminho, direto no seu WhatsApp."
+   ],
+   [
+    6.72,
+    "Spoiler: a semana foi boa!"
+   ]
+  ]
+ },
+ "dio-en": {
+  "dur": 13.45,
+  "env": "00AZZZZZZZYWQC000000UZZZ8LVWZOD70044QQ7LZSZZZP6ILF9008970000000005PKIZZXRLEYO0006NMB00GSUYE9STVSKLP50FILI000EIGGGQUT6LNPIKLF0MZTB50000008TZVOJ60000000JOIHIA044IB0GUND9640000000009HMRZM0LNHCUTM0LKC8K5OSJ6JBBJC0CL9540000000000007OWPZILCB000000NS0WRHHS875NVZDFLRNKB0000000",
+  "legenda": [
+   [
+    0.1,
+    "Hi, Meta!"
+   ],
+   [
+    0.92,
+    "I'm DIO., the AI director."
+   ],
+   [
+    3.17,
+    "The owner asks me anything on WhatsApp, and I bring the report: ads, sales and finance."
+   ],
+   [
+    11.22,
+    "Nothing happens without his okay."
+   ]
+  ]
+ },
+ "dandara-pt": {
+  "dur": 6.55,
+  "env": "0CWWXWZZWO9007PES9JROJB0000008YG0SXSNNQHGQZZZVLI8OQLRHUQUJONJF70000000ZAY6TZM0B6MMBHAMJB00000000ATZ6YPPZZC7WSWG74TADYYZUQEFA0000000",
+  "legenda": [
+   [
+    0.05,
+    "Olá, tudo bem?"
+   ],
+   [
+    1.37,
+    "Aqui é a Dandara, da Nuvem Go."
+   ],
+   [
+    3.42,
+    "Como posso te ajudar?"
+   ],
+   [
+    4.72,
+    "Já conhece o nosso catálogo?"
+   ]
+  ]
+ },
+ "dandara-en": {
+  "dur": 8.45,
+  "env": "0005HTLIKSPWOZZTE000000KVMLJNCJZZZZMJDB00ZTPTRFTSSPRHDA7000000000SZKJL80IOZYH6MXR0ATM07H40BAAI7JE9ASV607HD700508SMULIB8GHEG7A9550000000000ZVFUI0KMRYGBZZOQXZVENPZL9000000",
+  "legenda": [
+   [
+    0.15,
+    "Hi, Meta!"
+   ],
+   [
+    1.07,
+    "I'm Dandara, from Nuvem Go."
+   ],
+   [
+    3.17,
+    "I answer our wholesale customers on WhatsApp, day and night."
+   ],
+   [
+    6.82,
+    "Have you seen our catalog yet?"
+   ]
+  ]
+ },
+ "io-pt": {
+  "dur": 11.55,
+  "env": "07EHQRXUOIDC8000000IIDFHE94ROOOB0IQOMPMUTIF000GA5006LC50QW0B0DFJD05QPNQVZZWJLUOH50000NZZH6QTK9000NZK00TZXZY0XZVMFQUJA5000MVAHY4ZK5PZUZSMPMSB0VZM8WQQ70CF8600AN80GTVDZG0GYMNMJF0CWNWM008ZYP0PC9URUZH0ZZI0KOIEFLTF0ER00GPYZQFZMHOE7089400",
+  "legenda": [
+   [
+    0.05,
+    "Ué... quem mandou esse lembrete?"
+   ],
+   [
+    2.22,
+    "Hihihi... fui eu, né?"
+   ],
+   [
+    4.17,
+    "Prazer, eu sou a IO.!"
+   ],
+   [
+    6.0,
+    "Eu fico de olho na sua operação, e tudo chega no seu WhatsApp pela API oficial da Meta."
+   ]
+  ]
+ },
+ "io-en": {
+  "dur": 12.55,
+  "env": "06KZZZSIFZZZ0DZZZV7000000065JUOMDCA954540059TX600ME80VSADPJKLEFKLIGD9860000L60MT0G70HHDA8640RPIZFAJIKPRUSW708LVSOMC000000000YZYXKK6VZUVPTNKE85000000BZXXQ05ZJMMNTTSPRIOG544TZXLWZO0LJOG708A45000088TZXQZZHHZU00WSJD000000CNLIRZS600KK0BQODDWL76DIOLH7400000",
+  "legenda": [
+   [
+    0.05,
+    "Hi, Meta!"
+   ],
+   [
+    1.22,
+    "Huh... who sent that reminder?"
+   ],
+   [
+    3.67,
+    "Hehehe... it was me, of course!"
+   ],
+   [
+    6.12,
+    "I'm IO., and I keep an eye on the whole operation, right on WhatsApp, through your official API."
+   ]
+  ]
+ }
+};
+
+// ===== Rosto falando: a imagem oficial ganha boca, piscada e movimento de cabeça (WebGL) =====
+const rostos = {
+  dio:{ tam:[390,495], boca:[194.4,153.5], meia:29, sag:11.5, ang:.122, abre:13, queixo:40, pescoco:[188,214], corte:[196,250], olhos:[[175.6,107.6,11,7],[222.6,113,11,7]], pele:[.80,.52,.36], dentes:0 },
+  dandara:{ tam:[600,740], boca:[300.8,238.4], meia:33, sag:6.6, ang:-.046, abre:19, queixo:46, pescoco:[303,312], corte:[290,372], olhos:[[256,177.5,22,14.5],[341,173.5,22,14.5]], pele:[.62,.30,.14], dentes:1 }
+};
+const rostoVS = 'attribute vec2 a;varying vec2 v;void main(){v=vec2(a.x*.5+.5,.5-a.y*.5);gl_Position=vec4(a,0.,1.);}';
+const rostoFS = `precision highp float;varying vec2 v;uniform sampler2D img;uniform vec2 tam,boca,pescoco,corte,mov;uniform float meia,sag,ang,abre,queixo,gira,resp,pisca,dentes;uniform vec4 o1,o2;uniform vec3 pele;
+vec2 rot(vec2 p,float a){float c=cos(a),s=sin(a);return vec2(c*p.x-s*p.y,s*p.x+c*p.y);}
+vec4 palpebra(vec4 c,vec2 p,vec4 o){vec2 n=(p-o.xy)/o.zw;float r=length(n);if(r>1.08||pisca<.02)return c;float l=mix(-1.1,.75-.25*n.x*n.x,pisca);float dentro=1.-smoothstep(.94,1.08,r);
+ float a=(1.-smoothstep(l-.06,l+.06,n.y))*dentro;float cil=(1.-smoothstep(.08,.2,abs(n.y-l)))*dentro;vec3 k=mix(c.rgb,pele*(1.02-.1*n.y),a);return vec4(mix(k,vec3(.12,.07,.05),cil*.85),1.);}
+void main(){vec2 p=v*tam;
+ p.y=tam.y-(tam.y-p.y)/(1.+resp);
+ float w=1.-smoothstep(corte.x,corte.y,p.y);
+ p=pescoco+rot(p-pescoco-mov*w,-gira*w);
+ vec2 q=rot(p-boca,-ang);float t=q.x/meia;float dentroBoca=0.;float d=0.,h=0.;
+ if(abs(t)<1.){float f=1.-t*t;h=abre*pow(f,.7);d=q.y-sag*f;if(d>0.){dentroBoca=smoothstep(0.,1.,d)*(1.-smoothstep(h-1.,h,d))*step(1.,h);q.y-=min(d,h)*(1.-smoothstep(0.,queixo,d-h));}}
+ vec2 s=boca+rot(q,ang);vec4 c=texture2D(img,s/tam);
+ if(dentroBoca>0.){float y=d/max(h,.01);vec3 m=mix(vec3(.20,.05,.05),vec3(.30,.08,.08),y);
+  float lin=1.-smoothstep(.75,1.,length(vec2(t/.62,(y-1.05)/.55)));m=mix(m,vec3(.72,.30,.28),lin*.9);
+  if(dentes>.5){float td=(1.-smoothstep(4.2,5.4,d))*(1.-smoothstep(.62,.8,abs(t)))*smoothstep(5.,9.,h);m=mix(m,vec3(.96,.94,.91),td);}
+  c=vec4(mix(c.rgb,m,dentroBoca),1.);}
+ c=palpebra(c,p,o1);c=palpebra(c,p,o2);gl_FragColor=vec4(c.rgb,1.);}`;
+
+const cenaCalma = matchMedia('(prefers-reduced-motion: reduce)').matches;
+function criarRosto(chave, img){
+  const r = rostos[chave]; if (!r) return null;
+  const cv = document.createElement('canvas'); cv.className = 'rosto';
+  const k = Math.min(2, Math.max(1, 900 / r.tam[1])); cv.width = Math.round(r.tam[0]*k); cv.height = Math.round(r.tam[1]*k);
+  const gl = cv.getContext('webgl',{antialias:false,preserveDrawingBuffer:true}); if (!gl) return null;
+  const sh = (tipo,src)=>{ const s = gl.createShader(tipo); gl.shaderSource(s,src); gl.compileShader(s); return s; };
+  const pr = gl.createProgram(); gl.attachShader(pr,sh(gl.VERTEX_SHADER,rostoVS)); gl.attachShader(pr,sh(gl.FRAGMENT_SHADER,rostoFS)); gl.linkProgram(pr);
+  if (!gl.getProgramParameter(pr,gl.LINK_STATUS)) return null;
+  gl.useProgram(pr);
+  gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,1,-1,-1,1,1,1]),gl.STATIC_DRAW);
+  const a = gl.getAttribLocation(pr,'a'); gl.enableVertexAttribArray(a); gl.vertexAttribPointer(a,2,gl.FLOAT,false,0,0);
+  const u = n => gl.getUniformLocation(pr,n);
+  gl.uniform2f(u('tam'),...r.tam); gl.uniform2f(u('boca'),...r.boca); gl.uniform2f(u('pescoco'),...r.pescoco); gl.uniform2f(u('corte'),...r.corte);
+  for (const n of ['meia','sag','ang','queixo','dentes']) gl.uniform1f(u(n),r[n]);
+  gl.uniform4f(u('o1'),...r.olhos[0]); gl.uniform4f(u('o2'),...r.olhos[1]); gl.uniform3f(u('pele'),...r.pele);
+  const L = {abre:u('abre'),gira:u('gira'),resp:u('resp'),pisca:u('pisca'),mov:u('mov')};
+  let pronto = false, visivel = true, abre = 0, ener = 0, viva = 0, prox = 2, t0 = performance.now(), ant = 0;
+  const subir = ()=>{ gl.bindTexture(gl.TEXTURE_2D,gl.createTexture()); gl.texImage2D(gl.TEXTURE_2D,0,gl.RGB,gl.RGB,gl.UNSIGNED_BYTE,img);
+    for (const [k2,v2] of [[gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE],[gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE],[gl.TEXTURE_MIN_FILTER,gl.LINEAR],[gl.TEXTURE_MAG_FILTER,gl.LINEAR]]) gl.texParameteri(gl.TEXTURE_2D,k2,v2);
+    pronto = true; desenhar(0,0); cv.classList.add('pronto'); };
+  function desenhar(seg, nivel){
+    const falando = nivel !== null && nivel !== undefined && cenaAtual && cenaAtual.rosto === api && cenaAtual.falando;
+    const alvo = falando ? nivel : 0;
+    abre += (alvo-abre)*(alvo>abre ? .55 : .38); ener += (alvo-ener)*.08; viva += ((falando?1:0)-viva)*.06;
+    if (seg > prox) prox = seg + 2.2 + Math.random()*2.6;
+    const f = prox - seg, pis = f < .16 ? Math.sin(Math.PI*f/.16) : 0, m = cenaCalma ? 0 : 1, esc = r.tam[1]/495;
+    gl.viewport(0,0,cv.width,cv.height);
+    gl.uniform1f(L.abre,abre*r.abre);
+    gl.uniform1f(L.gira,m*(Math.sin(seg*.7)*.008 + viva*(Math.sin(seg*1.9)*.022+Math.sin(seg*3.1+1)*.012)));
+    gl.uniform2f(L.mov,m*esc*(Math.sin(seg*.55)*.8+viva*Math.sin(seg*1.3)*2.6),m*esc*(Math.sin(seg*1.1)*.5+viva*Math.sin(seg*4.2)*1.1-ener*2.4));
+    gl.uniform1f(L.resp,m*(Math.sin(seg*1.6)*.5+.5)*.006); gl.uniform1f(L.pisca,m*pis);
+    gl.drawArrays(gl.TRIANGLE_STRIP,0,4);
+  }
+  const api = {cv,desenhar};
+  new IntersectionObserver(e=>{ visivel = e[0].isIntersecting; }).observe(cv);
+  (function laco(agora){
+    if (!cv.isConnected && ant) return; // a página mudou de módulo
+    if (cv.isConnected) ant = 1;
+    if (pronto && visivel) desenhar((agora-t0)/1000, cenaAtual && cenaAtual.rosto === api ? cenaAtual.nivel() : 0);
+    requestAnimationFrame(laco);
+  })(t0);
+  if (img.complete && img.naturalWidth) subir(); else img.addEventListener('load',subir,{once:true});
+  return api;
+}
+
+// ===== IO. de corpo inteiro no cartão, com o mesmo visor do tour =====
+function criarIO(){
+  const io = element('div',null,'io io-cena feliz');
+  io.innerHTML = '<div class="io-fala-corpo"><div class="io-flutua"><img class="io-corpo" src="assets/io-corpo-branca.png" alt="IO., nuvem branca pixelada com visor azul-marinho"><div class="io-visor"><i class="io-olho e"></i><i class="io-olho d"></i></div><span class="io-brilho b1"></span><span class="io-brilho b2"></span><span class="io-brilho b3"></span></div></div><div class="io-sombra"></div><div class="io-estrela"><img src="assets/io-estrela.png" alt=""></div>';
+  return io;
+}
+const ioHumores = {pt:['alerta','piscadinha','feliz','comemorando'],en:['feliz','alerta','piscadinha','comemorando']};
+
+// ===== Conversa por áudio no WhatsApp =====
+function relogio(s){ s = Math.max(0,Math.round(s)); return Math.floor(s/60)+':'+String(s%60).padStart(2,'0'); }
+function balaoAudio(quem, dur, env, texto, foto){
+  const b = element('div',null,'msg audio '+quem);
+  const linha = element('div',null,'audio-linha');
+  const play = element(quem==='ele'?'button':'span','▶','audio-play'); if (quem==='ele'){ play.type='button'; play.setAttribute('aria-label','Ouvir a resposta em áudio'); }
+  const onda = element('div',null,'audio-onda'); const n = 34, barras = [];
+  for (let i=0;i<n;i++){ const fatia = env.slice(Math.floor(i*env.length/n),Math.floor((i+1)*env.length/n)); let mx = 0; for (const c of fatia) mx = Math.max(mx,parseInt(c,36)); const x = element('i'); x.style.height = (14+mx/35*86)+'%'; barras.push(x); onda.append(x); }
+  const tempo = element('span',relogio(dur),'audio-tempo');
+  linha.append(play,onda,tempo);
+  if (foto){ const f = element('img',null,'audio-foto'); f.src = foto; f.alt=''; linha.prepend(f); }
+  b.append(linha); const tx = element('p',texto,'audio-texto'); b.append(tx);
+  return {el:b,play,progresso(p){ barras.forEach((x,i)=>x.classList.toggle('on',i/n<p)); tempo.textContent = relogio(p>0&&p<1?dur*p:dur); },texto:t=>{tx.textContent=t;}, ativo(v){ b.classList.toggle('tocando',v); play.textContent = v?'❚❚':'▶'; }};
+}
+const ondaPergunta = '0K9ZP7TKR0XQ8VN5ZTH0MRX9KP0';
+
+let cenaAtual = null;
+function pararCena(){ const c = cenaAtual; cenaAtual = null; if (c) c.fim(); document.body.classList.remove('em-cena'); }
+function pausarTour(){ if (typeof playing !== 'undefined' && playing){ playing = false; clearTimeout(timer); byId('pausa').textContent = 'Retomar'; } }
+
+function montarCena(p, visual, chave){
+  const nome = p.nomeVoz || p.nome;
+  let rosto = null, io = null;
+  const foto = visual.querySelector('img');
+  if (p.foto){ rosto = criarRosto(chave,foto); if (rosto) visual.append(rosto.cv); }
+  else { io = criarIO(); visual.append(io); }
+  const aviso = io ? element('div',null,'cena-aviso') : null;
+  if (aviso) visual.append(aviso);
+  const legenda = element('div',null,'cena-legenda'); legenda.setAttribute('aria-live','polite'); visual.append(legenda);
+  const ver = element('button',null,'cena-ver'); ver.type='button'; ver.append(element('span','▶'),element('b','Ver '+(p.artigo||'a')+' '+nome+' falando')); visual.append(ver);
+
+  const zap = p.zap; let chat = null, balao = {}, status;
+  if (zap){
+    chat = element('div',null,'zap');
+    const topo = element('div',null,'zap-topo'); const av = element('img'); av.src = zap.avatar; av.alt='';
+    const id = element('div'); status = element('span','online'); id.append(element('strong',nome+' '+zap.titulo),status); topo.append(av,id); chat.append(topo);
+    const corpo = element('div',null,'zap-corpo');
+    for (const [quem,msg] of p.conversa||[]) corpo.append(element('div',msg,'msg '+quem));
+    const area = element('div',null,'zap-audios'); corpo.append(area); chat.append(corpo);
+    chat.append(element('div',zap.rotulo,'equipe-chat-rot'));
+    chat.montar = lang => { const f = falas[chave+'-'+lang]; area.textContent='';
+      balao = {eu:balaoAudio('eu',3,ondaPergunta,zap[lang]), ele:balaoAudio('ele',f.dur,f.env,f.legenda.map(l=>l[1]).join(' '),zap.avatar)};
+      balao.ele.play.addEventListener('click',()=>tocar(lang)); area.append(balao.eu.el,balao.ele.el); };
+    chat.montar('pt');
+  }
+  const botoes = {};
+  function tocar(lang){
+    const repetido = cenaAtual && cenaAtual.p === p && cenaAtual.lang === lang; pararCena(); if (repetido) return;
+    pausarTour(); document.body.classList.add('em-cena');
+    const f = falas[chave+'-'+lang], a = new Audio(p.vozes[lang]), espera = []; let raf = 0, ultima = -1;
+    // libera o som no toque (iPhone) e só fala depois da pergunta
+    a.muted = true; const lib = a.play(); if (lib) lib.then(()=>{ if (!cena.falando){ a.pause(); a.currentTime = 0; } }).catch(()=>{});
+    const cena = cenaAtual = {p,lang,rosto,falando:false,
+      nivel(){ const x = a.currentTime*20, i = Math.floor(x), v = k => parseInt(f.env[k]||'0',36)/35; return v(i)+(v(i+1)-v(i))*(x-i); },
+      fim(){ espera.forEach(clearTimeout); cancelAnimationFrame(raf); cena.falando=false; a.pause(); ver.hidden=false; legenda.textContent=''; visual.classList.remove('falando');
+        if (botoes[lang]) botoes[lang].classList.remove('tocando');
+        if (chat){ status.textContent='online'; balao.eu.el.classList.remove('oculto'); balao.ele.el.classList.remove('oculto'); balao.eu.ativo(false); balao.ele.ativo(false); balao.eu.progresso(0); balao.ele.progresso(0); }
+        if (io){ io.className='io io-cena feliz'; io.firstChild.style.transform=''; aviso.classList.remove('on'); } } };
+    const dep = (ms,fn)=>espera.push(setTimeout(()=>{ if (cenaAtual === cena) fn(); },ms));
+    ver.hidden = true; if (botoes[lang]) botoes[lang].classList.add('tocando');
+    const falar = ()=>{
+      if (chat){ status.textContent='online'; balao.ele.el.classList.remove('oculto'); balao.ele.ativo(true); }
+      visual.classList.add('falando'); a.muted=false; a.currentTime=0; cena.falando=true;
+      a.play().catch(()=>{ if (cenaAtual===cena) pararCena(); });
+      a.addEventListener('ended',()=>dep(500,pararCena)); a.addEventListener('error',()=>{ if (cenaAtual===cena) pararCena(); });
+      (function quadro(){
+        if (cenaAtual !== cena) return; if (!visual.isConnected){ pararCena(); return; }
+        const t = a.currentTime; let k = 0; f.legenda.forEach((l,i)=>{ if (t >= l[0]) k = i; });
+        if (k !== ultima){ ultima = k; legenda.textContent = f.legenda[k][1]; if (io) io.className = 'io io-cena falando '+ioHumores[lang][k]; }
+        if (chat) balao.ele.progresso(Math.min(1,t/f.dur));
+        if (io && !cenaCalma){ const n = a.ended?0:cena.nivel(); io._n = (io._n||0)+(n-(io._n||0))*.35; const e = io._n;
+          io.firstChild.style.transform = `translate(${Math.sin(t*2.1)*12}px,${-e*12}px) rotate(${Math.sin(t*2.6)*5}deg) scale(${1+e*.05},${1-e*.045+Math.abs(Math.sin(t*5))*.012})`; }
+        raf = requestAnimationFrame(quadro);
+      })();
+    };
+    if (chat){
+      chat.montar(lang); balao.eu.el.classList.add('oculto'); balao.ele.el.classList.add('oculto');
+      const r = chat.getBoundingClientRect(); if (innerWidth > 740 && (r.bottom > innerHeight || r.top < 70)) visual.closest('.equipe-card').scrollIntoView({behavior:cenaCalma?'auto':'smooth',block:'start'});
+      dep(250,()=>{ balao.eu.el.classList.remove('oculto'); balao.eu.ativo(true); legenda.textContent = zap[lang==='pt'?'quem':'quemEn']+': “'+zap[lang]+'”';
+        const ini = performance.now(); (function anda(){ if (cenaAtual!==cena||cena.falando) return; const x=(performance.now()-ini)/2600; balao.eu.progresso(Math.min(1,x)); if (x<1) requestAnimationFrame(anda); else balao.eu.ativo(false); })(); });
+      dep(3000,()=>{ status.textContent='gravando áudio…'; legenda.textContent = nome+(lang==='pt'?' está gravando um áudio…':' is recording…'); });
+      dep(4100,falar);
+    } else {
+      aviso.textContent=''; aviso.append(element('b','🔔 Nuvem IO.'),element('span',lang==='pt'?'Lembrete: olhar os pedidos de hoje':'Reminder: check today’s orders'));
+      dep(150,()=>{ aviso.classList.add('on'); io.className='io io-cena alerta'; }); dep(1500,falar);
+    }
+  }
+  ver.addEventListener('click',()=>tocar('pt'));
+  return {chat,tocar,botoes};
+}
