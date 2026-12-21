@@ -10,18 +10,18 @@
 
 
 <link rel="stylesheet" href="style.css">
-<link rel="stylesheet" href="guia.css?v=4">
+<link rel="stylesheet" href="guia.css?v=5">
 <script defer src="produto.js"></script>
 <script defer src="mapas.js"></script>
 <script defer src="bastidores.js"></script>
 <script defer src="cena.js?v=5"></script>
 <script defer src="equipe.js?v=6"></script>
-<script defer src="guia.js?v=2"></script>
+<script defer src="guia.js?v=3"></script>
 </head>
 <body>
 <div class="layout">
   <aside class="sidebar">
-    <div class="brand"><img src="assets/logo-nuvem-io.png" alt="Nuvem IO. Inteligência Operacional"></div>
+    <div class="brand"><img src="assets/logo-nuvem-io.png" alt="Nuvem IO. Inteligência Operacional"><button id="recolher" class="recolher" type="button" aria-expanded="true" aria-controls="menu"><svg viewBox="0 0 20 20" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="2.5" y="3.5" width="15" height="13" rx="3"/><path d="M8 3.5v13"/></svg></button></div>
     <nav id="menu" aria-label="Módulos"></nav>
     <footer>Meta Tech Provider • Anthropic • n8n<nav class="legal" aria-label="Páginas legais"><a href="privacidade.html">Privacidade</a><a href="termos.html">Termos</a><a href="exclusao-de-dados.html">Exclusão de dados</a></nav></footer>
   </aside>
@@ -42,19 +42,7 @@
       <p id="notice" role="status" hidden></p>
       <section id="content" aria-label="Dados do módulo"></section>
     </main>
-    <aside class="guia" aria-label="Guia do painel com a IO.">
-      <div class="guia-top"><strong>IO. · Guia do painel</strong><span id="passo"></span></div>
-      <div aria-live="polite"><h2 id="guia-titulo"></h2><p id="guia-fala"></p></div>
-      <div class="controles"><button id="anterior">Voltar</button><button id="pausa">Pausar</button><button id="proximo">Avançar</button></div>
-    </aside>
-  </div>
-</div>
-<dialog id="install-dialog" class="panel">
-  <h2>Instalar App</h2>
-  <p id="install-instructions"></p>
-  <button id="close-install" class="button" type="button">Fechar</button>
-</dialog>
-<div id="io-foco" aria-hidden="true"></div>
+    <div class="palco">
 <div id="io" class="io neutra" aria-hidden="true">
   <div class="io-flutua">
     <img class="io-corpo" src="assets/io-corpo-branca.png" alt="">
@@ -64,5 +52,19 @@
   <div class="io-sombra"></div>
   <div class="io-estrela"><img src="assets/io-estrela.png" alt=""></div>
 </div>
+    <aside class="guia" aria-label="Guia do painel com a IO.">
+      <div class="guia-top"><strong>IO. · Guia do painel</strong><span id="passo"></span></div>
+      <div aria-live="polite"><h2 id="guia-titulo"></h2><p id="guia-fala"></p></div>
+      <div class="controles"><button id="anterior">Voltar</button><button id="pausa">Pausar</button><button id="proximo">Avançar</button></div>
+    </aside>
+    </div>
+  </div>
+</div>
+<dialog id="install-dialog" class="panel">
+  <h2>Instalar App</h2>
+  <p id="install-instructions"></p>
+  <button id="close-install" class="button" type="button">Fechar</button>
+</dialog>
+<div id="io-foco" aria-hidden="true"></div>
 </body>
 </html>

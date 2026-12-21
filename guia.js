@@ -71,36 +71,57 @@ function ioFalar(texto){
   let i = 0; ioEl.classList.add('falando');
   ioDigita = setInterval(()=>{ i += 2; ja.textContent = texto.slice(0,i); falta.textContent = texto.slice(i); if (i >= texto.length) { clearInterval(ioDigita); p.textContent = texto; ioEl.classList.remove('falando'); } }, 24);
 }
-// O balão é uma faixa no alto, com espaço próprio: nunca cobre o conteúdo. A IO. mora nele e dá um pulo até o que explica.
-balao.prepend(ioEl);
-let ioVisita = false, ioVolta;
-function ioAltura(){ const h = balao.offsetHeight + 20; document.documentElement.style.setProperty('--guia-h', h + 'px'); return h; }
+// A IO. voa solta num espaço reservado no alto e o balão sai ao lado dela, então nada cobre o conteúdo.
+// A cada módulo ela atravessa a tela e o balão troca de lado junto.
+const palco = document.querySelector('.palco');
+const ioModulos = [...new Set(lessons.map(l=>l[0]))];
+function ioLado(lado){
+  if (balao.dataset.lado === lado) return;
+  balao.dataset.lado = lado;
+  balao.classList.remove('surge'); void balao.offsetWidth; balao.classList.add('surge');
+}
+function ioAltura(){ const h = palco.offsetHeight + 6; document.documentElement.style.setProperty('--guia-h', h + 'px'); return h; }
 function ioPosicionar(){
-  const vh = innerHeight, topo = balao.getBoundingClientRect(), largura = ioEl.offsetWidth;
-  ioAltura();
+  const vh = innerHeight, p = palco.getBoundingClientRect(), q = balao.getBoundingClientRect(), largura = ioEl.offsetWidth, celular = innerWidth <= 740;
+  ioAltura(); palco.classList.toggle('grudado', p.top <= 1);
   let r = ioAlvo && ioAlvo.isConnected ? ioAlvo.getBoundingClientRect() : null;
-  if (r && (r.bottom < topo.bottom + 20 || r.top > vh - 40)) r = null;
-  if (r) { const t = Math.max(r.top - 6, topo.bottom + 4); ioFoco.classList.add('on'); Object.assign(ioFoco.style,{left:(r.left-6)+'px',top:t+'px',width:(r.width+12)+'px',height:Math.max(0,Math.min(r.bottom+6,vh-4)-t)+'px'}); }
+  if (r && (r.bottom < p.bottom + 20 || r.top > vh - 40)) r = null;
+  if (r) { const t = Math.max(r.top - 6, p.bottom - 4); ioFoco.classList.add('on'); Object.assign(ioFoco.style,{left:(r.left-6)+'px',top:t+'px',width:(r.width+12)+'px',height:Math.max(0,Math.min(r.bottom+6,vh-4)-t)+'px'}); }
   else ioFoco.classList.remove('on');
-  let x = innerWidth <= 740 ? 8 : 16, y = innerWidth <= 740 ? 12 : Math.max(16, (balao.offsetHeight - ioEl.offsetHeight) / 2 + 6);
-  if (ioVisita && r) { x = Math.min(r.right, innerWidth - 24) - largura * 0.9 - topo.left; y = Math.max(r.top, topo.bottom) - topo.top - largura * 0.25; }
+  const vao = celular ? 12 : 30, dir = balao.dataset.lado === 'direita';
+  const x = dir ? balao.offsetLeft + balao.offsetWidth + vao : balao.offsetLeft - largura - vao;
+  const y = balao.offsetTop + Math.max(celular ? 8 : 0, Math.min(celular ? 14 : 60, (balao.offsetHeight - ioEl.offsetHeight) / 2));
+  balao.style.setProperty('--bico', (y - balao.offsetTop + largura * 0.42) + 'px');
   if (ioX !== null && Math.abs(ioX - x) > 40 && !ioCalmo) { ioEl.style.setProperty('--inclina', (x > ioX ? 8 : -8) + 'deg'); ioEl.style.setProperty('--deriva', (x > ioX ? -22 : 22) + 'px'); ioEl.classList.add('voando'); clearTimeout(ioEl._t); ioEl._t = setTimeout(()=>ioEl.classList.remove('voando'), 900); }
   ioX = x; ioEl.style.left = x + 'px'; ioEl.style.top = y + 'px';
 }
 function ioIr(index, scroll){
   ioHumorSet(ioHumor[index] || 'neutra');
+  ioLado(ioModulos.indexOf(lessons[index][0]) % 2 ? 'direita' : 'esquerda');
   ioAlvo = document.querySelector(ioAlvos[index]) || byId('content');
   if (scroll) {
     const falta = ioAlvo.getBoundingClientRect().top - ioAltura() - 14;
     if (Math.abs(falta) > 20) scrollTo({ top: Math.max(0, scrollY + falta), behavior: ioCalmo ? 'auto' : 'smooth' });
   }
-  clearTimeout(ioVolta); ioVisita = false;
-  if (scroll && !ioCalmo && innerWidth > 740) { setTimeout(()=>{ ioVisita = true; ioPosicionar(); }, 500); ioVolta = setTimeout(()=>{ ioVisita = false; ioPosicionar(); }, 2600); }
-  setTimeout(ioPosicionar, scroll ? 450 : 30);
+  ioPosicionar(); setTimeout(ioPosicionar, scroll ? 450 : 30);
 }
-function ioFim(){ ioAlvo = null; ioVisita = false; clearTimeout(ioVolta); ioHumorSet('comemorando'); ioPosicionar(); }
+function ioFim(){ ioAlvo = null; ioHumorSet('comemorando'); ioPosicionar(); }
 let ioRaf; addEventListener('scroll', ()=>{ cancelAnimationFrame(ioRaf); ioRaf = requestAnimationFrame(ioPosicionar); }, {passive:true});
 addEventListener('resize', ioPosicionar);
+new ResizeObserver(()=>ioPosicionar()).observe(palco);
+
+// ===== Menu lateral: recolhe para uma barra só de ícones e lembra a escolha =====
+const recolher = byId('recolher');
+function menuRecolhido(sim){
+  document.querySelector('.layout').classList.toggle('recolhido', sim);
+  recolher.setAttribute('aria-expanded', !sim);
+  recolher.title = sim ? 'Abrir menu' : 'Recolher menu'; recolher.setAttribute('aria-label', recolher.title);
+}
+let menuSalvo = false; try { menuSalvo = localStorage.getItem('menu-recolhido') === '1'; } catch {}
+menuRecolhido(menuSalvo);
+recolher.onclick = ()=>{ const sim = !document.querySelector('.layout').classList.contains('recolhido'); menuRecolhido(sim); try { localStorage.setItem('menu-recolhido', sim ? '1' : '0'); } catch {} };
+// com a barra recolhida, o nome do módulo aparece ao passar o mouse
+menu.addEventListener('mouseover', e=>{ const b = e.target.closest('.nav-item'); if (b) b.title = document.querySelector('.recolhido') ? b.children[1].textContent : ''; });
 setInterval(()=>{ if (ioCalmo || /processando|comemorando/.test(ioEl.className)) return; ioEl.classList.add('piscando'); setTimeout(()=>ioEl.classList.remove('piscando'),140); }, 3800);
 
 let position = 0;
