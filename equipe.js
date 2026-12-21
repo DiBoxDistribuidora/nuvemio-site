@@ -16,7 +16,7 @@ const equipe = [
       ['fonte','Quadro da operação · 20/12 · 19h16']
     ],
     expressoes:[['analisando','Analisando números'],['sorriso','Sorriso padrão'],['pensativo','Pensativo'],['comemorando','Comemorando'],['piscadinha','Piscadinha']],
-    pasta:'dio'
+    pasta:'dio', vozes:{pt:'assets/vozes/dio-pt.mp3', en:'assets/vozes/dio-en.mp3'}
   },
   {
     id:'eq-io', canal:'App Nuvem IO.', nome:'IO.', cargo:'Assistente visual',
@@ -29,7 +29,7 @@ const equipe = [
       ['Relatórios e alertas','Resume a operação e aponta o que mudou desde a última visita.']
     ],
     expressoes:[['neutra','Neutra'],['feliz','Feliz'],['processando','Processando'],['alerta','Alerta'],['comemorando','Comemorando'],['piscadinha','Piscadinha']],
-    pasta:'io'
+    pasta:'io', vozes:{pt:'assets/vozes/io-pt.mp3', en:'assets/vozes/io-en.mp3'}
   },
   {
     id:'eq-comercial', canal:'WhatsApp comercial', nome:'Personas do Comercial', cargo:'Atendentes de IA',
@@ -46,7 +46,7 @@ const equipe = [
       ['Duda','DiBox Distribuidora, atacado B2B','Cliente nº 2 · piloto','']
     ],
     expressoes:[['neutra','Neutra'],['sorrindo','Sorrindo'],['explicando','Explicando'],['surpresa','Surpresa positiva'],['piscando','Piscando'],['apontando','Apontando']],
-    pasta:'dandara', legendaExpressoes:'Ficha oficial da Dandara · seis expressões de referência'
+    pasta:'dandara', vozes:{pt:'assets/vozes/dandara-pt.mp3', en:'assets/vozes/dandara-en.mp3'}, nomeVoz:'Dandara', legendaExpressoes:'Ficha oficial da Dandara · seis expressões de referência'
   }
 ];
 
@@ -75,6 +75,7 @@ function mostrarEquipe(alvo) {
     texto.append(element('span',p.canal,'equipe-canal'));
     const h = element('h2'); h.append(p.nome+' ', element('small',p.cargo)); texto.append(h);
     texto.append(element('p',p.resumo,'equipe-resumo'));
+    if (p.vozes) texto.append(botoesVoz(p));
     const lista = element('ul',null,'equipe-pontos');
     for (const [t,d] of p.pontos) { const li = element('li'); li.append(element('strong',t),element('span',d)); lista.append(li); }
     texto.append(lista);
@@ -116,4 +117,25 @@ function mostrarEquipe(alvo) {
     exp.append(fila); card.append(exp);
     alvo.append(card);
   }
+}
+
+// ===== Vozes: ouvir cada personagem em português e inglês =====
+let vozAtual = null, vozBotao = null;
+function pararVoz(){ if (vozAtual){ vozAtual.pause(); vozAtual = null; } if (vozBotao){ vozBotao.classList.remove('tocando'); vozBotao = null; } }
+function botoesVoz(p){
+  const linha = element('div',null,'equipe-vozes');
+  linha.append(element('span','Ouça '+(p.nomeVoz||p.nome)+':','equipe-vozes-rot'));
+  for (const [lang,rot] of [['pt','🇧🇷 Português'],['en','🇺🇸 English']]){
+    const b = element('button',null,'voz-btn'); b.type='button';
+    b.append(element('span','▶','voz-icone'), element('span',rot));
+    b.setAttribute('aria-label','Ouvir '+(p.nomeVoz||p.nome)+' em '+(lang==='pt'?'português':'inglês'));
+    b.addEventListener('click',()=>{
+      const mesmo = vozBotao === b; pararVoz(); if (mesmo) return;
+      const a = new Audio(p.vozes[lang]); vozAtual = a; vozBotao = b; b.classList.add('tocando');
+      a.addEventListener('ended',pararVoz); a.addEventListener('error',()=>{ pararVoz(); b.disabled = true; b.title='Áudio em breve'; });
+      a.play().catch(pararVoz);
+    });
+    linha.append(b);
+  }
+  return linha;
 }

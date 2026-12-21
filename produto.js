@@ -527,6 +527,7 @@ function toggle(section, enabled) {
 function render() {
   disposeView?.();
   disposeView = undefined;
+  if (typeof pararVoz === 'function') pararVoz();
   const section = sections.find(item=>item.key === current);
   byId('title').textContent = section.label;
   byId('subtitle').textContent = descriptions[current];
