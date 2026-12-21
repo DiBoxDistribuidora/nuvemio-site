@@ -48,7 +48,7 @@ const equipe = [
     ],
     zap:{titulo:'· Nuvem Go.', avatar:'assets/equipe/dandara-sorrindo.jpg', rotulo:'Conversa ilustrativa', quem:'Cliente', quemEn:'Customer', pt:'Oi! Quero comprar no atacado, pode me ajudar?', en:'Dandara, say hi to Meta!'},
     expressoes:[['neutra','Neutra'],['sorrindo','Sorrindo'],['explicando','Explicando'],['surpresa','Surpresa positiva'],['piscando','Piscando'],['apontando','Apontando']],
-    pasta:'dandara', vozes:{pt:'assets/vozes/dandara-pt.mp3', en:'assets/vozes/dandara-en.mp3'}, nomeVoz:'Dandara', legendaExpressoes:'Ficha oficial da Dandara · seis expressões de referência'
+    pasta:'dandara', vozes:{pt:'assets/vozes/dandara-pt.mp3', en:'assets/vozes/dandara-en.mp3'}, videos:{pt:'assets/videos/dandara-pt.mp4'}, nomeVoz:'Dandara', legendaExpressoes:'Ficha oficial da Dandara · seis expressões de referência'
   }
 ];
 
