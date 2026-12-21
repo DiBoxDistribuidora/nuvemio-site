@@ -132,8 +132,8 @@ const falas = {
 
 // ===== Rosto falando: a imagem oficial ganha boca, piscada e movimento de cabeça (WebGL) =====
 const rostos = {
-  dio:{ tam:[390,495], boca:[194.4,153.5], meia:29, sag:11.5, ang:.122, abre:0, queixo:40, pescoco:[188,214], corte:[196,250], olhos:[[175.6,107.6,11,7],[222.6,113,11,7]], pele:[.80,.52,.36], dentes:0 },
-  dandara:{ tam:[600,740], boca:[300.8,238.4], meia:33, sag:6.6, ang:-.046, abre:0, queixo:46, pescoco:[303,312], corte:[290,372], olhos:[[256,177.5,22,14.5],[341,173.5,22,14.5]], pele:[.62,.30,.14], dentes:1 }
+  dio:{ tam:[1024,1280], boca:[512,438], meia:84, sag:16, ang:0, abre:0, queixo:110, pescoco:[505,560], corte:[470,650], olhos:[[442,306,31,18],[598,312,31,18]], pele:[.85,.55,.38], dentes:0 },
+  dandara:{ tam:[1024,1280], boca:[516,468], meia:58, sag:8, ang:0, abre:0, queixo:80, pescoco:[520,570], corte:[480,650], olhos:[[436,352,40,24],[599,350,40,24]], pele:[.66,.31,.14], dentes:1 }
 };
 const rostoVS = 'attribute vec2 a;varying vec2 v;void main(){v=vec2(a.x*.5+.5,.5-a.y*.5);gl_Position=vec4(a,0.,1.);}';
 const rostoFS = `precision highp float;varying vec2 v;uniform sampler2D img;uniform vec2 tam,boca,pescoco,corte,mov;uniform float meia,sag,ang,abre,queixo,gira,resp,pisca,dentes;uniform vec4 o1,o2;uniform vec3 pele;

@@ -2,7 +2,7 @@
 const equipe = [
   {
     id:'eq-dio', canal:'WhatsApp executivo', nome:'DIO.', artigo:'o', cargo:'Diretor de IA',
-    foto:'assets/equipe/dio-relatorio.jpg', alt:'DIO., diretor de IA: homem de óculos e blazer azul-marinho, sorrindo e mostrando um tablet com gráfico de crescimento',
+    foto:'assets/equipe/dio-celular.jpg', alt:'DIO., diretor de IA: homem de óculos e blazer azul-marinho gravando um áudio no celular',
     resumo:'O DIO. leva a diretoria para o bolso do dono. Ele conversa com o dono e os sócios pelo WhatsApp e responde com os números da própria operação.',
     pontos:[
       ['Pergunta por texto ou áudio','“Como foi a semana?”, “Mudou alguma coisa nas lojas?”. O DIO. responde em linguagem de gente.'],
@@ -34,7 +34,7 @@ const equipe = [
   },
   {
     id:'eq-comercial', canal:'WhatsApp comercial', nome:'Personas do Comercial', cargo:'Atendentes de IA',
-    foto:'assets/equipe/dandara-busto.jpg', alt:'Dandara, atendente da Nuvem Go.: jovem negra de cabelo cacheado, com uniforme azul-marinho e crachá',
+    foto:'assets/equipe/dandara-celular.jpg', alt:'Dandara, atendente da Nuvem Go.: jovem negra de cabelo cacheado, com uniforme azul-marinho e crachá, gravando um áudio no celular',
     resumo:'A atendente de IA vende no número da própria empresa. Cada cliente ganha a sua, com nome, voz e regras próprias.',
     pontos:[
       ['Atende e orça','Catálogo, preços e orçamento na hora, com as regras da empresa.'],
