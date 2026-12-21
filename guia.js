@@ -58,7 +58,7 @@ const lessons = [
 const ioAlvos = ['#period','.panel.chart','#eq-dio','#eq-io','#eq-comercial','.flow-map','.flow-details','.abas-fluxo','.mapa-janela','.mapa-janela','.mapa-janela','#content .metrics','#content .table-wrap','.channel-grid','#content .module','#content .metrics','#content .table-wrap','#content .table-wrap'];
 // Passeio da moldura: em cada passo ela percorre estes itens, um por um, e termina no conjunto
 const ioPasseios = {
-  0:['#content .metric','#content .metrics'], 1:['#content .panel:last-child','.panel.chart'], 5:['.flow-row','.flow-map'],
+  0:['#content .metric','#content .metrics'], 1:['.panel.chart, #content .panel:last-child','.panel.chart'], 5:['.flow-row','.flow-map'],
   11:['#content .metric, #content .panel','#content .metrics'], 12:['#content .panel:nth-child(2) tbody tr','#content .table-wrap'],
   13:['.channel-grid>*','.channel-grid'], 15:['#content .metric','#content .metrics'],
   16:['#content tbody tr','#content .table-wrap'], 17:['#content .panel:first-child tbody tr','#content .table-wrap'] };
@@ -151,42 +151,69 @@ let ioVoltas = 0;
     ioCircular();
   }, 2400 + Math.random()*1300);
 })();
+// O passeio tem duas fases. 1) Guiado: percorre os itens do passo, rolando a página se precisar.
+// 2) Livre: circula sem parar pelo que estiver na tela, e acompanha a pessoa quando ela rola.
+const ioItens = '#period,#content .metric,#content .panel:not(.flow-map):not(.engenharia),.flow-row,#content .module,.equipe-visual,.zap,.equipe-pontos li,.persona,.equipe-expressoes,.abas-fluxo,.faixa-marcas,.mapa-janela';
+let ioRolaAte = 0;
+function ioRolar(d){ ioRolaAte = performance.now() + 1100; scrollTo({ top: Math.max(0, scrollY + d), behavior: ioCalmo ? 'auto' : 'smooth' }); }
 function ioParar(){ clearTimeout(ioPasso); ioPasso = null; ioFoco.classList.remove('passeando'); }
+function ioFocar(el, rumo){ ioAlvo = el; ioFoco.classList.add('passeando'); ioPosicionar(); ioVoar(rumo); }
+function ioNaTela(){
+  const teto = palco.getBoundingClientRect().bottom - 12, piso = innerHeight + 6;
+  const todos = [...document.querySelectorAll(ioItens)].map(el=>({el, r:el.getBoundingClientRect()})).filter(o=>o.r.height > 0);
+  const inteiros = todos.filter(o=>o.r.top >= teto && o.r.bottom <= piso);
+  const grandes = todos.filter(o=>!inteiros.includes(o) && Math.min(o.r.bottom,piso) - Math.max(o.r.top,teto) > Math.min(o.r.height*.6,(piso-teto)*.45));
+  return [...inteiros, ...grandes].sort((x,y)=>Math.max(x.r.top,teto) - Math.max(y.r.top,teto) || x.r.left - y.r.left).map(o=>o.el);
+}
+function ioSeguir(){
+  clearTimeout(ioPasso);
+  const ir = ()=>{
+    ioPasso = setTimeout(ir, 2000);
+    if (cenaAtual || document.hidden) return;
+    const lista = ioNaTela(); if (!lista.length) return;
+    const k = lista.indexOf(ioAlvo);
+    if (k === lista.length-1 && k > 0 && ioRumo === 'pouso') return ioVoar(innerWidth > 740 ? 'outro' : 'casa');   // fim da volta: passa no balão
+    if (lista.length === 1 && k === 0) { const l = ['meio','baixo','pouso']; return ioVoar(l[(l.indexOf(ioRumo)+1) % 3]); }   // só um quadro na tela: ela passeia em volta dele
+    ioFocar(lista[(k+1) % lista.length], 'pouso');
+  };
+  ioPasso = setTimeout(ir, 450);
+}
 function ioPassear(index){
-  ioParar(); const roteiro = ioPasseios[index]; if (!roteiro) return;
-  const total = Math.min(8, document.querySelectorAll(roteiro[0]).length); if (!total) return;
+  ioParar();
+  const roteiro = ioPasseios[index];
+  const total = roteiro ? Math.min(8, document.querySelectorAll(roteiro[0]).length) : 0;
+  if (!total) { ioPasso = setTimeout(ioSeguir, 5500); return; }
   const pausa = Math.min(1900, 10800 / total); let k = 0;
   const ir = ()=>{
-    if (position !== index) return ioParar();
     if (cenaAtual) { ioPasso = setTimeout(ir, 1000); return; }
-    const fim = k >= total, el = fim ? document.querySelector(roteiro[1]) : document.querySelectorAll(roteiro[0])[k];
-    if (!el) return ioParar();
-    k++; ioAlvo = el; ioFoco.classList.add('passeando');
+    const el = document.querySelectorAll(roteiro[0])[k++];
+    if (!el || k > total) return ioSeguir();
     const r = el.getBoundingClientRect(), teto = ioAltura() + 10;
-    const d = fim ? 0 : r.top < teto ? r.top - teto : Math.min(r.top - teto, Math.max(0, r.bottom - innerHeight + 18));
-    if (Math.abs(d) > 4) scrollTo({ top: scrollY + d, behavior: ioCalmo ? 'auto' : 'smooth' });
-    ioPosicionar();
-    ioVoar(fim ? 'outro' : 'pouso');
-    if (fim) setTimeout(ioParar, 700); else ioPasso = setTimeout(ir, pausa);
+    const d = r.top < teto ? r.top - teto : Math.min(r.top - teto, Math.max(0, r.bottom - innerHeight + 18));
+    if (Math.abs(d) > 4) ioRolar(d);
+    ioFocar(el, 'pouso'); ioPasso = setTimeout(ir, pausa);
   };
   ioPasso = setTimeout(ir, 3000);
 }
-// se a pessoa assume a rolagem, a moldura para onde está
-for (const ev of ['wheel','touchmove']) addEventListener(ev, ()=>{ if (ioPasso) ioParar(); }, {passive:true});
+// a pessoa rolou (roda, dedo, teclado ou barra): a moldura vai para o que ela está vendo
+let ioRolou;
+function ioPessoaRolou(){ if (cenaAtual) return; clearTimeout(ioPasso); ioPasso = 1; clearTimeout(ioRolou); ioRolou = setTimeout(ioSeguir, 260); }
+for (const ev of ['wheel','touchmove']) addEventListener(ev, e=>{ if (!e.ctrlKey && !(e.target.closest && e.target.closest('.sidebar,.mapa-janela'))) { ioRolaAte = 0; ioPessoaRolou(); } }, {passive:true});
+addEventListener('scroll', ()=>{ if (performance.now() > ioRolaAte) ioPessoaRolou(); }, {passive:true});
 function ioIr(index, scroll){
   ioHumorSet(ioHumor[index] || 'neutra');
   ioLado(ioModulos.indexOf(lessons[index][0]) % 2 ? 'direita' : 'esquerda');
   ioAlvo = document.querySelector(ioAlvos[index]) || byId('content');
   if (scroll) {
     const falta = ioAlvo.getBoundingClientRect().top - ioAltura() - 14;
-    if (Math.abs(falta) > 20) scrollTo({ top: Math.max(0, scrollY + falta), behavior: ioCalmo ? 'auto' : 'smooth' });
+    if (Math.abs(falta) > 20) ioRolar(falta); else ioRolaAte = performance.now() + 700;
     // imagens que carregam no caminho empurram a página: confere a posição uma vez
-    const alvo = ioAlvo; setTimeout(()=>{ if (ioAlvo !== alvo || cenaAtual || !alvo.isConnected) return; const d = alvo.getBoundingClientRect().top - ioAltura() - 14; if (d > 40 && d < innerHeight * 1.5) scrollTo({ top: scrollY + d, behavior: ioCalmo ? 'auto' : 'smooth' }); }, 1100);
+    const alvo = ioAlvo; setTimeout(()=>{ if (ioAlvo !== alvo || cenaAtual || !alvo.isConnected) return; const d = alvo.getBoundingClientRect().top - ioAltura() - 14; if (d > 40 && d < innerHeight * 1.5) ioRolar(d); }, 1100);
   }
   ioPosicionar(); setTimeout(ioPosicionar, scroll ? 450 : 30);
   ioVoltas = 0; ioVoar('casa'); ioPassear(index);
 }
-function ioFim(){ ioParar(); ioVoar('casa'); ioAlvo = null; ioHumorSet('comemorando'); ioPosicionar(); }
+function ioFim(){ ioParar(); ioVoar('casa'); ioPasso = setTimeout(ioSeguir, 6000); ioAlvo = null; ioHumorSet('comemorando'); ioPosicionar(); }
 let ioRaf; addEventListener('scroll', ()=>{ cancelAnimationFrame(ioRaf); ioRaf = requestAnimationFrame(ioPosicionar); }, {passive:true});
 addEventListener('resize', ioPosicionar);
 new ResizeObserver(()=>ioPosicionar()).observe(palco);
