@@ -192,3 +192,21 @@ button.audio-play{cursor:pointer;background:var(--accent);color:#1a0d05}
 .audio-tempo{font-size:11.5px;font-variant-numeric:tabular-nums;color:#c3cfd6;min-width:28px;text-align:right}
 .audio-texto{margin:7px 0 0;font-size:13px;line-height:1.45;color:#d5dee3}
 .em-cena #io,.em-cena .guia,.em-cena #io-foco{opacity:0!important;pointer-events:none;visibility:hidden}
+
+/* IO. voando: sai do quadro, passa pelo cartão e volta para perto da tela */
+.equipe-io{isolation:isolate;background:radial-gradient(circle at 50% 38%,#36518c,#14213f 58%,#0b1326)}
+.equipe-io::before,.equipe-io::after{content:"";position:absolute;inset:0;z-index:-1;border-radius:18px;pointer-events:none;background-repeat:repeat-x}
+.equipe-io::before{opacity:.5;background-image:radial-gradient(1.6px 1.6px at 30px 40px,#fff,#0000),radial-gradient(1.4px 1.4px at 110px 130px,#c4f3ff,#0000),radial-gradient(2px 2px at 190px 70px,#ffd2ab,#0000),radial-gradient(1.4px 1.4px at 230px 210px,#fff,#0000),radial-gradient(1.6px 1.6px at 70px 280px,#c4f3ff,#0000);background-size:260px 340px;background-repeat:repeat;animation:ceu 40s linear infinite}
+.equipe-io::after{opacity:.2;background-image:radial-gradient(60px 18px at 90px 60%,#dfeaff,#0000),radial-gradient(90px 24px at 250px 78%,#dfeaff,#0000),radial-gradient(50px 14px at 330px 26%,#dfeaff,#0000);background-size:400px 100%;animation:nuvens 26s linear infinite}
+@keyframes ceu{to{background-position:-260px 0}}@keyframes nuvens{to{background-position:-400px 0}}
+.equipe-io.voando::before{animation-duration:9s}.equipe-io.voando::after{animation-duration:5s}
+.equipe-io.voando{overflow:visible;z-index:6}
+.equipe-visual.voando .io-cena{z-index:7;will-change:transform}
+.voando .io-sombra{opacity:0;animation:none}
+.equipe-io:not(.voando) .io-cena{animation:passeio 9s ease-in-out infinite}
+@keyframes passeio{0%,100%{transform:translate(-7%,2%) rotate(-3deg)}25%{transform:translate(6%,-7%) rotate(3deg)}50%{transform:translate(9%,4%) rotate(4deg)}75%{transform:translate(-5%,-5%) rotate(-4deg)}}
+.io-rastro{position:absolute;z-index:6;pointer-events:none;background:#fe8a2e;clip-path:polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%);animation:rastro 1.1s ease-out forwards}
+@keyframes rastro{from{opacity:.95;transform:scale(1.2)}to{opacity:0;transform:translateY(26px) scale(.2) rotate(90deg)}}
+.cena-legenda,.cena-aviso{z-index:8}
+.cena-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top;opacity:0;transition:opacity .18s}
+.cena-video.on{opacity:1}

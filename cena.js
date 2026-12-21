@@ -132,8 +132,8 @@ const falas = {
 
 // ===== Rosto falando: a imagem oficial ganha boca, piscada e movimento de cabeça (WebGL) =====
 const rostos = {
-  dio:{ tam:[390,495], boca:[194.4,153.5], meia:29, sag:11.5, ang:.122, abre:13, queixo:40, pescoco:[188,214], corte:[196,250], olhos:[[175.6,107.6,11,7],[222.6,113,11,7]], pele:[.80,.52,.36], dentes:0 },
-  dandara:{ tam:[600,740], boca:[300.8,238.4], meia:33, sag:6.6, ang:-.046, abre:19, queixo:46, pescoco:[303,312], corte:[290,372], olhos:[[256,177.5,22,14.5],[341,173.5,22,14.5]], pele:[.62,.30,.14], dentes:1 }
+  dio:{ tam:[390,495], boca:[194.4,153.5], meia:29, sag:11.5, ang:.122, abre:0, queixo:40, pescoco:[188,214], corte:[196,250], olhos:[[175.6,107.6,11,7],[222.6,113,11,7]], pele:[.80,.52,.36], dentes:0 },
+  dandara:{ tam:[600,740], boca:[300.8,238.4], meia:33, sag:6.6, ang:-.046, abre:0, queixo:46, pescoco:[303,312], corte:[290,372], olhos:[[256,177.5,22,14.5],[341,173.5,22,14.5]], pele:[.62,.30,.14], dentes:1 }
 };
 const rostoVS = 'attribute vec2 a;varying vec2 v;void main(){v=vec2(a.x*.5+.5,.5-a.y*.5);gl_Position=vec4(a,0.,1.);}';
 const rostoFS = `precision highp float;varying vec2 v;uniform sampler2D img;uniform vec2 tam,boca,pescoco,corte,mov;uniform float meia,sag,ang,abre,queixo,gira,resp,pisca,dentes;uniform vec4 o1,o2;uniform vec3 pele;
@@ -205,6 +205,23 @@ function criarIO(){
   io.innerHTML = '<div class="io-fala-corpo"><div class="io-flutua"><img class="io-corpo" src="assets/io-corpo-branca.png" alt="IO., nuvem branca pixelada com visor azul-marinho"><div class="io-visor"><i class="io-olho e"></i><i class="io-olho d"></i></div><span class="io-brilho b1"></span><span class="io-brilho b2"></span><span class="io-brilho b3"></span></div></div><div class="io-sombra"></div><div class="io-estrela"><img src="assets/io-estrela.png" alt=""></div>';
   return io;
 }
+// Rota do voo: [momento, x, y, tamanho] em fração da largura do quadro. Ela sai do quadro, passa pelo cartão e volta.
+const rotaLarga = [[0,0,0,1],[.07,0,-.2,1.05],[.16,-.2,-.02,.85],[.27,.5,-.3,.72],[.4,1.35,-.1,.66],[.5,1.7,.3,.7],[.6,1.05,.55,.8],[.7,.3,.34,.95],[.8,-.05,.02,1.42],[.9,.04,-.04,1.36],[1,0,0,1]];
+const rotaCelular = [[0,0,0,1],[.07,0,-.16,1.05],[.18,-.24,-.06,.8],[.3,.02,-.3,.62],[.42,.27,-.05,.75],[.54,.05,.22,.95],[.66,-.26,.05,.8],[.8,0,.02,1.35],[.9,.03,-.03,1.3],[1,0,0,1]];
+function pontoRota(rota,u){ let i = 0; while (i < rota.length-2 && u > rota[i+1][0]) i++;
+  const p = k => rota[Math.max(0,Math.min(rota.length-1,k))], a = p(i), b = p(i+1), x = Math.min(1,Math.max(0,(u-a[0])/(b[0]-a[0]))), c = k => { const y0=p(i-1)[k],y1=a[k],y2=b[k],y3=p(i+2)[k]; return .5*(2*y1+(y2-y0)*x+(2*y0-5*y1+4*y2-y3)*x*x+(3*y1-y0-3*y2+y3)*x*x*x); };
+  return [c(1),c(2),c(3)]; }
+function voar(io, visual, u, nivel){
+  const L = visual.clientWidth, rota = innerWidth > 900 ? rotaLarga : rotaCelular, [x,y,e] = pontoRota(rota,u), v = io._v || (io._v = {x:0,g:0,n:0,s:0});
+  v.n += (nivel-v.n)*.35; const vx = x-v.x; v.x = x; v.g += (Math.max(-24,Math.min(24,vx*1500))-v.g)*.12;
+  io.style.transform = `translate(${x*L}px,${y*L-v.n*9}px) rotate(${v.g}deg) scale(${e})`;
+  io.firstChild.style.transform = `scale(${1+v.n*.05},${1-v.n*.05})`;
+  visual.classList.add('voando'); if (u > .16) visual.querySelector('.cena-aviso').classList.remove('on');
+  const agora = performance.now();
+  if (Math.abs(vx) > .002 && agora-v.s > 55){ v.s = agora; const f = element('i',null,'io-rastro'), t = 6+Math.random()*9; f.style.cssText = `left:${L/2+(x-Math.sign(vx)*.2)*L+(Math.random()-.5)*34}px;top:${visual.clientHeight*.46+y*L+(Math.random()-.5)*46}px;width:${t}px;height:${t}px;${Math.random()<.45?'background:#c4f3ff':''}`; visual.append(f); setTimeout(()=>f.remove(),1100); }
+}
+function pousar(io){ io._v = null; io.style.transform = ''; io.firstChild.style.transform = ''; const v = io.closest('.equipe-visual'); if (v){ v.classList.remove('voando'); v.querySelectorAll('.io-rastro').forEach(x=>x.remove()); } }
+
 const ioHumores = {pt:['alerta','piscadinha','feliz','comemorando'],en:['feliz','alerta','piscadinha','comemorando']};
 
 // ===== Conversa por áudio no WhatsApp =====
@@ -256,20 +273,21 @@ function montarCena(p, visual, chave){
   function tocar(lang){
     const repetido = cenaAtual && cenaAtual.p === p && cenaAtual.lang === lang; pararCena(); if (repetido) return;
     pausarTour(); document.body.classList.add('em-cena');
-    const f = falas[chave+'-'+lang], a = new Audio(p.vozes[lang]), espera = []; let raf = 0, ultima = -1;
+    const f = falas[chave+'-'+lang], temVideo = p.videos && p.videos[lang], a = temVideo ? document.createElement('video') : new Audio(p.vozes[lang]), espera = [];
+    if (temVideo){ a.src = p.videos[lang]; a.playsInline = true; a.preload = 'auto'; a.className = 'cena-video'; visual.insertBefore(a, legenda); } let raf = 0, ultima = -1;
     // libera o som no toque (iPhone) e só fala depois da pergunta
     a.muted = true; const lib = a.play(); if (lib) lib.then(()=>{ if (!cena.falando){ a.pause(); a.currentTime = 0; } }).catch(()=>{});
     const cena = cenaAtual = {p,lang,rosto,falando:false,
       nivel(){ const x = a.currentTime*20, i = Math.floor(x), v = k => parseInt(f.env[k]||'0',36)/35; return v(i)+(v(i+1)-v(i))*(x-i); },
-      fim(){ espera.forEach(clearTimeout); cancelAnimationFrame(raf); cena.falando=false; a.pause(); ver.hidden=false; legenda.textContent=''; visual.classList.remove('falando');
+      fim(){ espera.forEach(clearTimeout); cancelAnimationFrame(raf); cena.falando=false; a.pause(); if (temVideo) a.remove(); ver.hidden=false; legenda.textContent=''; visual.classList.remove('falando');
         if (botoes[lang]) botoes[lang].classList.remove('tocando');
         if (chat){ status.textContent='online'; balao.eu.el.classList.remove('oculto'); balao.ele.el.classList.remove('oculto'); balao.eu.ativo(false); balao.ele.ativo(false); balao.eu.progresso(0); balao.ele.progresso(0); }
-        if (io){ io.className='io io-cena feliz'; io.firstChild.style.transform=''; aviso.classList.remove('on'); } } };
+        if (io){ io.className='io io-cena feliz'; pousar(io); aviso.classList.remove('on'); } } };
     const dep = (ms,fn)=>espera.push(setTimeout(()=>{ if (cenaAtual === cena) fn(); },ms));
     ver.hidden = true; if (botoes[lang]) botoes[lang].classList.add('tocando');
     const falar = ()=>{
       if (chat){ status.textContent='online'; balao.ele.el.classList.remove('oculto'); balao.ele.ativo(true); }
-      visual.classList.add('falando'); a.muted=false; a.currentTime=0; cena.falando=true;
+      visual.classList.add('falando'); if (temVideo) a.classList.add('on'); a.muted=false; a.currentTime=0; cena.falando=true;
       a.play().catch(()=>{ if (cenaAtual===cena) pararCena(); });
       a.addEventListener('ended',()=>dep(500,pararCena)); a.addEventListener('error',()=>{ if (cenaAtual===cena) pararCena(); });
       (function quadro(){
@@ -277,8 +295,7 @@ function montarCena(p, visual, chave){
         const t = a.currentTime; let k = 0; f.legenda.forEach((l,i)=>{ if (t >= l[0]) k = i; });
         if (k !== ultima){ ultima = k; legenda.textContent = f.legenda[k][1]; if (io) io.className = 'io io-cena falando '+ioHumores[lang][k]; }
         if (chat) balao.ele.progresso(Math.min(1,t/f.dur));
-        if (io && !cenaCalma){ const n = a.ended?0:cena.nivel(); io._n = (io._n||0)+(n-(io._n||0))*.35; const e = io._n;
-          io.firstChild.style.transform = `translate(${Math.sin(t*2.1)*12}px,${-e*12}px) rotate(${Math.sin(t*2.6)*5}deg) scale(${1+e*.05},${1-e*.045+Math.abs(Math.sin(t*5))*.012})`; }
+        if (io && !cenaCalma) voar(io, visual, Math.min(1,t/f.dur), a.ended?0:cena.nivel());
         raf = requestAnimationFrame(quadro);
       })();
     };
