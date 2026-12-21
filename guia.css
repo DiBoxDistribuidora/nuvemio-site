@@ -1,0 +1,96 @@
+/* Guia do painel com a IO. oficial (Ficha oficial — IO., 20/12/2026) */
+.brand img{width:184px;height:47px}
+.brand span{display:none}
+
+/* Balão de fala */
+.guia{position:fixed;z-index:31;left:0;top:0;width:min(380px,calc(100vw - 32px));box-sizing:border-box;padding:16px 18px 14px;background:#101d31f2;color:#eff5ff;border:1px solid #fa8534;border-radius:16px;box-shadow:0 18px 48px #020812aa,0 0 0 1px #ffffff10 inset;backdrop-filter:blur(14px);transition:left .9s cubic-bezier(.45,.05,.25,1),top .9s cubic-bezier(.45,.05,.25,1),opacity .3s}
+.guia::before{content:"";position:absolute;width:14px;height:14px;background:#101d31;border:1px solid #fa8534;transform:rotate(45deg);top:var(--seta-y,28px)}
+.guia[data-lado=cima]::before{display:none}
+.guia p .falta{visibility:hidden}
+.guia-top,.controles{display:flex;align-items:center;gap:.55rem;flex-wrap:wrap}
+.guia-top strong{font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;color:#ffbd87}
+.guia-top span{margin-left:auto;font-variant-numeric:tabular-nums;font-size:.85rem;color:#b4c9dd}
+.guia h2{margin:6px 0 4px;font-size:1.08rem;line-height:1.3}
+.guia p{margin:0 0 12px;line-height:1.45;font-size:.95rem}
+.controles button,.controles a{padding:6px 11px;border:1px solid #657a92;color:#fff;background:#192a43;border-radius:8px;font:inherit;font-size:.9rem;cursor:pointer;text-decoration:none}
+.controles button:hover,.controles a:hover{border-color:#fa8534}
+.controles a{margin-left:auto}
+.controles button:disabled{opacity:.45;cursor:default}
+
+/* Destaque do que a IO. está explicando */
+#io-foco{position:fixed;z-index:29;pointer-events:none;border:2px solid #fa8534;border-radius:16px;box-shadow:0 0 0 4px #fa853426,0 0 28px #fa853455;opacity:0;transition:left .9s cubic-bezier(.45,.05,.25,1),top .9s cubic-bezier(.45,.05,.25,1),width .9s,height .9s,opacity .4s}
+#io-foco.on{opacity:1}
+
+/* A IO. */
+.io{position:fixed;z-index:30;left:0;top:0;width:132px;pointer-events:none;transition:left .9s cubic-bezier(.45,.05,.25,1),top .9s cubic-bezier(.45,.05,.25,1)}
+.io-flutua{position:relative;animation:io-flutua 3.2s ease-in-out infinite;transition:transform .5s}
+.io.voando .io-flutua{transform:rotate(var(--inclina,0deg)) scale(.96)}
+.io-corpo{display:block;width:100%;height:auto;filter:drop-shadow(0 8px 14px #02081266)}
+.io-sombra{width:60%;height:10px;margin:10px auto 0;border-radius:50%;background:radial-gradient(#000a,#0000 70%);animation:io-sombra 3.2s ease-in-out infinite}
+@keyframes io-flutua{0%,100%{translate:0 0}50%{translate:0 -9px}}
+@keyframes io-sombra{0%,100%{transform:scale(1);opacity:.55}50%{transform:scale(.8);opacity:.35}}
+
+/* Visor e olhos desenhados por cima, para as expressões */
+.io-visor{position:absolute;left:23.2%;top:40.8%;width:46.6%;height:33.2%;border-radius:9px;background:linear-gradient(180deg,#0f2a4f,#0b2244 55%,#0a1d3b);box-shadow:inset 0 1px 0 #ffffff22,inset 0 -2px 4px #0006}
+.io-olho{position:absolute;top:21%;width:16%;height:54%;border-radius:3px;background:#c4f3ff;box-shadow:0 0 6px #7fe3ff,0 0 12px #49c9ff99;transform-origin:center;transition:all .25s}
+.io-olho.e{left:15%}.io-olho.d{left:69%}
+.io.piscando .io-olho{transform:scaleY(.12)}
+.io.falando .io-olho{animation:io-fala .32s ease-in-out infinite alternate}
+@keyframes io-fala{from{filter:brightness(1)}to{filter:brightness(1.45);transform:scaleY(.86)}}
+
+/* Feliz: olhos maiores e mais luminosos */
+.io.feliz .io-olho{top:16%;height:62%;width:18%;box-shadow:0 0 8px #9ff0ff,0 0 16px #49c9ffbb}
+/* Processando: barrinhas de carregamento */
+.io.processando .io-olho{top:42%;height:16%;width:28%;border-radius:2px;background:repeating-linear-gradient(90deg,#c4f3ff 0 22%,#0b2244 22% 33%);background-size:200% 100%;animation:io-carrega .9s linear infinite}
+.io.processando .io-olho.e{left:9%}.io.processando .io-olho.d{left:63%}
+@keyframes io-carrega{to{background-position:-100% 0}}
+/* Alerta: olhos grandes e estrela pulsando */
+.io.alerta .io-olho{top:12%;height:72%;width:20%;background:#e9fbff}
+.io.alerta .io-flutua::after{display:none;content:"";position:absolute;right:4%;top:-3%;width:30%;height:34%;border-radius:50%;background:radial-gradient(#ffb15c,#fe710300 70%);animation:io-estrela 1s ease-in-out infinite}
+@keyframes io-estrela{0%,100%{opacity:.15;transform:scale(.8)}50%{opacity:.9;transform:scale(1.15)}}
+/* Comemorando: olhos em arco e brilhos */
+.io.comemorando .io-olho{background:none;box-shadow:none;border:3px solid #c4f3ff;border-bottom:0;border-radius:40px 40px 0 0;height:30%;top:36%;width:24%;filter:drop-shadow(0 0 4px #7fe3ff)}
+.io.comemorando .io-olho.e{left:11%}.io.comemorando .io-olho.d{left:65%}
+.io-brilho{position:absolute;width:10px;height:10px;opacity:0;background:#fe7103;clip-path:polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%)}
+.io.comemorando .io-brilho{animation:io-brilho 1.2s ease-in-out infinite}
+.b1{left:-4%;top:10%}.b2{left:48%;top:-14%;animation-delay:.4s!important;background:#c4f3ff!important}.b3{right:-6%;top:62%;animation-delay:.8s!important}
+@keyframes io-brilho{0%,100%{opacity:0;transform:scale(.4)}50%{opacity:1;transform:scale(1.2)}}
+/* Piscadinha: um olho fechado */
+.io.piscadinha .io-olho.d{height:10%;top:44%;width:20%}
+
+
+/* Estrelinha solta, flutuando junto da IO. */
+.io-estrela{position:absolute;right:-14%;top:-22%;width:30%;pointer-events:none;transition:transform .9s cubic-bezier(.45,.05,.25,1) .12s}
+.io-estrela img{display:block;width:100%;height:auto;filter:drop-shadow(0 0 6px #fe710366) drop-shadow(0 4px 6px #02081255);animation:io-estrela-voa 4.6s ease-in-out infinite}
+@keyframes io-estrela-voa{0%,100%{transform:translate(0,0) rotate(-6deg)}25%{transform:translate(5px,-7px) rotate(4deg)}50%{transform:translate(-2px,-12px) rotate(10deg)}75%{transform:translate(-6px,-4px) rotate(2deg)}}
+.io.voando .io-estrela{transform:translate(var(--deriva,0px),10px)}
+.io.alerta .io-estrela img{animation:io-estrela-alerta .9s ease-in-out infinite}
+@keyframes io-estrela-alerta{0%,100%{transform:scale(1) rotate(0);filter:drop-shadow(0 0 6px #fe710366)}50%{transform:scale(1.25) rotate(12deg);filter:drop-shadow(0 0 14px #fe7103)}}
+.io.comemorando .io-estrela img{animation:io-estrela-gira 1.6s ease-in-out infinite}
+@keyframes io-estrela-gira{0%{transform:rotate(0) scale(1)}50%{transform:rotate(180deg) scale(1.2) translateY(-6px)}100%{transform:rotate(360deg) scale(1)}}
+.io.processando .io-estrela img{animation:io-estrela-voa 2.2s ease-in-out infinite}
+@media(prefers-reduced-motion:reduce){.io-estrela img{animation:none!important}}
+
+/* Celular: IO. no canto e balão embaixo */
+@media(max-width:740px){
+  .io{width:84px}
+  .guia{left:12px!important;right:12px;top:auto!important;bottom:12px;width:auto;max-height:44vh;overflow:auto;font-size:.9rem;padding-top:14px}
+  .guia::before{display:none}
+  .guia p{min-height:0}
+  .controles a{margin-left:0}
+}
+@media(prefers-reduced-motion:reduce){.io,.guia,#io-foco{transition:none}.io-flutua,.io-sombra{animation:none}}
+
+/* Estilos do painel que já estavam aqui */
+#content{min-height:28vh}.workspace{min-width:0}
+.engenharia {min-width:0}.familia {color:#ffbd87;font-size:.86rem;line-height:1.6}.abas-fluxo,.detalhe-no{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.abas-fluxo button[aria-pressed=true],.no-n8n[aria-pressed=true]{border-color:#ff9855;background:#24324b}.detalhe-no{padding:10px 0}.detalhe-no p{margin:0}.mapa-janela{width:100%;min-width:0;overflow:auto;border:1px solid #475978;border-radius:10px;background:#101a2d}.mapa-quadro{position:relative;background-image:radial-gradient(#41536f 1px, transparent 1px);background-size:16px 16px}.mapa-quadro svg{position:absolute;inset:0;max-width:none}.mapa-quadro path{stroke:#86b6d0;stroke-width:2;fill:none}.no-n8n{position:absolute;width:160px;height:62px;display:grid;align-content:center;gap:3px;background:#17263a;color:#fff;border:1px solid #697e95;border-radius:8px;text-align:left;padding:4px 8px;font-size:12px;line-height:1.2;cursor:pointer}.no-n8n small{color:#b4c9dd}.nota-tecnica{line-height:1.5}
+.faixa-marcas{display:flex;flex-wrap:wrap;gap:10px 18px;margin:12px 0 20px}.papel-marca{display:flex;align-items:center;gap:9px}.papel-marca small{display:block;color:#b4c9dd;font-size:.78rem}.icone-marca{width:30px;height:30px;object-fit:contain;box-sizing:border-box;background:#fff;padding:5px;border-radius:50%;vertical-align:middle}.flow-node .icone-marca,.channel-grid .icone-marca{width:24px;height:24px;margin-right:6px;padding:3px}
+
+/* Site: links do topo e páginas legais */
+.site-link{display:inline-flex;align-items:center;padding:8px 14px;border:1px solid #657a92;border-radius:9px;color:#fff;text-decoration:none;font-size:.9rem;font-weight:600;white-space:nowrap}
+.site-link:hover{border-color:#fa8534}
+.site-link.destaque{background:#fe7103;border-color:#fe7103}
+.brand-actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:flex-end}
+.sidebar .legal{display:flex;flex-wrap:wrap;gap:4px 12px;margin-top:8px}
+.sidebar .legal a{color:#b4c9dd;font-size:.78rem}
+@media(max-width:740px){.site-link{padding:6px 10px;font-size:.8rem}}
