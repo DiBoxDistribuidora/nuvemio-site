@@ -220,10 +220,11 @@ function ioPassear(index){
   ioPasso = setTimeout(ir, 1500);
 }
 // mouse sobre um quadro: a moldura vai para ele na hora, a IO. vai junto e o passeio espera
-let ioMao = -1e9;
+let ioMao = -1e9, ioMaoX = -1, ioMaoY = -1;
 const ioComMouse = ()=> performance.now() - ioMao < 3500;
 addEventListener('mousemove', e=>{
-  if (cenaAtual || !(e.movementX || e.movementY) || !e.target.closest) return;   // página rolando sob o mouse parado não conta
+  if (e.clientX === ioMaoX && e.clientY === ioMaoY) return;   // página rolando sob o mouse parado não conta
+  ioMaoX = e.clientX; ioMaoY = e.clientY; if (cenaAtual || !e.target.closest) return;
   const el = e.target.closest(ioItens); if (!el) { ioFoco.classList.remove('mao'); return; }
   ioMao = performance.now(); if (el === ioAlvo && ioFoco.classList.contains('mao')) return;
   clearTimeout(ioPasso); ioFoco.classList.add('mao'); ioFocar(el, 'pouso');
