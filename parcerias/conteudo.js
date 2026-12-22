@@ -46,16 +46,16 @@ pt:{
       ['Pronto para Escalar PMEs','Arquitetura modular em piloto em operação própria e desenhada para replicação em distribuidores e atacadistas.']]},
   arq:{
     titulo:'A Esteira de 5 Etapas', lead:'Clique em qualquer etapa e a IO. mostra a entrada, a tecnologia aplicada e a saída.',
-    retorno:'Conversão real volta para a mídia', rotulos:['Entrada (Trigger)','Tecnologia/IA aplicada','Saída (Handoff)'], nav:['Etapa anterior','Próxima etapa'],
+    retorno:'Próximo passo: conversão real de volta à mídia', rotulos:['Entrada (Trigger)','Tecnologia/IA aplicada','Saída (Handoff)'], nav:['Etapa anterior','Próxima etapa'],
     etapas:[
       ['Diretor de Tráfego','Cérebro','Análise estratégica, definição de verba, públicos e metas com base no ROAS real.','',
         'Resultados das campanhas e pedidos pagos.','IA de análise estratégica sobre o ROAS real.','Verba, públicos e metas para o Gestor de Tráfego.'],
-      ['Gestor de Tráfego','Execução','Criação, subida e ajuste diário de campanhas via APIs oficiais (Google Ads / Meta).','',
+      ['Gestor de Tráfego','Execução','Próximo passo: criação, subida e ajuste diário de campanhas via APIs oficiais (Google Ads / Meta).','',
         'Verba, públicos e metas do Diretor de Tráfego.','IA de execução com as APIs oficiais (Google Ads / Meta).','Campanhas no ar, levando o cliente ao WhatsApp.'],
       ['Comercial IA','Conversão','Atendimento instantâneo no WhatsApp, qualificação de CNPJ/pedido mínimo e fechamento de orçamento.','',
         'Mensagem do cliente no WhatsApp.','Agente de IA que qualifica CNPJ e pedido mínimo.','Orçamento fechado para o Financeiro.'],
       ['Financeiro','Trava Determinística','Validação 100% via webhook bancário/ERP (zero alucinação) para liberação do pedido.','',
-        'Orçamento fechado e aviso de pagamento.','Webhook bancário/ERP, com regra determinística.','Pedido liberado para a Expedição e conversão devolvida à mídia.'],
+        'Orçamento fechado e aviso de pagamento.','Webhook bancário/ERP, com regra determinística.','Pedido liberado para a Expedição. Próximo passo: conversão devolvida à mídia.'],
       ['Expedição','Humanizada','Geração automática de ficha de separação para despacho físico.','',
         'Pedido liberado pelo Financeiro.','Geração automática da ficha de separação.','Ficha com a equipe, para o despacho físico.']], cta:'Ver Estudo de Caso'},
   res:{
@@ -69,7 +69,7 @@ pt:{
     medicao:'Em medição', notaEd:'Clique em um valor para preencher.', notaNo:'',
     teseT:'Tese de Parceria',
     teseL:'A parceria acelera a adoção das APIs oficiais por pequenos e médios atacadistas brasileiros, que passam a recebê-las prontas dentro da operação.',
-    teses:[['meta','App Nuvem\u00a0IO. aprovado','O aplicativo Nuvem\u00a0IO. foi aprovado no App Review da Meta para mensagens e gestão do WhatsApp Business.'],['meta','CAPI','Leva a compra confirmada de volta para a Meta.'],['googleads','Google Ads API','Cria, sobe e ajusta as campanhas dentro da esteira.'],['googleads','Conversões Offline (Data Manager API)','Leva o pedido pago no atacado de volta para o Google.']],
+    teses:[['meta','App Nuvem\u00a0IO. aprovado','O aplicativo Nuvem\u00a0IO. foi aprovado no App Review da Meta para mensagens e gestão do WhatsApp Business.'],['meta','CAPI','Próximo passo: levar a compra confirmada de volta para a Meta.'],['googleads','Google Ads API','Cria, sobe e ajusta as campanhas dentro da esteira.'],['googleads','Conversões Offline (Data Manager API)','Leva o pedido pago no atacado de volta para o Google.']],
     contatoT:'Agende uma conversa técnica de parceria', contatoL:'', demo:'Testar a demo interativa',
     form:{nome:'Nome',empresa:'Empresa',email:'E-mail corporativo',assunto:'Interesse',opcoes:['Google','Meta','Outra parceria'],msg:'Mensagem (opcional)',enviar:'Agendar conversa',copiar:'Copiar mensagem',
       pronto:'Mensagem pronta no seu aplicativo de e-mail. Se ele não abriu, copie a mensagem e envie para contato@nuvemio.com.br.',copiado:'Mensagem copiada. Envie para contato@nuvemio.com.br.',falhou:'Não foi possível copiar. Escreva para contato@nuvemio.com.br.',titulo:'Conversa técnica de parceria',nota:'O envio é feito pelo seu e-mail.'}}
@@ -98,16 +98,16 @@ en:{
       ['Ready to Scale SMBs','Modular architecture, in pilot in our own operation and designed to be replicated across distributors and wholesalers.']]},
   arq:{
     titulo:'The 5-Stage Pipeline', lead:'Click any stage and IO. shows the input, the technology applied and the output.',
-    retorno:'Real conversion goes back to the media', rotulos:['Input (Trigger)','Technology/AI applied','Output (Handoff)'], nav:['Previous stage','Next stage'],
+    retorno:'Next step: real conversion back to the media', rotulos:['Input (Trigger)','Technology/AI applied','Output (Handoff)'], nav:['Previous stage','Next stage'],
     etapas:[
       ['Traffic Director','Brain','Strategic analysis, setting budget, audiences and goals based on real ROAS.','',
         'Campaign results and paid orders.','Strategic analysis AI working on real ROAS.','Budget, audiences and goals for the Traffic Manager.'],
-      ['Traffic Manager','Execution','Creating, launching and adjusting campaigns daily through official APIs (Google Ads / Meta).','',
+      ['Traffic Manager','Execution','Next step: creating, launching and adjusting campaigns daily through official APIs (Google Ads / Meta).','',
         'Budget, audiences and goals from the Traffic Director.','Execution AI using the official APIs (Google Ads / Meta).','Live campaigns, bringing the customer to WhatsApp.'],
       ['AI Sales Rep','Conversion','Instant service on WhatsApp, company tax ID (CNPJ) and minimum order qualification, and quote closing.','',
         'Customer message on WhatsApp.','AI agent that qualifies the CNPJ and the minimum order.','Closed quote sent to Finance.'],
       ['Finance','Deterministic Lock','100% validation via bank/ERP webhook (zero hallucination) to release the order.','',
-        'Closed quote and payment notice.','Bank/ERP webhook, with a deterministic rule.','Order released to Shipping and conversion sent back to the media.'],
+        'Closed quote and payment notice.','Bank/ERP webhook, with a deterministic rule.','Order released to Shipping. Next step: conversion sent back to the media.'],
       ['Shipping','Human Touch','Automatic picking slip generation for physical dispatch.','',
         'Order released by Finance.','Automatic picking slip generation.','Slip in the team’s hands, for physical dispatch.']], cta:'View Case Study'},
   res:{
@@ -121,7 +121,7 @@ en:{
     medicao:'Being measured', notaEd:'Click a value to fill it in.', notaNo:'',
     teseT:'Partnership Thesis',
     teseL:'The partnership speeds up the adoption of official APIs by small and mid-sized Brazilian wholesalers, who receive them ready to use inside their operation.',
-    teses:[['meta','Nuvem\u00a0IO. app approved','The Nuvem\u00a0IO. app passed Meta App Review for WhatsApp Business messaging and management.'],['meta','CAPI','Sends the confirmed purchase back to Meta.'],['googleads','Google Ads API','Creates, launches and adjusts campaigns inside the pipeline.'],['googleads','Offline Conversions (Data Manager API)','Sends the paid wholesale order back to Google.']],
+    teses:[['meta','Nuvem\u00a0IO. app approved','The Nuvem\u00a0IO. app passed Meta App Review for WhatsApp Business messaging and management.'],['meta','CAPI','Next step: send the confirmed purchase back to Meta.'],['googleads','Google Ads API','Creates, launches and adjusts campaigns inside the pipeline.'],['googleads','Offline Conversions (Data Manager API)','Sends the paid wholesale order back to Google.']],
     contatoT:'Schedule a technical partnership conversation', contatoL:'', demo:'Try the interactive demo',
     form:{nome:'Name',empresa:'Company',email:'Work email',assunto:'Interest',opcoes:['Google','Meta','Other partnership'],msg:'Message (optional)',enviar:'Schedule a conversation',copiar:'Copy message',
       pronto:'The message is ready in your email app. If it did not open, copy the message and send it to contato@nuvemio.com.br.',copiado:'Message copied. Send it to contato@nuvemio.com.br.',falhou:'Could not copy. Please write to contato@nuvemio.com.br.',titulo:'Technical partnership conversation',nota:'It is sent from your own email.'}}
