@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#01183D">
+<meta name="description" content="Portal da Nuvem IO.: entre no painel da sua empresa ou conheça a demo ao vivo com a IO.">
+<title>Nuvem IO. | Portal</title>
+<meta name="claude:search" content="Portal de entrada da Nuvem IO. A mascote IO. recebe a pessoa e explica três caminhos: entrar no painel da empresa, ver a demo ao vivo ou pedir a Nuvem IO. na própria empresa. Fundo azul-marinho com laranja. Página de acesso, tela de login.">
+<link rel="icon" href="../assets/io-corpo-branca.png">
+<style>
+@font-face{font-family:"Plus Jakarta Sans";src:url(../assets/fontes/plus-jakarta-sans.woff2) format("woff2");font-weight:200 800;font-display:swap}
+:root{--marinho:#01183D;--marinho2:#0B2A50;--laranja:#FE7103;--suave:#C9D3E6;--linha:#ffffff22}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;font-family:"Plus Jakarta Sans",system-ui,Arial,sans-serif;color:#fff;background:radial-gradient(ellipse at 70% -10%,#fe710333,transparent 50%),radial-gradient(ellipse at 0% 90%,#315aff22,transparent 45%),var(--marinho);display:flex;flex-direction:column}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--laranja);outline-offset:3px}
+.topo{display:flex;justify-content:space-between;align-items:center;padding:22px clamp(20px,5vw,56px)}
+.topo img{height:42px;width:auto;display:block}
+.topo a.site{font-size:14px;font-weight:600;color:var(--suave);text-decoration:none}
+.topo a.site:hover{color:#fff}
+main{flex:1;display:grid;place-items:center;padding:20px clamp(20px,5vw,56px) 48px}
+.caixa{width:min(980px,100%);display:grid;grid-template-columns:300px 1fr;gap:44px;align-items:center}
+.io-area{position:relative;display:flex;flex-direction:column;align-items:center}
+.balao{position:relative;background:#fff;color:#0B1B33;border-radius:18px;padding:16px 18px;font-size:16px;line-height:1.45;margin-bottom:44px;box-shadow:0 14px 34px #0006;min-height:96px;width:100%}
+.balao::after{content:"";position:absolute;left:50%;bottom:-9px;width:18px;height:18px;background:#fff;transform:translateX(-50%) rotate(45deg)}
+.balao b{color:#B45300}
+.io{position:relative;width:200px;animation:voa 5s ease-in-out infinite}
+.cabeca{position:relative;aspect-ratio:414/283}
+.corpo{width:100%;height:100%;display:block;filter:drop-shadow(0 12px 22px #0008)}
+.olho{position:absolute;top:calc(40.4% + 33.7% * .21);width:calc(46.9% * .16);height:calc(33.7% * .54);background:#c4f3ff;border-radius:3px;box-shadow:0 0 6px #7fe3ff,0 0 12px #49c9ff99;transition:all .25s}
+.olho.e{left:calc(23.2% + 46.9% * .15)}.olho.d{left:calc(23.2% + 46.9% * .69)}
+.io.pisca .olho{transform:scaleY(.1)}
+.io.fala .olho{animation:fala .3s ease-in-out infinite alternate}
+.io.feliz .olho{top:calc(40.4% + 33.7% * .16);height:calc(33.7% * .62);width:calc(46.9% * .18)}
+.estrela{position:absolute;right:-16%;top:-26%;width:30%;filter:drop-shadow(0 0 8px #fe710388);animation:estrela 4.6s ease-in-out infinite}
+.sombra{width:56%;height:12px;margin:14px auto 0;border-radius:50%;background:radial-gradient(#000a,#0000 70%)}
+@keyframes voa{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
+@keyframes estrela{0%,100%{transform:translate(0,0) rotate(-6deg)}50%{transform:translate(-5px,-10px) rotate(10deg)}}
+@keyframes fala{to{filter:brightness(1.45);transform:scaleY(.86)}}
+h1{font-size:clamp(30px,4vw,44px);line-height:1.1;margin:0 0 10px;letter-spacing:-.02em}
+.sub{color:var(--suave);margin:0 0 28px;font-size:17px}
+.opcoes{display:grid;gap:14px}
+.opcao{display:flex;align-items:center;gap:18px;padding:20px 22px;border:1px solid var(--linha);border-radius:18px;background:linear-gradient(145deg,#ffffff12,#ffffff05);text-decoration:none;transition:transform .15s,border-color .15s}
+.opcao:hover,.opcao:focus-visible{transform:translateY(-2px);border-color:var(--laranja)}
+.opcao .ic{flex:none;width:48px;height:48px;border-radius:14px;display:grid;place-items:center;background:var(--marinho2);font-size:22px}
+.opcao.destaque{background:var(--laranja);border-color:var(--laranja)}
+.opcao.destaque .ic{background:#ffffff2e}
+.opcao b{display:block;font-size:18px}
+.opcao small{display:block;color:var(--suave);font-size:14px;margin-top:2px}
+.opcao.destaque small{color:#FFE9D9}
+.opcao .seta{margin-left:auto;font-size:20px}
+.ajuda{margin-top:18px;font-size:14px;color:var(--suave)}
+.ajuda a{color:#fff}
+footer{padding:18px clamp(20px,5vw,56px);font-size:13px;color:var(--suave);display:flex;gap:18px;flex-wrap:wrap;justify-content:space-between;border-top:1px solid var(--linha)}
+footer nav{display:flex;gap:16px}
+@media(max-width:760px){.caixa{grid-template-columns:1fr;gap:24px}.io{width:150px}.balao{min-height:0}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header class="topo">
+  <img src="../assets/logo-nuvem-io.png" alt="Nuvem IO. Inteligência Operacional" width="166" height="42">
+  <a class="site" href="https://www.nuvemio.com.br/">Conheça a Nuvem IO. ↗</a>
+</header>
+<main>
+  <div class="caixa">
+    <div class="io-area" aria-hidden="true">
+      <p class="balao" id="fala"></p>
+      <div class="io" id="io">
+        <div class="cabeca">
+          <img class="corpo" src="../assets/io-corpo-branca.png" alt="">
+          <span class="olho e"></span><span class="olho d"></span>
+          <img class="estrela" src="../assets/io-estrela.png" alt="">
+        </div>
+        <div class="sombra"></div>
+      </div>
+    </div>
+    <div>
+      <h1>Portal Nuvem IO.</h1>
+      <p class="sub">Entre no painel da sua empresa ou veja a plataforma funcionando.</p>
+      <div class="opcoes">
+        <a class="opcao destaque" href="https://app.nuvemio.com.br/nuvemgo/" data-fala="Painel da Nuvem Go.: atendimento, pedidos, financeiro e estoque num lugar só.">
+          <span class="ic" aria-hidden="true">▦</span>
+          <span><b>Entrar no painel da minha empresa</b><small>Nuvem Go. · acesso com login e senha</small></span>
+          <span class="seta" aria-hidden="true">→</span>
+        </a>
+        <a class="opcao" href="https://www.nuvemio.com.br/" data-fala="Na demo eu te levo por cada tela do painel, passo a passo. Leva uns 4 minutos!">
+          <span class="ic" aria-hidden="true">✦</span>
+          <span><b>Ver a demo ao vivo</b><small>Operação de exemplo, com dados fictícios e tour guiado pela IO.</small></span>
+          <span class="seta" aria-hidden="true">→</span>
+        </a>
+        <a class="opcao" href="mailto:contato@nuvemio.com.br?subject=Quero%20a%20Nuvem%20IO.%20na%20minha%20empresa" data-fala="Quer a Nuvem IO. na sua empresa? Fala com a gente que montamos com o seu jeito de vender.">
+          <span class="ic" aria-hidden="true">✉</span>
+          <span><b>Quero a Nuvem IO. na minha empresa</b><small>Fale com a gente</small></span>
+          <span class="seta" aria-hidden="true">→</span>
+        </a>
+      </div>
+      <p class="ajuda">Sua empresa usa outro endereço de acesso? Use o link enviado pela Nuvem IO. ou escreva para <a href="mailto:contato@nuvemio.com.br">contato@nuvemio.com.br</a>.</p>
+    </div>
+  </div>
+</main>
+<footer>
+  <span>Nuvem IO. · Inteligência Operacional</span>
+  <nav><a href="https://www.nuvemio.com.br/privacidade.html">Privacidade</a><a href="https://www.nuvemio.com.br/termos.html">Termos</a><a href="https://www.nuvemio.com.br/exclusao-de-dados.html">Exclusão de dados</a></nav>
+</footer>
+<script>
+(() => {
+  const io = document.getElementById('io'), fala = document.getElementById('fala');
+  const calmo = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let t;
+  function dizer(texto, feliz) {
+    clearInterval(t); io.classList.toggle('feliz', !!feliz);
+    if (calmo) { fala.textContent = texto; return; }
+    let i = 0; fala.textContent = ''; io.classList.add('fala');
+    t = setInterval(() => { i += 2; fala.textContent = texto.slice(0, i); if (i >= texto.length) { clearInterval(t); io.classList.remove('fala'); } }, 22);
+  }
+  const ola = 'Oi! Eu sou a IO., a assistente da Nuvem IO. Por onde você quer começar?';
+  dizer(ola, true);
+  document.querySelectorAll('[data-fala]').forEach(a => {
+    a.addEventListener('mouseenter', () => dizer(a.dataset.fala));
+    a.addEventListener('focus', () => dizer(a.dataset.fala));
+  });
+  document.querySelector('.opcoes').addEventListener('mouseleave', () => dizer(ola, true));
+  if (!calmo) setInterval(() => { io.classList.add('pisca'); setTimeout(() => io.classList.remove('pisca'), 140); }, 3900);
+})();
+</script>
+</body>
+</html>
