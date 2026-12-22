@@ -25,19 +25,22 @@ const pedido = (new URLSearchParams(location.search).get('partner') || '').toLow
 const parceiro = Object.hasOwn(AUDIOS, pedido) ? pedido : 'meta', vozes = {}, existe = {};
 const pilula = id => `<button class="voz" type="button" data-voz="${id}"${AUDIOS[parceiro].conferir && !existe[id] ? ' hidden' : ''}><i aria-hidden="true"></i><span>${esc(TEXTOS[lang].voz[id])}</span></button>`;
 function pintaVoz(id) {
-  const a = vozes[id], toca = !!a && !a.paused && !a.ended;
+  const a = vozes[id]?.isConnected === false ? null : vozes[id], toca = !!a && !a.paused && !a.ended;
   $$(`[data-voz="${id}"]`).forEach(b => { b.classList.toggle('tocando', toca); b.style.setProperty('--p', a && a.duration ? a.currentTime / a.duration : 0);
     b.lastElementChild.textContent = a?.error ? TEXTOS[lang].voz.erro : toca ? TEXTOS[lang].voz.pausar : TEXTOS[lang].voz[id]; b.disabled = !!a?.error; });
 }
 const calaVozes = (menos) => { for (const id in vozes) if (id !== menos && !vozes[id].paused) vozes[id].pause(); };
 function tocaVoz(id) {
+  const tela = $(`video[data-cena="${id}"]`);   // etapa com vídeo: o som vem dele
   let a = vozes[id];
-  if (!a) { a = vozes[id] = new Audio(ASSETS + AUDIOS[parceiro][id]); for (const e of ['play','pause','ended','timeupdate','error']) a.addEventListener(e, () => { if (e === 'ended') a.currentTime = 0; pintaVoz(id); }); }
+  if (tela ? a !== tela : !a) { a?.pause(); a = vozes[id] = tela || new Audio(ASSETS + AUDIOS[parceiro][id]); if (tela) tela.src = ASSETS + PERSONAGENS[id].video; for (const e of ['play','pause','ended','timeupdate','error']) a.addEventListener(e, () => { if (e === 'ended') a.currentTime = 0; pintaVoz(id); }); }
   if (!a.paused) return a.pause();
   calaVozes(id); a.play().catch(() => pintaVoz(id));
 }
 if (AUDIOS[parceiro].conferir) for (const id of ['io','diretor','comercial']) fetch(ASSETS + AUDIOS[parceiro][id], {method:'HEAD'}).then(r => {
   if (r.ok) { existe[id] = true; $$(`[data-voz="${id}"]`).forEach(b => b.hidden = false); } }).catch(() => {});
+
+const rosto = id => `<em class="rosto ${id}"><i><img src="${ASSETS}${PERSONAGENS[id].foto}" alt=""></i>${marca(PERSONAGENS[id].nome)}</em>`;
 
 const telas = [
   T => { const g = T.geral; return `<section class="faixa bloco hero"><div><h1>${assina(g.titulo)}</h1><p class="lead">${marca(g.lead)}</p><div class="ctas"><a class="botao cheio" href="#arquitetura">${g.cta[0]}</a><a class="botao" href="#resultados">${g.cta[1]}</a></div></div><div class="orbita">${ciclo(g)}${pilula('io')}</div></section>
@@ -46,7 +49,7 @@ const telas = [
     <div class="credenciais"><h3>${esc(g.fundador.credRotulo)}</h3><p class="resumo">${esc(g.fundador.credResumo)}</p><p>${esc(g.fundador.credFrase)}</p>
     <details><summary>${esc(g.fundador.credVer)}</summary><ul>${SELOS.map(([nome,link]) => `<li>${link ? `<a href="${esc(link)}" target="_blank" rel="noopener noreferrer">${esc(nome)}</a>` : esc(nome)}</li>`).join('')}</ul></details></div></div></aside></section>`; },
   T => { const a = T.arq; return `<section class="faixa bloco"><h1>${assina(a.titulo)}</h1><p class="lead">${marca(a.lead)}</p>
-    <div class="esteira" role="tablist" aria-label="${esc(a.titulo)}">${io()}${a.etapas.map((e,i) => `<button class="no vidro" type="button" role="tab" id="no-${i}" aria-controls="explica" style="order:${i*2}"><strong>${esc(e[0])}</strong><span>${esc(e[1])}</span></button>`).join('')}
+    <div class="esteira" role="tablist" aria-label="${esc(a.titulo)}">${io()}${a.etapas.map((e,i) => `<button class="no vidro" type="button" role="tab" id="no-${i}" aria-controls="explica" style="order:${i*2}"><strong>${esc(e[0])}</strong><span>${esc(e[1])}</span>${PERSONAGENS[AUDIO_ETAPAS[i]] ? rosto(AUDIO_ETAPAS[i]) : ''}</button>`).join('')}
     <div class="retorno" role="presentation"><p>${esc(a.retorno)}</p></div><div class="explica vidro" id="explica" role="tabpanel" aria-live="polite"></div></div></section>
     <section class="faixa"><div class="ctas"><a class="botao cheio" href="#resultados">${a.cta}</a></div></section>`; },
   T => { const r = T.res, f = r.form; return `<section class="faixa bloco"><h1>${assina(r.titulo)}</h1><p class="lead">${marca(r.lead)}</p></section>
@@ -71,7 +74,10 @@ function mostra(i, foco) {
   const T = TEXTOS[lang], a = T.arq, e = a.etapas[etapa = i];
   $$('.no').forEach((n,k) => { n.setAttribute('aria-selected', k===i); n.tabIndex = k===i ? 0 : -1; });
   const p = $('#explica'); p.style.order = i*2+1; p.setAttribute('aria-labelledby','no-'+i);
-  p.innerHTML = `<div class="explica-topo"><h2>${assina(e[0])}</h2></div><p>${esc(e[2])}</p>${AUDIO_ETAPAS[i] ? pilula(AUDIO_ETAPAS[i]) : ''}<dl class="tres">${a.rotulos.map((r,k) => `<div><dt>${r}</dt><dd>${esc(e[4+k])}</dd></div>`).join('')}</dl><div class="passos"><button class="botao discreto" type="button" data-ir="${(i+4)%5}">${a.nav[0]}</button><button class="botao discreto" type="button" data-ir="${(i+1)%5}">${a.nav[1]}</button></div>`;
+  const quem = AUDIO_ETAPAS[i], per = PERSONAGENS[quem];
+  p.innerHTML = `<div class="explica-topo"><h2>${assina(e[0])}</h2></div><p>${esc(e[2])}</p>${per ? `<div class="persona"><div class="janela ${quem}"${parceiro === 'meta' ? ` data-toca="${quem}"` : ''}>${parceiro === 'meta'
+    ? `<video data-cena="${quem}" poster="${ASSETS}${per.foto}" preload="none" playsinline aria-label="${esc(per.nome)}"></video>`
+    : `<img src="${ASSETS}${per.foto}" alt="${esc(per.nome)}">`}</div><div class="quem"><strong>${marca(per.nome)}</strong>${pilula(quem)}</div></div>` : ''}<dl class="tres">${a.rotulos.map((r,k) => `<div><dt>${r}</dt><dd>${esc(e[4+k])}</dd></div>`).join('')}</dl><div class="passos"><button class="botao discreto" type="button" data-ir="${(i+4)%5}">${a.nav[0]}</button><button class="botao discreto" type="button" data-ir="${(i+1)%5}">${a.nav[1]}</button></div>`;
   if (foco) $('#no-'+i).focus({preventScroll:innerWidth>900});
   voa();
 }
@@ -102,7 +108,9 @@ document.addEventListener('click', async ev => {
   const n = ev.target.closest('.no'), ir = ev.target.closest('[data-ir]');
   const voz = ev.target.closest('[data-voz]');
   const outro = ev.target.closest('[data-idioma]');
-  if (outro) { if (outro.dataset.idioma !== lang) { calaVozes(); guarda('nio-idioma', lang = outro.dataset.idioma); desenha(); } }
+  const janela = ev.target.closest('[data-toca]');
+  if (janela) tocaVoz(janela.dataset.toca);
+  else if (outro) { if (outro.dataset.idioma !== lang) { calaVozes(); guarda('nio-idioma', lang = outro.dataset.idioma); desenha(); } }
   else if (voz) tocaVoz(voz.dataset.voz); else if (n) mostra(+n.id.slice(3)); else if (ir) mostra(+ir.dataset.ir, true);
   else if (ev.target.id === 'copiar') { const f = TEXTOS[lang].res.form, m = mensagem(); if (!$('#contato').reportValidity()) return;
     try { await navigator.clipboard.writeText(m.assunto+'\n\n'+m.corpo); $('#retorno-form').textContent = f.copiado; } catch { $('#retorno-form').textContent = f.falhou; } }

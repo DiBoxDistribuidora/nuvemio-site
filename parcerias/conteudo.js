@@ -9,7 +9,12 @@ const AUDIOS = {
   meta:   { io:'audio/io-meta.mp3',   diretor:'audio/diretor-meta.mp3',   comercial:'audio/comercial-meta.mp3' },
   google: { io:'audio/io-google.mp3', diretor:'audio/diretor-google.mp3', comercial:'audio/comercial-google.mp3', conferir:true }
 };
-const AUDIO_ETAPAS = { 0:'diretor', 2:'comercial' };   // etapa 1 e etapa 3 da esteira
+const AUDIO_ETAPAS = { 0:'diretor', 2:'comercial' };
+// PERSONAGENS das etapas. Na versão Meta o botão toca o vídeo; nas outras, fica a foto.
+const PERSONAGENS = {
+  diretor:  { nome:'DIO.',    foto:'equipe/dio-celular.jpg',     video:'videos/dio-en.mp4' },
+  comercial:{ nome:'Dandara', foto:'equipe/dandara-celular.jpg', video:'videos/dandara-en.mp4' }
+};   // etapa 1 e etapa 3 da esteira
 
 // SELOS DE CURSO da OpenAI Academy, com o nome exato de cada um. A OpenAI informa que eles não são certificações.
 // Se houver link público de verificação, coloque no segundo campo que o nome vira link.
