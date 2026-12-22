@@ -9,15 +9,21 @@ const AUDIOS = {
   meta:   { io:'audio/io-meta.mp3',   diretor:'audio/diretor-meta.mp3',   comercial:'audio/comercial-meta.mp3' },
   google: { io:'audio/io-google.mp3', diretor:'audio/diretor-google.mp3', comercial:'audio/comercial-google.mp3', conferir:true }
 };
-const AUDIO_ROTULOS = { io:'Ouvir apresentação da IO.', diretor:'Ouvir o Diretor IA', comercial:'Ouvir a Comercial IA', pausar:'Pausar', erro:'Áudio indisponível' };
 const AUDIO_ETAPAS = { 0:'diretor', 2:'comercial' };   // etapa 1 e etapa 3 da esteira
 
+// IDIOMAS: a página abre em inglês. O botão PT/EN troca, e ?lang=pt no link abre direto em português.
 const TEXTOS = {
 pt:{
+  aba:'Parcerias | Nuvem IO.', pular:'Ir para o conteúdo', paginas:'Páginas', institucional:'Links institucionais', idioma:'Idioma',
+  marcaDe:'Nuvem IO. é uma marca de',
+  voz:{ io:'Ouvir apresentação da IO.', diretor:'Ouvir o Diretor IA', comercial:'Ouvir a Comercial IA', pausar:'Pausar', erro:'Áudio indisponível' },
   menu:['Visão Geral','Arquitetura','Resultados'], painel:'Acessar Painel Principal',
   legais:['Privacidade','Termos','Exclusão de dados'],
   aviso:'Google, Meta e as demais marcas citadas pertencem aos seus titulares.',
   geral:{
+    fundador:{titulo:'Por que criamos a Nuvem IO',
+      texto:'A Nuvem IO não nasceu dentro de um laboratório, mas na rotina real do atacado online. Como pequeno empresário que sempre operou o próprio tráfego pago, vivi na pele a dificuldade de escalar campanhas sem tempo para viver dentro do gerenciador ou verba para bancar uma equipe inteira. Criamos esta esteira de Inteligência Operacional para dar ao pequeno e médio distribuidor o poder de um Diretor Geral autônomo — conectando anúncios, WhatsApp e financeiro para escalar com previsibilidade e lucro real.',
+      assinatura:'Vinícius Rocha — Fundador, Nuvem IO.'},
     titulo:'Inteligência Operacional que conecta mídia paga ao caixa real no atacado B2B.',
     lead:'Uma esteira autônoma ponta a ponta que transforma campanhas de Google Ads e Meta Ads em pedidos validados financeiramente — devolvendo sinais reais de conversão para escalar o investimento com precisão.',
     cta:['Explorar Arquitetura','Ver Estudo de Caso'],
@@ -55,4 +61,53 @@ pt:{
     contatoT:'Agende uma conversa técnica de parceria', contatoL:'', demo:'Testar a demo interativa',
     form:{nome:'Nome',empresa:'Empresa',email:'E-mail corporativo',assunto:'Interesse',opcoes:['Google','Meta','Outra parceria'],msg:'Mensagem (opcional)',enviar:'Agendar conversa',copiar:'Copiar mensagem',
       pronto:'Mensagem pronta no seu aplicativo de e-mail. Se ele não abriu, copie a mensagem e envie para contato@nuvemio.com.br.',copiado:'Mensagem copiada. Envie para contato@nuvemio.com.br.',falhou:'Não foi possível copiar. Escreva para contato@nuvemio.com.br.',titulo:'Conversa técnica de parceria',nota:'O envio é feito pelo seu e-mail.'}}
+},
+en:{
+  aba:'Partnerships | Nuvem IO.', pular:'Skip to content', paginas:'Pages', institucional:'Company links', idioma:'Language',
+  marcaDe:'Nuvem IO. is a brand of',
+  voz:{ io:'Listen to IO.’s introduction', diretor:'Listen to the AI Director', comercial:'Listen to the AI Sales Rep', pausar:'Pause', erro:'Audio unavailable' },
+  menu:['Overview','Architecture','Results'], painel:'Open Main Dashboard',
+  legais:['Privacy','Terms','Data deletion'],
+  aviso:'Google, Meta and the other brands mentioned belong to their respective owners.',
+  geral:{
+    fundador:{titulo:'Why we created Nuvem IO',
+      texto:'Nuvem IO wasn’t born inside a laboratory, but in the real routine of online wholesale. As a small business owner who has always run my own paid ads, I felt firsthand how hard it is to scale campaigns without the time to live inside the ads manager or the budget to pay for a whole team. We created this Operational Intelligence pipeline to give small and mid-sized distributors the power of an autonomous General Director — connecting ads, WhatsApp and finance to scale with predictability and real profit.',
+      assinatura:'Vinícius Rocha — Founder, Nuvem IO.'},
+    titulo:'Operational Intelligence that connects paid media to real cash in B2B wholesale.',
+    lead:'An autonomous end-to-end pipeline that turns Google Ads and Meta Ads campaigns into financially validated orders — sending back real conversion signals to scale investment with precision.',
+    cta:['Explore the Architecture','View Case Study'],
+    ciclo:['Ad','WhatsApp','Order','Finance','Conversion'], cicloAlt:'Cycle: ad, WhatsApp, order, finance and the conversion going back to the ad',
+    pilares:[
+      ['Optimization by Real Revenue','Projected send-back of GCLID and Meta CAPI only after financial approval, eliminating unqualified retail leads.'],
+      ['Multi-Agent Orchestration','AI specialists working in a chain (Strategy, Ads Execution, WhatsApp Sales and Audit).'],
+      ['Ready to Scale SMBs','Modular architecture, in pilot in our own operation and designed to be replicated across distributors and wholesalers.']]},
+  arq:{
+    titulo:'The 5-Stage Pipeline', lead:'Click any stage and IO. shows the input, the technology applied and the output.',
+    retorno:'Real conversion goes back to the media', rotulos:['Input (Trigger)','Technology/AI applied','Output (Handoff)'], nav:['Previous stage','Next stage'],
+    etapas:[
+      ['Traffic Director','Brain','Strategic analysis, setting budget, audiences and goals based on real ROAS.','',
+        'Campaign results and paid orders.','Strategic analysis AI working on real ROAS.','Budget, audiences and goals for the Traffic Manager.'],
+      ['Traffic Manager','Execution','Creating, launching and adjusting campaigns daily through official APIs (Google Ads / Meta).','',
+        'Budget, audiences and goals from the Traffic Director.','Execution AI using the official APIs (Google Ads / Meta).','Live campaigns, bringing the customer to WhatsApp.'],
+      ['AI Sales Rep','Conversion','Instant service on WhatsApp, company tax ID (CNPJ) and minimum order qualification, and quote closing.','',
+        'Customer message on WhatsApp.','AI agent that qualifies the CNPJ and the minimum order.','Closed quote sent to Finance.'],
+      ['Finance','Deterministic Lock','100% validation via bank/ERP webhook (zero hallucination) to release the order.','',
+        'Closed quote and payment notice.','Bank/ERP webhook, with a deterministic rule.','Order released to Shipping and conversion sent back to the media.'],
+      ['Shipping','Human Touch','Automatic picking slip generation for physical dispatch.','',
+        'Order released by Finance.','Automatic picking slip generation.','Slip in the team’s hands, for physical dispatch.']], cta:'View Case Study'},
+  res:{
+    titulo:'Case Study', lead:'Real-World Lab - Online Wholesale',
+    h2:'Manual Operation vs. Nuvem IO.', cab:['Metric','Manual Operation','Nuvem IO. Pipeline','Result'],
+    linhas:[
+      ['qualificacao','B2B Qualification Rate','Every contact screened by hand.','CNPJ and minimum order qualified by AI.','[+X%]','B2B Qualification Rate'],
+      ['tempo','Response and Closing Time','Depends on someone being free to reply.','Instant service on WhatsApp.','[-X%]','Response and Closing Time'],
+      ['atribuicao','Attribution Accuracy (Real ROAS)','Ads judged by clicks or messages.','Ads judged by the paid order.','[+X%]','Attribution Accuracy (Real ROAS)'],
+      ['horas','Management Hours Saved','Reports and adjustments done by hand.','Reports and adjustments done by the pipeline.','[X hours/week]','Management Hours Saved']],
+    medicao:'Being measured', notaEd:'Click a value to fill it in.', notaNo:'',
+    teseT:'Partnership Thesis: Google & Meta',
+    teseL:'The partnership speeds up the adoption of official APIs by small and mid-sized Brazilian wholesalers, who receive them ready to use inside their operation.',
+    teses:[['meta','CAPI','Sends the confirmed purchase back to Meta.'],['googleads','Google Ads API','Creates, launches and adjusts campaigns inside the pipeline.'],['googleads','Offline Conversions (Data Manager API)','Sends the paid wholesale order back to Google.']],
+    contatoT:'Schedule a technical partnership conversation', contatoL:'', demo:'Try the interactive demo',
+    form:{nome:'Name',empresa:'Company',email:'Work email',assunto:'Interest',opcoes:['Google','Meta','Other partnership'],msg:'Message (optional)',enviar:'Schedule a conversation',copiar:'Copy message',
+      pronto:'The message is ready in your email app. If it did not open, copy the message and send it to contato@nuvemio.com.br.',copiado:'Message copied. Send it to contato@nuvemio.com.br.',falhou:'Could not copy. Please write to contato@nuvemio.com.br.',titulo:'Technical partnership conversation',nota:'It is sent from your own email.'}}
 }};

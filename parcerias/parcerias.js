@@ -5,7 +5,8 @@ const guarda = (k, v) => { try { if (v === undefined) return localStorage.getIte
 const noAr = /(^|\.)nuvemio\.com\.br$/.test(location.hostname);
 const SITE = 'https://www.nuvemio.com.br/', ROTAS = ['visao-geral','arquitetura','resultados'], ASSETS = '../assets/';
 const calmo = matchMedia('(prefers-reduced-motion:reduce)').matches;
-let lang = 'pt', etapa = 0, rota, rascunho = {};
+const idiomaDoLink = (new URLSearchParams(location.search).get('lang') || '').toLowerCase();
+let lang = [idiomaDoLink, guarda('nio-idioma'), 'en'].find(l => Object.hasOwn(TEXTOS, l || '')), etapa = 0, rota, rascunho = {};
 
 // Regra da família Nuvem: última letra e ponto em laranja
 const marca = s => esc(s).replace(/(Nuvem I|Nuvem G|\bI)(O\.|o\.)/g, '$1<span class="marca">$2</span>');
@@ -22,11 +23,11 @@ function ciclo(g) {
 // Vozes: só tocam com clique, uma de cada vez, e param ao trocar de tela ou de etapa
 const pedido = (new URLSearchParams(location.search).get('partner') || '').toLowerCase();
 const parceiro = Object.hasOwn(AUDIOS, pedido) ? pedido : 'meta', vozes = {}, existe = {};
-const pilula = id => `<button class="voz" type="button" data-voz="${id}"${AUDIOS[parceiro].conferir && !existe[id] ? ' hidden' : ''}><i aria-hidden="true"></i><span>${esc(AUDIO_ROTULOS[id])}</span></button>`;
+const pilula = id => `<button class="voz" type="button" data-voz="${id}"${AUDIOS[parceiro].conferir && !existe[id] ? ' hidden' : ''}><i aria-hidden="true"></i><span>${esc(TEXTOS[lang].voz[id])}</span></button>`;
 function pintaVoz(id) {
   const a = vozes[id], toca = !!a && !a.paused && !a.ended;
   $$(`[data-voz="${id}"]`).forEach(b => { b.classList.toggle('tocando', toca); b.style.setProperty('--p', a && a.duration ? a.currentTime / a.duration : 0);
-    b.lastElementChild.textContent = a?.error ? AUDIO_ROTULOS.erro : toca ? AUDIO_ROTULOS.pausar : AUDIO_ROTULOS[id]; b.disabled = !!a?.error; });
+    b.lastElementChild.textContent = a?.error ? TEXTOS[lang].voz.erro : toca ? TEXTOS[lang].voz.pausar : TEXTOS[lang].voz[id]; b.disabled = !!a?.error; });
 }
 const calaVozes = (menos) => { for (const id in vozes) if (id !== menos && !vozes[id].paused) vozes[id].pause(); };
 function tocaVoz(id) {
@@ -40,7 +41,8 @@ if (AUDIOS[parceiro].conferir) for (const id of ['io','diretor','comercial']) fe
 
 const telas = [
   T => { const g = T.geral; return `<section class="faixa bloco hero"><div><h1>${assina(g.titulo)}</h1><p class="lead">${marca(g.lead)}</p><div class="ctas"><a class="botao cheio" href="#arquitetura">${g.cta[0]}</a><a class="botao" href="#resultados">${g.cta[1]}</a></div></div><div class="orbita">${ciclo(g)}${pilula('io')}</div></section>
-    <section class="faixa bloco"><div class="pilares">${g.pilares.map(p => `<article class="vidro"><h3>${esc(p[0])}</h3><p>${marca(p[1])}</p></article>`).join('')}</div></section>`; },
+    <section class="faixa bloco"><div class="pilares">${g.pilares.map(p => `<article class="vidro"><h3>${esc(p[0])}</h3><p>${marca(p[1])}</p></article>`).join('')}</div>
+    <aside class="fundador"><img src="${ASSETS}io-estrela.png" alt="" width="160" height="162"><div><h2>${esc(g.fundador.titulo)}</h2><p>${esc(g.fundador.texto)}</p><p class="assina">${marca(g.fundador.assinatura)}</p></div></aside></section>`; },
   T => { const a = T.arq; return `<section class="faixa bloco"><h1>${assina(a.titulo)}</h1><p class="lead">${marca(a.lead)}</p>
     <div class="esteira" role="tablist" aria-label="${esc(a.titulo)}">${io()}${a.etapas.map((e,i) => `<button class="no vidro" type="button" role="tab" id="no-${i}" aria-controls="explica" style="order:${i*2}"><strong>${esc(e[0])}</strong><span>${esc(e[1])}</span></button>`).join('')}
     <div class="retorno" role="presentation"><p>${esc(a.retorno)}</p></div><div class="explica vidro" id="explica" role="tabpanel" aria-live="polite"></div></div></section>
@@ -79,11 +81,15 @@ function desenha(foco) {
   const T = TEXTOS[lang], nova = Math.max(0, ROTAS.indexOf(location.hash.slice(1)));
   document.documentElement.lang = lang === 'pt' ? 'pt-BR' : 'en';
   $('#paginas').innerHTML = T.menu.map((m,i) => `<a href="#${ROTAS[i]}"${i===nova?' aria-current="page"':''}>${m}</a>`).join('');
+  document.title = T.aba; $('.pular').textContent = T.pular; $('#marca-de').innerHTML = marca(T.marcaDe);
+  $('#paginas').setAttribute('aria-label', T.paginas); $('#legais').setAttribute('aria-label', T.institucional); $('#idioma').setAttribute('aria-label', T.idioma);
+  $$('#idioma button').forEach(b => b.setAttribute('aria-pressed', b.dataset.idioma === lang));
   $('#painel').textContent = T.painel; $('#aviso-marcas').innerHTML = marca(T.aviso);
   $('#legais').innerHTML = ['privacidade','termos','exclusao-de-dados'].map((p,i) => `<a href="${SITE}${p}.html">${T.legais[i]}</a>`).join('');
   if (nova !== rota) calaVozes();
   const main = $('#conteudo'); main.innerHTML = `<div class="tela">${telas[nova](T)}</div>`;
   if (nova === 1) mostra(etapa);
+  for (const id in vozes) pintaVoz(id);
   if (nova === 2) for (const k in rascunho) { const c = document.getElementById(k); if (c) c.value = rascunho[k]; }
   if (rota !== undefined && rota !== nova) { scrollTo(0,0); if (foco) main.focus({preventScroll:true}); }
   rota = nova;
@@ -93,7 +99,9 @@ addEventListener('resize', voa); document.fonts?.ready.then(voa);
 document.addEventListener('click', async ev => {
   const n = ev.target.closest('.no'), ir = ev.target.closest('[data-ir]');
   const voz = ev.target.closest('[data-voz]');
-  if (voz) tocaVoz(voz.dataset.voz); else if (n) mostra(+n.id.slice(3)); else if (ir) mostra(+ir.dataset.ir, true);
+  const outro = ev.target.closest('[data-idioma]');
+  if (outro) { if (outro.dataset.idioma !== lang) { calaVozes(); guarda('nio-idioma', lang = outro.dataset.idioma); desenha(); } }
+  else if (voz) tocaVoz(voz.dataset.voz); else if (n) mostra(+n.id.slice(3)); else if (ir) mostra(+ir.dataset.ir, true);
   else if (ev.target.id === 'copiar') { const f = TEXTOS[lang].res.form, m = mensagem(); if (!$('#contato').reportValidity()) return;
     try { await navigator.clipboard.writeText(m.assunto+'\n\n'+m.corpo); $('#retorno-form').textContent = f.copiado; } catch { $('#retorno-form').textContent = f.falhou; } }
 });
