@@ -59,7 +59,7 @@ const telas = [
     <section class="faixa bloco"><h2>${assina(r.teseT)}</h2><p class="lead">${marca(r.teseL)}</p><div class="teses">${r.teses.map(t => `<article class="vidro"><header><img src="${ASSETS}marcas/${t[0]}.png" alt=""><h3>${t[1]}</h3></header><p>${esc(t[2])}</p></article>`).join('')}</div></section>
     <section class="faixa bloco conversa"><div><h2>${assina(r.contatoT)}</h2><div class="ctas"><a class="botao" href="https://nuvemio.com.br" target="_blank" rel="noopener noreferrer">${r.demo}</a></div>${io()}</div>
     <form class="vidro" id="contato"><label>${f.nome}<input id="f-nome" required autocomplete="name"></label><label>${f.empresa}<input id="f-empresa" required autocomplete="organization"></label><label class="toda">${f.email}<input id="f-email" type="email" required autocomplete="email"></label>
-    <label class="toda">${f.assunto}<select id="f-assunto">${f.opcoes.map((o,i) => `<option value="${i}">${esc(o)}</option>`).join('')}</select></label><label class="toda">${f.msg}<textarea id="f-msg"></textarea></label>
+    <label class="toda">${f.assunto}<select id="f-assunto">${f.opcoes.map((o,i) => `<option value="${i}"${o.toLowerCase() === parceiro ? ' selected' : ''}>${esc(o)}</option>`).join('')}</select></label><label class="toda">${f.msg}<textarea id="f-msg"></textarea></label>
     <div class="ctas toda"><button class="botao cheio" type="submit">${f.enviar}</button><button class="botao" type="button" id="copiar">${f.copiar}</button></div><p id="retorno-form" class="toda" role="status"></p><p class="nota toda" style="margin:0">${f.nota}</p></form></section>`; }
 ];
 
