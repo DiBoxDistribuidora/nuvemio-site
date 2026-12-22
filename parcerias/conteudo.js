@@ -18,7 +18,7 @@ const SELOS = [['AI Foundations',''],['Applied AI Foundations',''],['Agents and 
 // IDIOMAS: a página abre em inglês. O botão PT/EN troca, e ?lang=pt no link abre direto em português.
 const TEXTOS = {
 pt:{
-  aba:'Parcerias | Nuvem IO.', pular:'Ir para o conteúdo', paginas:'Páginas', institucional:'Links institucionais', idioma:'Idioma',
+  aba:'Integrações | Nuvem IO.', pular:'Ir para o conteúdo', paginas:'Páginas', institucional:'Links institucionais', idioma:'Idioma',
   marcaDe:'Nuvem IO. é uma marca de',
   voz:{ io:'Ouvir apresentação da IO.', diretor:'Ouvir o Diretor IA', comercial:'Ouvir a Comercial IA', pausar:'Pausar', erro:'Áudio indisponível' },
   menu:['Visão Geral','Arquitetura','Resultados'], painel:'Acessar Painel Principal',
@@ -62,15 +62,15 @@ pt:{
       ['atribuicao','Precisão de Atribuição (ROAS Real)','Anúncio avaliado por clique ou mensagem.','Anúncio avaliado pelo pedido pago.','[+X%]','Precisão de Atribuição (ROAS Real)'],
       ['horas','Horas Economizadas na Gestão','Relatórios e ajustes feitos à mão.','Relatórios e ajustes feitos pela esteira.','[X horas/semana]','Horas Economizadas na Gestão']],
     medicao:'Em medição', notaEd:'Clique em um valor para preencher.', notaNo:'',
-    teseT:'Tese de Parceria: Google & Meta',
-    teseL:'A parceria acelera a adoção das APIs oficiais por pequenos e médios atacadistas brasileiros, que passam a recebê-las prontas dentro da operação.',
+    teseT:'Tese de Integração: Google & Meta',
+    teseL:'A integração acelera a adoção das APIs oficiais por pequenos e médios atacadistas brasileiros, que passam a recebê-las prontas dentro da operação.',
     teses:[['meta','CAPI','Leva a compra confirmada de volta para a Meta.'],['googleads','Google Ads API','Cria, sobe e ajusta as campanhas dentro da esteira.'],['googleads','Conversões Offline (Data Manager API)','Leva o pedido pago no atacado de volta para o Google.']],
-    contatoT:'Agende uma conversa técnica de parceria', contatoL:'', demo:'Testar a demo interativa',
-    form:{nome:'Nome',empresa:'Empresa',email:'E-mail corporativo',assunto:'Interesse',opcoes:['Google','Meta','Outra parceria'],msg:'Mensagem (opcional)',enviar:'Agendar conversa',copiar:'Copiar mensagem',
-      pronto:'Mensagem pronta no seu aplicativo de e-mail. Se ele não abriu, copie a mensagem e envie para contato@nuvemio.com.br.',copiado:'Mensagem copiada. Envie para contato@nuvemio.com.br.',falhou:'Não foi possível copiar. Escreva para contato@nuvemio.com.br.',titulo:'Conversa técnica de parceria',nota:'O envio é feito pelo seu e-mail.'}}
+    contatoT:'Agende uma conversa técnica', contatoL:'', demo:'Testar a demo interativa',
+    form:{nome:'Nome',empresa:'Empresa',email:'E-mail corporativo',assunto:'Interesse',opcoes:['Google','Meta','Outro assunto'],msg:'Mensagem (opcional)',enviar:'Agendar conversa',copiar:'Copiar mensagem',
+      pronto:'Mensagem pronta no seu aplicativo de e-mail. Se ele não abriu, copie a mensagem e envie para contato@nuvemio.com.br.',copiado:'Mensagem copiada. Envie para contato@nuvemio.com.br.',falhou:'Não foi possível copiar. Escreva para contato@nuvemio.com.br.',titulo:'Conversa técnica',nota:'O envio é feito pelo seu e-mail.'}}
 },
 en:{
-  aba:'Partnerships | Nuvem IO.', pular:'Skip to content', paginas:'Pages', institucional:'Company links', idioma:'Language',
+  aba:'Integrations | Nuvem IO.', pular:'Skip to content', paginas:'Pages', institucional:'Company links', idioma:'Language',
   marcaDe:'Nuvem IO. is a brand of',
   voz:{ io:'Listen to IO.’s introduction', diretor:'Listen to the AI Director', comercial:'Listen to the AI Sales Rep', pausar:'Pause', erro:'Audio unavailable' },
   menu:['Overview','Architecture','Results'], painel:'Open Main Dashboard',
@@ -114,10 +114,10 @@ en:{
       ['atribuicao','Attribution Accuracy (Real ROAS)','Ads judged by clicks or messages.','Ads judged by the paid order.','[+X%]','Attribution Accuracy (Real ROAS)'],
       ['horas','Management Hours Saved','Reports and adjustments done by hand.','Reports and adjustments done by the pipeline.','[X hours/week]','Management Hours Saved']],
     medicao:'Being measured', notaEd:'Click a value to fill it in.', notaNo:'',
-    teseT:'Partnership Thesis: Google & Meta',
-    teseL:'The partnership speeds up the adoption of official APIs by small and mid-sized Brazilian wholesalers, who receive them ready to use inside their operation.',
+    teseT:'Integration Thesis: Google & Meta',
+    teseL:'The integration speeds up the adoption of official APIs by small and mid-sized Brazilian wholesalers, who receive them ready to use inside their operation.',
     teses:[['meta','CAPI','Sends the confirmed purchase back to Meta.'],['googleads','Google Ads API','Creates, launches and adjusts campaigns inside the pipeline.'],['googleads','Offline Conversions (Data Manager API)','Sends the paid wholesale order back to Google.']],
-    contatoT:'Schedule a technical partnership conversation', contatoL:'', demo:'Try the interactive demo',
-    form:{nome:'Name',empresa:'Company',email:'Work email',assunto:'Interest',opcoes:['Google','Meta','Other partnership'],msg:'Message (optional)',enviar:'Schedule a conversation',copiar:'Copy message',
-      pronto:'The message is ready in your email app. If it did not open, copy the message and send it to contato@nuvemio.com.br.',copiado:'Message copied. Send it to contato@nuvemio.com.br.',falhou:'Could not copy. Please write to contato@nuvemio.com.br.',titulo:'Technical partnership conversation',nota:'It is sent from your own email.'}}
+    contatoT:'Schedule a technical conversation', contatoL:'', demo:'Try the interactive demo',
+    form:{nome:'Name',empresa:'Company',email:'Work email',assunto:'Interest',opcoes:['Google','Meta','Other'],msg:'Message (optional)',enviar:'Schedule a conversation',copiar:'Copy message',
+      pronto:'The message is ready in your email app. If it did not open, copy the message and send it to contato@nuvemio.com.br.',copiado:'Message copied. Send it to contato@nuvemio.com.br.',falhou:'Could not copy. Please write to contato@nuvemio.com.br.',titulo:'Technical conversation',nota:'It is sent from your own email.'}}
 }};
