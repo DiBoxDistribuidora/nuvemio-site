@@ -1,6 +1,6 @@
 const mapasN8n = {
   "financeiro": {
-    "name": "Nuvem Go — Ingestão financeira Bling",
+    "name": "Nuvem Go. — Ingestão financeira Bling",
     "nodes": [
       {
         "name": "Eventos de pedidos Bling",
@@ -57,7 +57,7 @@ const mapasN8n = {
         "y": 336
       },
       {
-        "name": "É da Nuvem Go?",
+        "name": "É da Nuvem Go.?",
         "kind": "if",
         "x": 880,
         "y": 336
@@ -145,7 +145,7 @@ const mapasN8n = {
     ]
   },
   "pedido": {
-    "name": "Nuvem Go — M19 — Pedido WhatsApp e reserva física (rascunho)",
+    "name": "Nuvem Go. — M19 — Pedido WhatsApp e reserva física (rascunho)",
     "nodes": [
       {
         "name": "Carrinho do fluxo autorizado",
@@ -350,7 +350,7 @@ const mapasN8n = {
     ]
   },
   "conciliar": {
-    "name": "Nuvem Go — M25 — Conciliação financeira Bling",
+    "name": "Nuvem Go. — M25 — Conciliação financeira Bling",
     "nodes": [
       {
         "name": "Conciliar a cada 5 minutos",
@@ -359,7 +359,7 @@ const mapasN8n = {
         "y": 0
       },
       {
-        "name": "Ler alterações da Nuvem Go no Bling",
+        "name": "Ler alterações da Nuvem Go. no Bling",
         "kind": "httpRequest",
         "x": -112,
         "y": 0
@@ -396,7 +396,7 @@ const mapasN8n = {
     ]
   },
   "entrada": {
-    "name": "Nuvem Go — Projeto 3 — Chatwoot para Supabase (rascunho)",
+    "name": "Nuvem Go. — Projeto 3 — Chatwoot para Supabase (rascunho)",
     "nodes": [
       {
         "name": "Webhook",

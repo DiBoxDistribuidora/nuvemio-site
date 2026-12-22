@@ -9,26 +9,26 @@
 <link rel="icon" href="assets/io-corpo-branca.png">
 
 
-<link rel="stylesheet" href="style.css">
-<link rel="stylesheet" href="guia.css?v=6">
-<script defer src="produto.js"></script>
-<script defer src="mapas.js"></script>
+<link rel="stylesheet" href="style.css?v=2">
+<link rel="stylesheet" href="guia.css?v=12">
+<script defer src="produto.js?v=3"></script>
+<script defer src="mapas.js?v=2"></script>
 <script defer src="bastidores.js"></script>
-<script defer src="cena.js?v=5"></script>
-<script defer src="equipe.js?v=6"></script>
-<script defer src="guia.js?v=3"></script>
+<script defer src="cena.js?v=6"></script>
+<script defer src="equipe.js?v=7"></script>
+<script defer src="guia.js?v=10"></script>
 </head>
 <body>
 <div class="layout">
   <aside class="sidebar">
     <div class="brand"><img src="assets/logo-nuvem-io.png" alt="Nuvem IO. Inteligência Operacional"><button id="recolher" class="recolher" type="button" aria-expanded="true" aria-controls="menu"><svg viewBox="0 0 20 20" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="2.5" y="3.5" width="15" height="13" rx="3"/><path d="M8 3.5v13"/></svg></button></div>
     <nav id="menu" aria-label="Módulos"></nav>
-    <footer>Meta Tech Provider • Anthropic • n8n<nav class="legal" aria-label="Páginas legais"><a href="privacidade.html">Privacidade</a><a href="termos.html">Termos</a><a href="exclusao-de-dados.html">Exclusão de dados</a></nav></footer>
+    <footer><span class="assinatura">Meta Tech Provider • Anthropic • <i>n8n</i></span><nav class="legal" aria-label="Páginas legais"><a href="privacidade.html">Privacidade</a><a href="termos.html">Termos</a><a href="exclusao-de-dados.html">Exclusão de dados</a></nav></footer>
   </aside>
   <div class="workspace">
     <header class="top">
       <div><strong id="account"></strong><span id="environment" aria-live="polite">Conectando…</span></div>
-      <div class="brand-actions"><a class="site-link" href="portal/">Portal do cliente</a><a class="site-link destaque" href="mailto:contato@nuvemio.com.br?subject=Quero%20a%20Nuvem%20IO.%20na%20minha%20empresa">Quero na minha empresa</a><button id="install" class="button install" type="button" hidden>Instalar App</button><img id="logo" alt=""></div>
+      <div class="brand-actions"><a class="site-link" href="portal/">Portal do cliente</a><a class="site-link destaque" href="mailto:contato@nuvemio.com.br?subject=Quero%20a%20Nuvem%20IO.%20na%20minha%20empresa">Quero na minha empresa</a><button id="install" class="button install" type="button" hidden>Instalar app</button><img id="logo" alt=""></div>
     </header>
     <main>
       <div class="heading">
@@ -61,7 +61,7 @@
   </div>
 </div>
 <dialog id="install-dialog" class="panel">
-  <h2>Instalar App</h2>
+  <h2>Instalar app</h2>
   <p id="install-instructions"></p>
   <button id="close-install" class="button" type="button">Fechar</button>
 </dialog>

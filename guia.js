@@ -34,7 +34,7 @@ byId('period').addEventListener('submit', event=>{
 });
 loadExample();
 const lessons = [
-  ['executiva','Como ler o painel','Comece pelo período no topo. Altere as datas e clique em Aplicar para filtrar as telas. Os exemplos estão em 18 de dezembro. Aqui você compara atendimento, mídia e pedidos pagos.'],
+  ['executiva','Como ler o painel','Comece pelo período: altere as datas e clique em Aplicar. Depois me acompanhe pelos cartões: faturamento, pedidos, leads, investimento, retorno, ticket médio e repasse. Os exemplos são de 18 de dezembro.'],
   ['executiva','Receita, retorno e tendência','Leia o faturamento junto com o investimento. O ROAS relaciona receita atribuída e gasto de mídia. Explore o gráfico e confira no fim da tela quando cada fonte informou dados.'],
   ['equipe','Conheça a equipe de IA','Agora conheça quem trabalha na operação. Cada canal tem um personagem com ficha oficial, o mesmo em todo lugar. Começo pelo DIO., o diretor de IA: ele fala com o dono pelo WhatsApp e só age com o seu “ok”.'],
   ['equipe','IO. · prazer, sou eu!','Essa sou eu, a IO.! Moro no painel, explico cada tela e aviso quando algo pede atenção. Repare na minha estrela: ela só pulsa quando há um alerta de verdade.'],
@@ -56,20 +56,44 @@ const lessons = [
 
 // ===== IO. oficial: vai até o que está explicando, fala e muda de expressão =====
 const ioAlvos = ['#period','.panel.chart','#eq-dio','#eq-io','#eq-comercial','.flow-map','.flow-details','.abas-fluxo','.mapa-janela','.mapa-janela','.mapa-janela','#content .metrics','#content .table-wrap','.channel-grid','#content .module','#content .metrics','#content .table-wrap','#content .table-wrap'];
+// Passeio da moldura: em cada passo ela percorre estes itens, um por um, e termina no conjunto
+const ioPasseios = {
+  0:['#content .metric, #content .panel','#content .metrics'], 1:['.panel.chart, #content .panel:last-child','.panel.chart'], 5:['.flow-row','.flow-map'],
+  11:['#content .metric, #content .panel','#content .metrics'], 12:['#content .panel:nth-child(2) tbody tr','#content .table-wrap'],
+  13:['.channel-grid>*','.channel-grid'], 15:['#content .metric','#content .metrics'],
+  16:['#content tbody tr','#content .table-wrap'], 17:['#content .panel:first-child tbody tr','#content .table-wrap'] };
 const ioHumor = ['feliz','neutra','feliz','piscadinha','feliz','processando','neutra','processando','processando','neutra','processando','alerta','neutra','feliz','piscadinha','feliz','neutra','alerta'];
 const ioEl = byId('io'), ioFoco = byId('io-foco'), balao = document.querySelector('.guia');
 const ioCalmo = matchMedia('(prefers-reduced-motion: reduce)').matches;
-let ioAlvo = null, ioDigita, ioX = null;
+let ioAlvo = null, ioDigita;
 function ioHumorSet(h){ ioEl.className = 'io ' + h + (ioEl.classList.contains('falando') ? ' falando' : ''); }
+// O texto é dito em frases curtas, uma de cada vez: o balão fica pequeno e nada é cortado.
+function ioFrases(texto){
+  const partes = [];
+  for (let f of texto.split(/(?<=[.!?])\s+(?=[A-ZÀ-Ú“"])/)) {
+    while (f.length > 112) {
+      const meio = f.slice(40, 112), corte = 40 + (Math.max(meio.lastIndexOf(', '), meio.lastIndexOf(': ')) + 1 || meio.lastIndexOf(' '));
+      partes.push(f.slice(0, corte).trim()); f = f.slice(corte).trim();
+    }
+    const antes = partes.at(-1);
+    if (antes && /[.!?”"]$/.test(antes) && antes.length + f.length < 104) partes[partes.length-1] = antes + ' ' + f; else partes.push(f);
+  }
+  return partes;
+}
+let ioFrase;
 function ioFalar(texto){
-  const p = byId('guia-fala'); clearInterval(ioDigita);
-  if (ioCalmo) { p.textContent = texto; return; }
-  // o balão já nasce no tamanho final: o texto que falta fica invisível ocupando o espaço
-  p.innerHTML = '<span class="ja"></span><span class="falta"></span>';
-  const ja = p.firstChild, falta = p.lastChild;
-  falta.textContent = texto;
-  let i = 0; ioEl.classList.add('falando');
-  ioDigita = setInterval(()=>{ i += 2; ja.textContent = texto.slice(0,i); falta.textContent = texto.slice(i); if (i >= texto.length) { clearInterval(ioDigita); p.textContent = texto; ioEl.classList.remove('falando'); } }, 24);
+  const p = byId('guia-fala'), frases = ioFrases(texto), tempo = Math.max(3200, Math.min(6000, 15400 / frases.length)); let n = 0;
+  clearInterval(ioDigita); clearTimeout(ioFrase); ioEl.classList.remove('falando');
+  const dizer = ()=>{
+    const t = frases[n++ % frases.length]; clearInterval(ioDigita);
+    if (frases.length > 1) ioFrase = setTimeout(dizer, tempo);
+    if (ioCalmo) { p.textContent = t; return; }
+    p.innerHTML = '<span class="ja"></span><span class="falta"></span>';
+    const ja = p.firstChild, falta = p.lastChild; falta.textContent = t;
+    let i = 0; ioEl.classList.add('falando');
+    ioDigita = setInterval(()=>{ i += 2; ja.textContent = t.slice(0,i); falta.textContent = t.slice(i); if (i >= t.length) { clearInterval(ioDigita); p.textContent = t; ioEl.classList.remove('falando'); } }, 24);
+  };
+  dizer();
 }
 // A IO. voa solta num espaço reservado no alto e o balão sai ao lado dela, então nada cobre o conteúdo.
 // A cada módulo ela atravessa a tela e o balão troca de lado junto.
@@ -82,30 +106,148 @@ function ioLado(lado){
 }
 function ioAltura(){ const h = palco.offsetHeight + 6; document.documentElement.style.setProperty('--guia-h', h + 'px'); return h; }
 function ioPosicionar(){
-  const vh = innerHeight, p = palco.getBoundingClientRect(), q = balao.getBoundingClientRect(), largura = ioEl.offsetWidth, celular = innerWidth <= 740;
+  const vh = innerHeight, p = palco.getBoundingClientRect(), q = balao.getBoundingClientRect();
   ioAltura(); palco.classList.toggle('grudado', p.top <= 1);
   let r = ioAlvo && ioAlvo.isConnected ? ioAlvo.getBoundingClientRect() : null;
   if (r && (r.bottom < p.bottom + 20 || r.top > vh - 40)) r = null;
   if (r) { const t = Math.max(r.top - 6, p.bottom - 4); ioFoco.classList.add('on'); Object.assign(ioFoco.style,{left:(r.left-6)+'px',top:t+'px',width:(r.width+12)+'px',height:Math.max(0,Math.min(r.bottom+6,vh-4)-t)+'px'}); }
   else ioFoco.classList.remove('on');
-  const vao = celular ? 12 : 30, dir = balao.dataset.lado === 'direita';
-  const x = dir ? balao.offsetLeft + balao.offsetWidth + vao : balao.offsetLeft - largura - vao;
-  const y = balao.offsetTop + Math.max(celular ? 8 : 0, Math.min(celular ? 14 : 60, (balao.offsetHeight - ioEl.offsetHeight) / 2));
-  balao.style.setProperty('--bico', (y - balao.offsetTop + largura * 0.42) + 'px');
-  if (ioX !== null && Math.abs(ioX - x) > 40 && !ioCalmo) { ioEl.style.setProperty('--inclina', (x > ioX ? 8 : -8) + 'deg'); ioEl.style.setProperty('--deriva', (x > ioX ? -22 : 22) + 'px'); ioEl.classList.add('voando'); clearTimeout(ioEl._t); ioEl._t = setTimeout(()=>ioEl.classList.remove('voando'), 900); }
-  ioX = x; ioEl.style.left = x + 'px'; ioEl.style.top = y + 'px';
+  const casa = ioCasa(); balao.style.setProperty('--bico', (casa.y - q.top) + 'px');
 }
+
+// ===== Voo livre da IO. =====
+// Ela fala ao lado do balão, sai voando até o que explica, pousa na borda dos cartões e continua circulando.
+let ioRumo = 'casa', ioPasso = null;
+const ioVoo = {x:null, y:0, vx:0, vy:0, e:1, r:0, t:0, rastro:0};
+function ioCasa(){
+  const q = balao.getBoundingClientRect(), L = ioEl.offsetWidth, vao = innerWidth <= 740 ? 12 : 30, dir = balao.dataset.lado === 'direita';
+  return { x: dir ? q.right + vao + L/2 : q.left - vao - L/2, y: q.top + Math.max(innerWidth <= 740 ? 32 : 44, Math.min(q.height/2, innerWidth <= 740 ? 40 : 90)), e: 1 };
+}
+function ioDestino(){
+  const casa = ioCasa(); if (ioRumo === 'casa' || ioCalmo || (ioRumo === 'outro' && innerWidth <= 740)) return casa;
+  const p = palco.getBoundingClientRect(), q = balao.getBoundingClientRect(), L = ioEl.offsetWidth, e = innerWidth <= 740 ? .8 : .72, m = L * e;
+  if (ioRumo === 'outro') return { x: balao.dataset.lado === 'direita' ? q.left - m*.9 : q.right + m*.9, y: q.top + q.height*.55, e: .9 };
+  if (ioRumo.startsWith('volta')) {                          // passeio largo: atravessa a tela, sobe e desce
+    const c = document.querySelector('main').getBoundingClientRect(), alto = p.bottom + m*.7, baixo = innerHeight - m*.6, k = ioRumo.slice(5);
+    return { x: k === '0' || k === '3' ? c.right - m*.8 : c.left + m*.8, y: k === '0' || k === '2' ? baixo : alto, e };
+  }
+  const b = ioAlvo && ioAlvo.isConnected ? ioAlvo.getBoundingClientRect() : null; if (!b) return casa;
+  const topo = Math.max(b.top, p.bottom), base = Math.min(b.bottom, innerHeight - 8); if (base - topo < 20) return casa;
+  const lado = ioAlvo.tagName === 'TR' && ioRumo === 'pouso' ? 'meio' : ioRumo, meio = (topo + base)/2;
+  if (lado === 'meio') return { x: b.right + m*.1, y: meio, e };
+  if (lado === 'esquerda') return { x: b.left + m*.5, y: topo - m*.2, e };
+  if (lado === 'baixo') return { x: b.right - m*.6, y: base - m*.1, e };
+  return { x: b.right - m*.6, y: topo - m*.2, e };            // pousada na borda de cima
+}
+function ioVoar(rumo){
+  ioRumo = rumo; const d = ioDestino(), v = ioVoo; if (v.x === null) return;
+  const dx = d.x - v.x, dy = d.y - v.y, lado = Math.random() < .5 ? 1 : -1;     // cada voo faz uma curva diferente
+  v.vx += -dy * 1.9 * lado; v.vy += dx * 1.4 * (dx * lado > 0 ? -1 : 1) - 110;
+}
+(function ioLaco(agora){
+  requestAnimationFrame(ioLaco); if (!agora) return;
+  if (cenaAtual || document.hidden) { ioVoo.t = agora; return; }
+  const v = ioVoo, dt = Math.min(.034, (agora - v.t)/1000 || .016); v.t = agora;
+  const d = ioDestino(), L = ioEl.offsetWidth, H = ioEl.offsetHeight, s = agora/1000;
+  if (v.x === null || ioCalmo) { v.x = d.x; v.y = d.y; v.vx = v.vy = 0; }
+  const ax = d.x + Math.sin(s*1.15)*17 + Math.sin(s*2.3)*5, ay = d.y + Math.sin(s*1.7 + 1)*15;
+  if (!ioCalmo) {
+    v.vx += ((ax - v.x)*17 - v.vx*5.6)*dt; v.vy += ((ay - v.y)*17 - v.vy*5.6)*dt;
+    v.x += v.vx*dt; v.y += v.vy*dt;
+    v.x = Math.max(L*.42, Math.min(innerWidth - L*.42, v.x)); v.y = Math.max(H*.4, Math.min(innerHeight - H*.35, v.y));
+  }
+  v.e += (d.e - v.e)*Math.min(1, dt*4); v.r += (Math.max(-20, Math.min(20, v.vx*.035)) - v.r)*Math.min(1, dt*7);
+  ioEl.style.transform = `translate(${v.x - L/2}px,${v.y - H*.43}px) rotate(${v.r}deg) scale(${v.e})`;
+  const longe = Math.hypot(v.x - ioCasa().x, v.y - ioCasa().y) > L*.7; balao.classList.toggle('sozinho', longe);
+  if (!ioCalmo && Math.hypot(v.vx, v.vy) > 330 && agora - v.rastro > 60) { v.rastro = agora;
+    const f = element('i',null,'io-rastro io-rastro-livre'), t = 5 + Math.random()*8; f.style.cssText = `left:${v.x + (Math.random()-.5)*30}px;top:${v.y + (Math.random()-.5)*30}px;width:${t}px;height:${t}px;${Math.random()<.45?'background:#c4f3ff':''}`; palco.append(f); setTimeout(()=>f.remove(),1100); }
+})(0);
+// sem passeio marcado, ela segue circulando em volta do assunto e volta para conversar
+let ioVoltas = 0;
+(function ioCircular(){
+  setTimeout(()=>{
+    if (!ioCalmo && !ioPasso && !cenaAtual && !ioEl.classList.contains('falando')) {
+      const lugares = innerWidth <= 740 ? ['pouso','esquerda','baixo','casa'] : ['pouso','outro','meio','esquerda','baixo','casa'];
+      ioVoar(lugares[ioVoltas++ % lugares.length]);
+    }
+    ioCircular();
+  }, 2400 + Math.random()*1300);
+})();
+// O passeio tem duas fases. 1) Guiado: percorre os itens do passo, rolando a página se precisar.
+// 2) Livre: circula sem parar pelo que estiver na tela, e acompanha a pessoa quando ela rola.
+const ioItens = '#period,#content .metric,#content .panel:not(.flow-map):not(.engenharia),.flow-row,#content .module,.equipe-visual,.zap,.equipe-pontos li,.persona,.equipe-expressoes,.abas-fluxo,.faixa-marcas,.mapa-janela';
+let ioRolaAte = 0;
+function ioRolar(d){ ioRolaAte = performance.now() + 1100; scrollTo({ top: Math.max(0, scrollY + d), behavior: ioCalmo ? 'auto' : 'smooth' }); }
+function ioParar(){ clearTimeout(ioPasso); ioPasso = null; ioFoco.classList.remove('passeando'); }
+function ioFocar(el, rumo){ ioAlvo = el; ioFoco.classList.add('passeando'); ioPosicionar(); ioVoar(rumo); }
+function ioNaTela(){
+  const teto = palco.getBoundingClientRect().bottom - 12, piso = innerHeight + 6;
+  const todos = [...document.querySelectorAll(ioItens)].map(el=>({el, r:el.getBoundingClientRect()})).filter(o=>o.r.height > 0);
+  const inteiros = todos.filter(o=>o.r.top >= teto && o.r.bottom <= piso);
+  const grandes = todos.filter(o=>!inteiros.includes(o) && Math.min(o.r.bottom,piso) - Math.max(o.r.top,teto) > Math.min(o.r.height*.6,(piso-teto)*.45));
+  return [...inteiros, ...grandes].sort((x,y)=>Math.max(x.r.top,teto) - Math.max(y.r.top,teto) || x.r.left - y.r.left).map(o=>o.el);
+}
+let ioSaltos = 0;
+function ioSeguir(){
+  clearTimeout(ioPasso);
+  const ir = ()=>{
+    ioPasso = setTimeout(ir, 1600);
+    if (cenaAtual || document.hidden) return;
+    if (++ioSaltos % 4 === 0) return ioVoar('volta' + (ioSaltos/4) % 4);
+    const lista = ioNaTela(); if (!lista.length) return;
+    const k = lista.indexOf(ioAlvo);
+    if (k === lista.length-1 && k > 0 && ioRumo === 'pouso' && ioSaltos % 2) return ioVoar(innerWidth > 740 ? 'outro' : 'casa');   // fim da volta: passa no balão
+    if (lista.length === 1 && k === 0) { const l = ['meio','baixo','pouso']; return ioVoar(l[(l.indexOf(ioRumo)+1) % 3]); }   // só um quadro na tela: ela passeia em volta dele
+    ioFocar(lista[(k+1) % lista.length], 'pouso');
+  };
+  ioPasso = setTimeout(ir, 450);
+}
+function ioPassear(index){
+  ioParar();
+  const roteiro = ioPasseios[index];
+  const total = roteiro ? Math.min(10, document.querySelectorAll(roteiro[0]).length) : 0;
+  if (!total) { ioPasso = setTimeout(ioSeguir, 2200); return; }
+  const pausa = Math.min(1900, 13200 / total); let k = 0;
+  const ir = ()=>{
+    if (cenaAtual) { ioPasso = setTimeout(ir, 1000); return; }
+    const el = document.querySelectorAll(roteiro[0])[k++];
+    if (!el || k > total) return ioSeguir();
+    const r = el.getBoundingClientRect(), teto = ioAltura() + 10;
+    const d = r.top < teto ? r.top - teto : Math.min(r.top - teto, Math.max(0, r.bottom - innerHeight + 18));
+    if (Math.abs(d) > 4) ioRolar(d);
+    ioFocar(el, 'pouso'); ioPasso = setTimeout(ir, pausa);
+  };
+  ioPasso = setTimeout(ir, 1500);
+}
+// mouse sobre um quadro: a moldura vai para ele na hora, a IO. vai junto e o passeio espera
+let ioMao = -1e9;
+const ioComMouse = ()=> performance.now() - ioMao < 3500;
+addEventListener('mousemove', e=>{
+  if (cenaAtual || !(e.movementX || e.movementY) || !e.target.closest) return;   // página rolando sob o mouse parado não conta
+  const el = e.target.closest(ioItens); if (!el) { ioFoco.classList.remove('mao'); return; }
+  ioMao = performance.now(); if (el === ioAlvo && ioFoco.classList.contains('mao')) return;
+  clearTimeout(ioPasso); ioFoco.classList.add('mao'); ioFocar(el, 'pouso');
+  ioPasso = setTimeout(function volta(){ if (ioComMouse()) ioPasso = setTimeout(volta, 600); else { ioFoco.classList.remove('mao'); ioSeguir(); } }, 3500);
+}, {passive:true});
+// a pessoa rolou (roda, dedo, teclado ou barra): a moldura vai para o que ela está vendo
+let ioRolou;
+function ioPessoaRolou(){ if (cenaAtual) return; clearTimeout(ioPasso); ioPasso = 1; clearTimeout(ioRolou); ioRolou = setTimeout(ioSeguir, 260); }
+for (const ev of ['wheel','touchmove']) addEventListener(ev, e=>{ if (!e.ctrlKey && !(e.target.closest && e.target.closest('.sidebar,.mapa-janela'))) { ioRolaAte = 0; ioPessoaRolou(); } }, {passive:true});
+addEventListener('scroll', ()=>{ if (performance.now() > ioRolaAte) ioPessoaRolou(); }, {passive:true});
 function ioIr(index, scroll){
   ioHumorSet(ioHumor[index] || 'neutra');
   ioLado(ioModulos.indexOf(lessons[index][0]) % 2 ? 'direita' : 'esquerda');
   ioAlvo = document.querySelector(ioAlvos[index]) || byId('content');
   if (scroll) {
     const falta = ioAlvo.getBoundingClientRect().top - ioAltura() - 14;
-    if (Math.abs(falta) > 20) scrollTo({ top: Math.max(0, scrollY + falta), behavior: ioCalmo ? 'auto' : 'smooth' });
+    if (Math.abs(falta) > 20) ioRolar(falta); else ioRolaAte = performance.now() + 700;
+    // imagens que carregam no caminho empurram a página: confere a posição uma vez
+    const alvo = ioAlvo; setTimeout(()=>{ if (ioAlvo !== alvo || cenaAtual || !alvo.isConnected) return; const d = alvo.getBoundingClientRect().top - ioAltura() - 14; if (d > 40 && d < innerHeight * 1.5) ioRolar(d); }, 1100);
   }
   ioPosicionar(); setTimeout(ioPosicionar, scroll ? 450 : 30);
+  ioVoltas = 0; ioVoar('casa'); ioPassear(index);
 }
-function ioFim(){ ioAlvo = null; ioHumorSet('comemorando'); ioPosicionar(); }
+function ioFim(){ ioParar(); ioVoar('casa'); ioPasso = setTimeout(ioSeguir, 6000); ioAlvo = null; ioHumorSet('comemorando'); ioPosicionar(); }
 let ioRaf; addEventListener('scroll', ()=>{ cancelAnimationFrame(ioRaf); ioRaf = requestAnimationFrame(ioPosicionar); }, {passive:true});
 addEventListener('resize', ioPosicionar);
 new ResizeObserver(()=>ioPosicionar()).observe(palco);
@@ -143,7 +285,7 @@ function present(index, scroll=true) {
   byId('proximo').textContent = index === lessons.length-1 ? 'Concluir' : 'Avançar';
   byId('pausa').textContent = playing ? 'Pausar' : 'Retomar';
   ioIr(index, scroll);
-  if(playing) timer = setTimeout(()=>index+1<lessons.length ? present(index+1) : finish(),16000);
+  if(playing) timer = setTimeout(function segue(){ if (ioComMouse()) { timer = setTimeout(segue, 1500); return; } index+1<lessons.length ? present(index+1) : finish(); },16000);
 }
 function finish() {
   clearTimeout(timer);
@@ -173,3 +315,31 @@ document.addEventListener('visibilitychange',()=>{
 const abrirBastidores = location.hash === '#workflow';
 if (abrirBastidores) playing = false;
 present(abrirBastidores ? lessons.findIndex(step => step[0] === 'bastidores') : 0,false);
+
+// ===== Marca nos textos: como nos logos, a última letra e o ponto ficam em laranja (Nuvem IO., Nuvem Go., DIO. e IO.) =====
+// Códigos de módulo (IO.ADS, IO.ORD...), botões, conversas e legendas dos vídeos ficam de fora.
+const marcaRegra = /(?<![A-Za-zÀ-ú])(Nuvem I|Nuvem G|DI|I)(O\.|o\.)(?![A-Z])/g;
+function marcar(raiz){
+  const w = document.createTreeWalker(raiz, NodeFilter.SHOW_TEXT, n => {
+    marcaRegra.lastIndex = 0;
+    return !n.parentElement.closest('.marca,.falta,.ja,button,select,option,script,style,svg,canvas,.msg,.cena-legenda') && marcaRegra.test(n.data) ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_SKIP; });
+  const nos = []; while (w.nextNode()) nos.push(w.currentNode);
+  for (const n of nos) {
+    const f = document.createElement('span'); f.className = 'marca-texto'; let i = 0;
+    for (const m of n.data.matchAll(marcaRegra)) { f.append(n.data.slice(i, m.index) + m[1]); f.append(element('span', m[2], 'marca')); i = m.index + m[0].length; }
+    f.append(n.data.slice(i)); n.replaceWith(f);
+  }
+}
+// Assinatura da família Nuvem nos títulos grandes: última letra e ponto em laranja, como nos logos e no slogan "a um Clique."
+function assinar(h){
+  const n = h.firstChild; if (!n || n.nodeType !== 3) return;
+  const t = n.data.trimEnd(); if (!/[a-zà-ú]$/i.test(t)) return;
+  const f = document.createElement('span'); f.className = 'marca-texto';
+  const k = t.endsWith('n8n') ? 0 : 1; // n8n é marca de terceiro: só o ponto fica laranja
+  f.append(t.slice(0, t.length-k), element('span', t.slice(t.length-k)+'.', 'marca')); n.replaceWith(f, ' ');
+}
+function identidade(){ marcar(document.body); document.querySelectorAll('#title,.equipe-texto h2').forEach(assinar); }
+identidade();
+let ioMarcaEspera; new MutationObserver(ms=>{ if (ioMarcaEspera || ms.every(m=>m.target.closest && m.target.closest('.zap-audios,.equipe-visual,.ja,.falta,#io,.palco>.io-rastro'))) return; ioMarcaEspera = setTimeout(()=>{ ioMarcaEspera = 0; identidade(); }, 0); }).observe(document.querySelector('.workspace'), {childList:true, subtree:true});
+// n8n é marca: continua em minúsculas mesmo dentro do menu em maiúsculas
+menu.querySelectorAll('.nav-item span:nth-child(2)').forEach(s=>{ if (s.textContent.endsWith('n8n')) { s.textContent = s.textContent.slice(0,-3); s.append(element('span','n8n','caixa-normal')); } });
