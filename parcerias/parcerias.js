@@ -42,7 +42,9 @@ if (AUDIOS[parceiro].conferir) for (const id of ['io','diretor','comercial']) fe
 const telas = [
   T => { const g = T.geral; return `<section class="faixa bloco hero"><div><h1>${assina(g.titulo)}</h1><p class="lead">${marca(g.lead)}</p><div class="ctas"><a class="botao cheio" href="#arquitetura">${g.cta[0]}</a><a class="botao" href="#resultados">${g.cta[1]}</a></div></div><div class="orbita">${ciclo(g)}${pilula('io')}</div></section>
     <section class="faixa bloco"><div class="pilares">${g.pilares.map(p => `<article class="vidro"><h3>${esc(p[0])}</h3><p>${marca(p[1])}</p></article>`).join('')}</div>
-    <aside class="fundador"><img src="${ASSETS}io-estrela.png" alt="" width="160" height="162"><div><h2>${esc(g.fundador.titulo)}</h2><p>${esc(g.fundador.texto)}</p><p class="assina">${marca(g.fundador.assinatura)}</p></div></aside></section>`; },
+    <aside class="fundador"><img src="${ASSETS}io-estrela.png" alt="" width="160" height="162"><div><h2>${esc(g.fundador.titulo)}</h2><p>${esc(g.fundador.texto)}</p><p class="assina">${marca(g.fundador.assinatura)}</p>
+    <div class="credenciais"><h3>${esc(g.fundador.credRotulo)}</h3><p class="resumo">${esc(g.fundador.credResumo)}</p><p>${esc(g.fundador.credFrase)}</p>
+    <details><summary>${esc(g.fundador.credVer)}</summary><ul>${SELOS.map(([nome,link]) => `<li>${link ? `<a href="${esc(link)}" target="_blank" rel="noopener noreferrer">${esc(nome)}</a>` : esc(nome)}</li>`).join('')}</ul></details></div></div></aside></section>`; },
   T => { const a = T.arq; return `<section class="faixa bloco"><h1>${assina(a.titulo)}</h1><p class="lead">${marca(a.lead)}</p>
     <div class="esteira" role="tablist" aria-label="${esc(a.titulo)}">${io()}${a.etapas.map((e,i) => `<button class="no vidro" type="button" role="tab" id="no-${i}" aria-controls="explica" style="order:${i*2}"><strong>${esc(e[0])}</strong><span>${esc(e[1])}</span></button>`).join('')}
     <div class="retorno" role="presentation"><p>${esc(a.retorno)}</p></div><div class="explica vidro" id="explica" role="tabpanel" aria-live="polite"></div></div></section>

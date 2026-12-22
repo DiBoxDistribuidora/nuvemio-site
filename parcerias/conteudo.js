@@ -11,6 +11,10 @@ const AUDIOS = {
 };
 const AUDIO_ETAPAS = { 0:'diretor', 2:'comercial' };   // etapa 1 e etapa 3 da esteira
 
+// SELOS DE CURSO da OpenAI Academy, com o nome exato de cada um. A OpenAI informa que eles não são certificações.
+// Se houver link público de verificação, coloque no segundo campo que o nome vira link.
+const SELOS = [['AI Foundations',''],['Applied AI Foundations',''],['Agents and Workflows',''],['AI Leadership','']];
+
 // IDIOMAS: a página abre em inglês. O botão PT/EN troca, e ?lang=pt no link abre direto em português.
 const TEXTOS = {
 pt:{
@@ -23,7 +27,10 @@ pt:{
   geral:{
     fundador:{titulo:'Por que criamos a Nuvem IO',
       texto:'A Nuvem IO não nasceu dentro de um laboratório, mas na rotina real do atacado online. Como pequeno empresário que sempre operou o próprio tráfego pago, vivi na pele a dificuldade de escalar campanhas sem tempo para viver dentro do gerenciador ou verba para bancar uma equipe inteira. Criamos esta esteira de Inteligência Operacional para dar ao pequeno e médio distribuidor o poder de um Diretor Geral autônomo — conectando anúncios, WhatsApp e financeiro para escalar com previsibilidade e lucro real.',
-      assinatura:'Vinícius Rocha — Fundador, Nuvem IO.'},
+      assinatura:'Vinícius Rocha — Fundador, Nuvem IO.',
+      credRotulo:'Credenciais & Formação Executiva em IA:', credResumo:'OpenAI Academy • Meta Tech Provider',
+      credFrase:'Formação em cursos da OpenAI, aplicada em uma arquitetura orquestrada com Anthropic (Claude) e n8n.',
+      credVer:'Ver selos de conclusão da OpenAI Academy'},
     titulo:'Inteligência Operacional que conecta mídia paga ao caixa real no atacado B2B.',
     lead:'Uma esteira autônoma ponta a ponta que transforma campanhas de Google Ads e Meta Ads em pedidos validados financeiramente — devolvendo sinais reais de conversão para escalar o investimento com precisão.',
     cta:['Explorar Arquitetura','Ver Estudo de Caso'],
@@ -72,7 +79,10 @@ en:{
   geral:{
     fundador:{titulo:'Why we created Nuvem IO',
       texto:'Nuvem IO wasn’t born inside a laboratory, but in the real routine of online wholesale. As a small business owner who has always run my own paid ads, I felt firsthand how hard it is to scale campaigns without the time to live inside the ads manager or the budget to pay for a whole team. We created this Operational Intelligence pipeline to give small and mid-sized distributors the power of an autonomous General Director — connecting ads, WhatsApp and finance to scale with predictability and real profit.',
-      assinatura:'Vinícius Rocha — Founder, Nuvem IO.'},
+      assinatura:'Vinícius Rocha — Founder, Nuvem IO.',
+      credRotulo:'AI Credentials & Executive Education:', credResumo:'OpenAI Academy • Meta Tech Provider',
+      credFrase:'Training from OpenAI’s courses, applied to an architecture orchestrated with Anthropic (Claude) and n8n.',
+      credVer:'View OpenAI Academy course badges'},
     titulo:'Operational Intelligence that connects paid media to real cash in B2B wholesale.',
     lead:'An autonomous end-to-end pipeline that turns Google Ads and Meta Ads campaigns into financially validated orders — sending back real conversion signals to scale investment with precision.',
     cta:['Explore the Architecture','View Case Study'],

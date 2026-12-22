@@ -47,6 +47,15 @@ p{margin:0}a{color:inherit}.marca{color:var(--laranja)}
 .fundador img{flex:none;width:30px;height:auto;margin-top:2px}
 .fundador h2{font-size:clamp(21px,2vw,26px)}.fundador p{margin-top:12px;max-width:82ch;line-height:1.7}
 .fundador .assina{margin-top:18px;font:600 16px/1.4 Outfit,Inter,sans-serif;color:var(--claro)}.fundador .assina .marca{color:var(--laranja)}
+/* credenciais do fundador: menor que a nota, para não disputar atenção */
+.credenciais{margin-top:20px;padding-top:18px;border-top:1px solid var(--linha);font-size:14px;color:var(--apoio)}
+.credenciais h3{font:600 14px/1.4 Inter,"Segoe UI",system-ui,sans-serif;color:var(--texto);letter-spacing:0}
+.fundador .credenciais p{margin-top:6px;font-size:14px;line-height:1.6}.fundador .credenciais .resumo{font-weight:600;color:var(--leitura)}
+.credenciais details{margin-top:8px}
+.credenciais summary{display:inline-flex;align-items:center;gap:8px;min-height:44px;cursor:pointer;color:var(--claro);font-weight:600;list-style:none}
+.credenciais summary::-webkit-details-marker{display:none}.credenciais summary::after{content:"▾"}.credenciais details[open] summary::after{content:"▴"}
+.credenciais ul{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 0;padding:0;list-style:none}
+.credenciais li{border:1px solid #ffffff33;border-radius:999px;padding:5px 13px;background:#ffffff0a;color:var(--leitura);font-size:13px}
 @media(max-width:520px){.fundador{flex-direction:column;gap:12px}}
 /* a IO. */
 .io{width:112px;pointer-events:none}
