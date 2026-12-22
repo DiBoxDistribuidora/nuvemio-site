@@ -23,6 +23,11 @@ function ciclo(g) {
 // Vozes: só tocam com clique, uma de cada vez, e param ao trocar de tela ou de etapa
 const pedido = (new URLSearchParams(location.search).get('partner') || '').toLowerCase();
 const parceiro = Object.hasOwn(AUDIOS, pedido) ? pedido : 'meta', vozes = {}, existe = {};
+// Versão Google: a esteira segue o mesmo padrão dos cards do Google (Resultados)
+if (parceiro === 'google') for (const [l, gestor, financeiro, retorno] of [
+  ['pt','Cria, sobe e ajusta as campanhas dentro da esteira, via Google Ads API.','Pedido liberado para a Expedição e conversão devolvida ao Google.','Conversão real de volta à mídia'],
+  ['en','Creates, launches and adjusts campaigns inside the pipeline, through the Google Ads API.','Order released to Shipping and conversion sent back to Google.','Real conversion back to the media'],
+]) { const q = TEXTOS[l].arq; q.etapas[1][2] = gestor; q.etapas[3][6] = financeiro; q.retorno = retorno; }
 const pilula = id => `<button class="voz" type="button" data-voz="${id}"${AUDIOS[parceiro].conferir && !existe[id] ? ' hidden' : ''}><i aria-hidden="true"></i><span>${esc(TEXTOS[lang].voz[id])}</span></button>`;
 function pintaVoz(id) {
   const a = vozes[id]?.isConnected === false ? null : vozes[id], toca = !!a && !a.paused && !a.ended;
