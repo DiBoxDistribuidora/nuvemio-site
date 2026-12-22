@@ -69,7 +69,7 @@ pt:{
     medicao:'Em medição', notaEd:'Clique em um valor para preencher.', notaNo:'',
     teseT:'Tese de Parceria',
     teseL:'A parceria acelera a adoção das APIs oficiais por pequenos e médios atacadistas brasileiros, que passam a recebê-las prontas dentro da operação.',
-    teses:[['meta','CAPI','Leva a compra confirmada de volta para a Meta.'],['googleads','Google Ads API','Cria, sobe e ajusta as campanhas dentro da esteira.'],['googleads','Conversões Offline (Data Manager API)','Leva o pedido pago no atacado de volta para o Google.']],
+    teses:[['meta','App Nuvem\u00a0IO. aprovado','O aplicativo Nuvem\u00a0IO. foi aprovado no App Review da Meta para mensagens e gestão do WhatsApp Business.'],['meta','CAPI','Leva a compra confirmada de volta para a Meta.'],['googleads','Google Ads API','Cria, sobe e ajusta as campanhas dentro da esteira.'],['googleads','Conversões Offline (Data Manager API)','Leva o pedido pago no atacado de volta para o Google.']],
     contatoT:'Agende uma conversa técnica de parceria', contatoL:'', demo:'Testar a demo interativa',
     form:{nome:'Nome',empresa:'Empresa',email:'E-mail corporativo',assunto:'Interesse',opcoes:['Google','Meta','Outra parceria'],msg:'Mensagem (opcional)',enviar:'Agendar conversa',copiar:'Copiar mensagem',
       pronto:'Mensagem pronta no seu aplicativo de e-mail. Se ele não abriu, copie a mensagem e envie para contato@nuvemio.com.br.',copiado:'Mensagem copiada. Envie para contato@nuvemio.com.br.',falhou:'Não foi possível copiar. Escreva para contato@nuvemio.com.br.',titulo:'Conversa técnica de parceria',nota:'O envio é feito pelo seu e-mail.'}}
@@ -121,7 +121,7 @@ en:{
     medicao:'Being measured', notaEd:'Click a value to fill it in.', notaNo:'',
     teseT:'Partnership Thesis',
     teseL:'The partnership speeds up the adoption of official APIs by small and mid-sized Brazilian wholesalers, who receive them ready to use inside their operation.',
-    teses:[['meta','CAPI','Sends the confirmed purchase back to Meta.'],['googleads','Google Ads API','Creates, launches and adjusts campaigns inside the pipeline.'],['googleads','Offline Conversions (Data Manager API)','Sends the paid wholesale order back to Google.']],
+    teses:[['meta','Nuvem\u00a0IO. app approved','The Nuvem\u00a0IO. app passed Meta App Review for WhatsApp Business messaging and management.'],['meta','CAPI','Sends the confirmed purchase back to Meta.'],['googleads','Google Ads API','Creates, launches and adjusts campaigns inside the pipeline.'],['googleads','Offline Conversions (Data Manager API)','Sends the paid wholesale order back to Google.']],
     contatoT:'Schedule a technical partnership conversation', contatoL:'', demo:'Try the interactive demo',
     form:{nome:'Name',empresa:'Company',email:'Work email',assunto:'Interest',opcoes:['Google','Meta','Other partnership'],msg:'Message (optional)',enviar:'Schedule a conversation',copiar:'Copy message',
       pronto:'The message is ready in your email app. If it did not open, copy the message and send it to contato@nuvemio.com.br.',copiado:'Message copied. Send it to contato@nuvemio.com.br.',falhou:'Could not copy. Please write to contato@nuvemio.com.br.',titulo:'Technical partnership conversation',nota:'It is sent from your own email.'}}
