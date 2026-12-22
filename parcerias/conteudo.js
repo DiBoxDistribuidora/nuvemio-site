@@ -2,6 +2,16 @@
 // MÉTRICAS: preencha só com número medido, por exemplo "+32%". Enquanto for null, o site no ar mostra "Em medição".
 const METRICAS = { qualificacao:null, tempo:null, atribuicao:null, horas:null };
 
+// ÁUDIOS por parceiro. O link define a versão: ?partner=meta ou ?partner=google. Sem nada no link, vale a versão Meta.
+// Para trocar uma voz, basta substituir o arquivo em /assets/audio com o mesmo nome.
+// Para ativar o Google, basta colocar os três arquivos -google.mp3 na pasta: os botões aparecem sozinhos.
+const AUDIOS = {
+  meta:   { io:'audio/io-meta.mp3',   diretor:'audio/diretor-meta.mp3',   comercial:'audio/comercial-meta.mp3' },
+  google: { io:'audio/io-google.mp3', diretor:'audio/diretor-google.mp3', comercial:'audio/comercial-google.mp3', conferir:true }
+};
+const AUDIO_ROTULOS = { io:'Ouvir apresentação da IO.', diretor:'Ouvir o Diretor IA', comercial:'Ouvir a Comercial IA', pausar:'Pausar', erro:'Áudio indisponível' };
+const AUDIO_ETAPAS = { 0:'diretor', 2:'comercial' };   // etapa 1 e etapa 3 da esteira
+
 const TEXTOS = {
 pt:{
   menu:['Visão Geral','Arquitetura','Resultados'], painel:'Acessar Painel Principal',

@@ -19,8 +19,27 @@ function ciclo(g) {
   const anel = 'M260 46A176 176 0 0 1 372 378L148 378A176 176 0 0 1 260 46';
   return `<div class="ciclo"><svg viewBox="0 0 520 420" role="img" aria-label="${esc(g.cicloAlt)}"><path d="${anel}" fill="none" stroke="#ffffff40" stroke-width="2"/><path d="M148 378A176 176 0 0 1 260 46" fill="none" stroke="#fe7f1d" stroke-width="3" stroke-dasharray="7 7"/>${calmo?'':`<circle r="7" fill="#ffb37a"><animateMotion dur="9s" repeatCount="indefinite" path="${anel}"/></circle>`}${nos}</svg>${io()}</div>`;
 }
+// Vozes: só tocam com clique, uma de cada vez, e param ao trocar de tela ou de etapa
+const pedido = (new URLSearchParams(location.search).get('partner') || '').toLowerCase();
+const parceiro = Object.hasOwn(AUDIOS, pedido) ? pedido : 'meta', vozes = {}, existe = {};
+const pilula = id => `<button class="voz" type="button" data-voz="${id}"${AUDIOS[parceiro].conferir && !existe[id] ? ' hidden' : ''}><i aria-hidden="true"></i><span>${esc(AUDIO_ROTULOS[id])}</span></button>`;
+function pintaVoz(id) {
+  const a = vozes[id], toca = !!a && !a.paused && !a.ended;
+  $$(`[data-voz="${id}"]`).forEach(b => { b.classList.toggle('tocando', toca); b.style.setProperty('--p', a && a.duration ? a.currentTime / a.duration : 0);
+    b.lastElementChild.textContent = a?.error ? AUDIO_ROTULOS.erro : toca ? AUDIO_ROTULOS.pausar : AUDIO_ROTULOS[id]; b.disabled = !!a?.error; });
+}
+const calaVozes = (menos) => { for (const id in vozes) if (id !== menos && !vozes[id].paused) vozes[id].pause(); };
+function tocaVoz(id) {
+  let a = vozes[id];
+  if (!a) { a = vozes[id] = new Audio(ASSETS + AUDIOS[parceiro][id]); for (const e of ['play','pause','ended','timeupdate','error']) a.addEventListener(e, () => { if (e === 'ended') a.currentTime = 0; pintaVoz(id); }); }
+  if (!a.paused) return a.pause();
+  calaVozes(id); a.play().catch(() => pintaVoz(id));
+}
+if (AUDIOS[parceiro].conferir) for (const id of ['io','diretor','comercial']) fetch(ASSETS + AUDIOS[parceiro][id], {method:'HEAD'}).then(r => {
+  if (r.ok) { existe[id] = true; $$(`[data-voz="${id}"]`).forEach(b => b.hidden = false); } }).catch(() => {});
+
 const telas = [
-  T => { const g = T.geral; return `<section class="faixa bloco hero"><div><h1>${assina(g.titulo)}</h1><p class="lead">${marca(g.lead)}</p><div class="ctas"><a class="botao cheio" href="#arquitetura">${g.cta[0]}</a><a class="botao" href="#resultados">${g.cta[1]}</a></div></div>${ciclo(g)}</section>
+  T => { const g = T.geral; return `<section class="faixa bloco hero"><div><h1>${assina(g.titulo)}</h1><p class="lead">${marca(g.lead)}</p><div class="ctas"><a class="botao cheio" href="#arquitetura">${g.cta[0]}</a><a class="botao" href="#resultados">${g.cta[1]}</a></div></div><div class="orbita">${ciclo(g)}${pilula('io')}</div></section>
     <section class="faixa bloco"><div class="pilares">${g.pilares.map(p => `<article class="vidro"><h3>${esc(p[0])}</h3><p>${marca(p[1])}</p></article>`).join('')}</div></section>`; },
   T => { const a = T.arq; return `<section class="faixa bloco"><h1>${assina(a.titulo)}</h1><p class="lead">${marca(a.lead)}</p>
     <div class="esteira" role="tablist" aria-label="${esc(a.titulo)}">${io()}${a.etapas.map((e,i) => `<button class="no vidro" type="button" role="tab" id="no-${i}" aria-controls="explica" style="order:${i*2}"><strong>${esc(e[0])}</strong><span>${esc(e[1])}</span></button>`).join('')}
@@ -44,10 +63,11 @@ function voa() {
   ioE.style.transform = `translate(${x}px,${y}px)`;
 }
 function mostra(i, foco) {
+  if (i !== etapa) calaVozes();
   const T = TEXTOS[lang], a = T.arq, e = a.etapas[etapa = i];
   $$('.no').forEach((n,k) => { n.setAttribute('aria-selected', k===i); n.tabIndex = k===i ? 0 : -1; });
   const p = $('#explica'); p.style.order = i*2+1; p.setAttribute('aria-labelledby','no-'+i);
-  p.innerHTML = `<div class="explica-topo"><h2>${assina(e[0])}</h2></div><p>${esc(e[2])}</p><dl class="tres">${a.rotulos.map((r,k) => `<div><dt>${r}</dt><dd>${esc(e[4+k])}</dd></div>`).join('')}</dl><div class="passos"><button class="botao discreto" type="button" data-ir="${(i+4)%5}">${a.nav[0]}</button><button class="botao discreto" type="button" data-ir="${(i+1)%5}">${a.nav[1]}</button></div>`;
+  p.innerHTML = `<div class="explica-topo"><h2>${assina(e[0])}</h2></div><p>${esc(e[2])}</p>${AUDIO_ETAPAS[i] ? pilula(AUDIO_ETAPAS[i]) : ''}<dl class="tres">${a.rotulos.map((r,k) => `<div><dt>${r}</dt><dd>${esc(e[4+k])}</dd></div>`).join('')}</dl><div class="passos"><button class="botao discreto" type="button" data-ir="${(i+4)%5}">${a.nav[0]}</button><button class="botao discreto" type="button" data-ir="${(i+1)%5}">${a.nav[1]}</button></div>`;
   if (foco) $('#no-'+i).focus({preventScroll:innerWidth>900});
   voa();
 }
@@ -61,6 +81,7 @@ function desenha(foco) {
   $('#paginas').innerHTML = T.menu.map((m,i) => `<a href="#${ROTAS[i]}"${i===nova?' aria-current="page"':''}>${m}</a>`).join('');
   $('#painel').textContent = T.painel; $('#aviso-marcas').innerHTML = marca(T.aviso);
   $('#legais').innerHTML = ['privacidade','termos','exclusao-de-dados'].map((p,i) => `<a href="${SITE}${p}.html">${T.legais[i]}</a>`).join('');
+  if (nova !== rota) calaVozes();
   const main = $('#conteudo'); main.innerHTML = `<div class="tela">${telas[nova](T)}</div>`;
   if (nova === 1) mostra(etapa);
   if (nova === 2) for (const k in rascunho) { const c = document.getElementById(k); if (c) c.value = rascunho[k]; }
@@ -71,7 +92,8 @@ addEventListener('hashchange', () => { if (location.hash !== '#conteudo') desenh
 addEventListener('resize', voa); document.fonts?.ready.then(voa);
 document.addEventListener('click', async ev => {
   const n = ev.target.closest('.no'), ir = ev.target.closest('[data-ir]');
-  if (n) mostra(+n.id.slice(3)); else if (ir) mostra(+ir.dataset.ir, true);
+  const voz = ev.target.closest('[data-voz]');
+  if (voz) tocaVoz(voz.dataset.voz); else if (n) mostra(+n.id.slice(3)); else if (ir) mostra(+ir.dataset.ir, true);
   else if (ev.target.id === 'copiar') { const f = TEXTOS[lang].res.form, m = mensagem(); if (!$('#contato').reportValidity()) return;
     try { await navigator.clipboard.writeText(m.assunto+'\n\n'+m.corpo); $('#retorno-form').textContent = f.copiado; } catch { $('#retorno-form').textContent = f.falhou; } }
 });

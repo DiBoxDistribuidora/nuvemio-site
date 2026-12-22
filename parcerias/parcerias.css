@@ -49,6 +49,13 @@ p{margin:0}a{color:inherit}.marca{color:var(--laranja)}
 .io-visor i{position:absolute;top:21%;left:15%;width:16%;height:54%;border-radius:3px;background:#c4f3ff;box-shadow:0 0 6px #7fe3ff,0 0 12px #49c9ff99;animation:pisca 5s infinite}.io-visor i+i{left:69%}
 .io-estrela{position:absolute;right:-14%;top:-24%;width:30%;height:auto;animation:estrela 4.6s ease-in-out infinite}
 @keyframes flutua{50%{translate:0 -9px}}@keyframes pisca{0%,95%,100%{transform:none}97%{transform:scaleY(.12)}}@keyframes estrela{0%,100%{transform:rotate(-6deg)}50%{transform:translate(-2px,-9px) rotate(10deg)}}
+/* vozes: pílula discreta, com o andamento desenhado no fundo */
+.orbita{display:flex;flex-direction:column;align-items:center;gap:22px}
+.voz{display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:9px 18px 9px 14px;border:1px solid #ffffff3a;border-radius:999px;color:var(--leitura);font:600 14px/1.2 Inter,"Segoe UI",system-ui,sans-serif;cursor:pointer;background:linear-gradient(90deg,#fe7f1d38 calc(var(--p,0)*100%),#ffffff0a calc(var(--p,0)*100%));transition:border-color .2s,color .2s}
+.voz:hover,.voz.tocando{border-color:var(--laranja);color:#fff}.voz:disabled{opacity:.55;cursor:default}.voz[hidden]{display:none}
+.voz i{width:12px;height:14px;background:var(--laranja);clip-path:polygon(0 0,100% 50%,0 100%)}
+.voz.tocando i{clip-path:polygon(0 0,35% 0,35% 100%,0 100%,0 0,65% 0,100% 0,100% 100%,65% 100%,65% 0)}
+.explica>.voz{margin-top:18px}
 /* arquitetura */
 .esteira{position:relative;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0 26px;padding-top:112px;margin-top:20px}
 .esteira>.io{position:absolute;left:0;top:0;z-index:3;transition:transform .8s cubic-bezier(.45,.05,.25,1)}
