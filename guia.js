@@ -58,7 +58,7 @@ const lessons = [
 const ioAlvos = ['#period','.panel.chart','#eq-dio','#eq-io','#eq-comercial','.flow-map','.flow-details','.abas-fluxo','.mapa-janela','.mapa-janela','.mapa-janela','#content .metrics','#content .table-wrap','.channel-grid','#content .module','#content .metrics','#content .table-wrap','#content .table-wrap'];
 // Passeio da moldura: em cada passo ela percorre estes itens, um por um, e termina no conjunto
 const ioPasseios = {
-  0:['#content .metric','#content .metrics'], 1:['.panel.chart, #content .panel:last-child','.panel.chart'], 5:['.flow-row','.flow-map'],
+  0:['#content .metric, #content .panel','#content .metrics'], 1:['.panel.chart, #content .panel:last-child','.panel.chart'], 5:['.flow-row','.flow-map'],
   11:['#content .metric, #content .panel','#content .metrics'], 12:['#content .panel:nth-child(2) tbody tr','#content .table-wrap'],
   13:['.channel-grid>*','.channel-grid'], 15:['#content .metric','#content .metrics'],
   16:['#content tbody tr','#content .table-wrap'], 17:['#content .panel:first-child tbody tr','#content .table-wrap'] };
@@ -67,15 +67,33 @@ const ioEl = byId('io'), ioFoco = byId('io-foco'), balao = document.querySelecto
 const ioCalmo = matchMedia('(prefers-reduced-motion: reduce)').matches;
 let ioAlvo = null, ioDigita;
 function ioHumorSet(h){ ioEl.className = 'io ' + h + (ioEl.classList.contains('falando') ? ' falando' : ''); }
+// O texto é dito em frases curtas, uma de cada vez: o balão fica pequeno e nada é cortado.
+function ioFrases(texto){
+  const partes = [];
+  for (let f of texto.split(/(?<=[.!?])\s+(?=[A-ZÀ-Ú“"])/)) {
+    while (f.length > 112) {
+      const meio = f.slice(40, 112), corte = 40 + (Math.max(meio.lastIndexOf(', '), meio.lastIndexOf(': ')) + 1 || meio.lastIndexOf(' '));
+      partes.push(f.slice(0, corte).trim()); f = f.slice(corte).trim();
+    }
+    const antes = partes.at(-1);
+    if (antes && /[.!?”"]$/.test(antes) && antes.length + f.length < 104) partes[partes.length-1] = antes + ' ' + f; else partes.push(f);
+  }
+  return partes;
+}
+let ioFrase;
 function ioFalar(texto){
-  const p = byId('guia-fala'); clearInterval(ioDigita);
-  if (ioCalmo) { p.textContent = texto; return; }
-  // o balão já nasce no tamanho final: o texto que falta fica invisível ocupando o espaço
-  p.innerHTML = '<span class="ja"></span><span class="falta"></span>';
-  const ja = p.firstChild, falta = p.lastChild;
-  falta.textContent = texto;
-  let i = 0; ioEl.classList.add('falando');
-  ioDigita = setInterval(()=>{ i += 2; ja.textContent = texto.slice(0,i); falta.textContent = texto.slice(i); if (i >= texto.length) { clearInterval(ioDigita); p.textContent = texto; ioEl.classList.remove('falando'); } }, 24);
+  const p = byId('guia-fala'), frases = ioFrases(texto), tempo = Math.max(3200, Math.min(6000, 15400 / frases.length)); let n = 0;
+  clearInterval(ioDigita); clearTimeout(ioFrase); ioEl.classList.remove('falando');
+  const dizer = ()=>{
+    const t = frases[n++ % frases.length]; clearInterval(ioDigita);
+    if (frases.length > 1) ioFrase = setTimeout(dizer, tempo);
+    if (ioCalmo) { p.textContent = t; return; }
+    p.innerHTML = '<span class="ja"></span><span class="falta"></span>';
+    const ja = p.firstChild, falta = p.lastChild; falta.textContent = t;
+    let i = 0; ioEl.classList.add('falando');
+    ioDigita = setInterval(()=>{ i += 2; ja.textContent = t.slice(0,i); falta.textContent = t.slice(i); if (i >= t.length) { clearInterval(ioDigita); p.textContent = t; ioEl.classList.remove('falando'); } }, 24);
+  };
+  dizer();
 }
 // A IO. voa solta num espaço reservado no alto e o balão sai ao lado dela, então nada cobre o conteúdo.
 // A cada módulo ela atravessa a tela e o balão troca de lado junto.
@@ -109,6 +127,10 @@ function ioDestino(){
   const casa = ioCasa(); if (ioRumo === 'casa' || ioCalmo || (ioRumo === 'outro' && innerWidth <= 740)) return casa;
   const p = palco.getBoundingClientRect(), q = balao.getBoundingClientRect(), L = ioEl.offsetWidth, e = innerWidth <= 740 ? .8 : .72, m = L * e;
   if (ioRumo === 'outro') return { x: balao.dataset.lado === 'direita' ? q.left - m*.9 : q.right + m*.9, y: q.top + q.height*.55, e: .9 };
+  if (ioRumo.startsWith('volta')) {                          // passeio largo: atravessa a tela, sobe e desce
+    const c = document.querySelector('main').getBoundingClientRect(), alto = p.bottom + m*.7, baixo = innerHeight - m*.6, k = ioRumo.slice(5);
+    return { x: k === '0' || k === '3' ? c.right - m*.8 : c.left + m*.8, y: k === '0' || k === '2' ? baixo : alto, e };
+  }
   const b = ioAlvo && ioAlvo.isConnected ? ioAlvo.getBoundingClientRect() : null; if (!b) return casa;
   const topo = Math.max(b.top, p.bottom), base = Math.min(b.bottom, innerHeight - 8); if (base - topo < 20) return casa;
   const lado = ioAlvo.tagName === 'TR' && ioRumo === 'pouso' ? 'meio' : ioRumo, meio = (topo + base)/2;
@@ -120,7 +142,7 @@ function ioDestino(){
 function ioVoar(rumo){
   ioRumo = rumo; const d = ioDestino(), v = ioVoo; if (v.x === null) return;
   const dx = d.x - v.x, dy = d.y - v.y, lado = Math.random() < .5 ? 1 : -1;     // cada voo faz uma curva diferente
-  v.vx += -dy * 1.5 * lado; v.vy += dx * 1.1 * (dx * lado > 0 ? -1 : 1) - 60;
+  v.vx += -dy * 1.9 * lado; v.vy += dx * 1.4 * (dx * lado > 0 ? -1 : 1) - 110;
 }
 (function ioLaco(agora){
   requestAnimationFrame(ioLaco); if (!agora) return;
@@ -128,7 +150,7 @@ function ioVoar(rumo){
   const v = ioVoo, dt = Math.min(.034, (agora - v.t)/1000 || .016); v.t = agora;
   const d = ioDestino(), L = ioEl.offsetWidth, H = ioEl.offsetHeight, s = agora/1000;
   if (v.x === null || ioCalmo) { v.x = d.x; v.y = d.y; v.vx = v.vy = 0; }
-  const ax = d.x + Math.sin(s*1.3)*7, ay = d.y + Math.sin(s*1.9 + 1)*5;
+  const ax = d.x + Math.sin(s*1.15)*17 + Math.sin(s*2.3)*5, ay = d.y + Math.sin(s*1.7 + 1)*15;
   if (!ioCalmo) {
     v.vx += ((ax - v.x)*17 - v.vx*5.6)*dt; v.vy += ((ay - v.y)*17 - v.vy*5.6)*dt;
     v.x += v.vx*dt; v.y += v.vy*dt;
@@ -165,14 +187,16 @@ function ioNaTela(){
   const grandes = todos.filter(o=>!inteiros.includes(o) && Math.min(o.r.bottom,piso) - Math.max(o.r.top,teto) > Math.min(o.r.height*.6,(piso-teto)*.45));
   return [...inteiros, ...grandes].sort((x,y)=>Math.max(x.r.top,teto) - Math.max(y.r.top,teto) || x.r.left - y.r.left).map(o=>o.el);
 }
+let ioSaltos = 0;
 function ioSeguir(){
   clearTimeout(ioPasso);
   const ir = ()=>{
-    ioPasso = setTimeout(ir, 2000);
+    ioPasso = setTimeout(ir, 1600);
     if (cenaAtual || document.hidden) return;
+    if (++ioSaltos % 4 === 0) return ioVoar('volta' + (ioSaltos/4) % 4);
     const lista = ioNaTela(); if (!lista.length) return;
     const k = lista.indexOf(ioAlvo);
-    if (k === lista.length-1 && k > 0 && ioRumo === 'pouso') return ioVoar(innerWidth > 740 ? 'outro' : 'casa');   // fim da volta: passa no balão
+    if (k === lista.length-1 && k > 0 && ioRumo === 'pouso' && ioSaltos % 2) return ioVoar(innerWidth > 740 ? 'outro' : 'casa');   // fim da volta: passa no balão
     if (lista.length === 1 && k === 0) { const l = ['meio','baixo','pouso']; return ioVoar(l[(l.indexOf(ioRumo)+1) % 3]); }   // só um quadro na tela: ela passeia em volta dele
     ioFocar(lista[(k+1) % lista.length], 'pouso');
   };
@@ -181,9 +205,9 @@ function ioSeguir(){
 function ioPassear(index){
   ioParar();
   const roteiro = ioPasseios[index];
-  const total = roteiro ? Math.min(8, document.querySelectorAll(roteiro[0]).length) : 0;
-  if (!total) { ioPasso = setTimeout(ioSeguir, 5500); return; }
-  const pausa = Math.min(1900, 10800 / total); let k = 0;
+  const total = roteiro ? Math.min(10, document.querySelectorAll(roteiro[0]).length) : 0;
+  if (!total) { ioPasso = setTimeout(ioSeguir, 2200); return; }
+  const pausa = Math.min(1900, 13200 / total); let k = 0;
   const ir = ()=>{
     if (cenaAtual) { ioPasso = setTimeout(ir, 1000); return; }
     const el = document.querySelectorAll(roteiro[0])[k++];
@@ -193,7 +217,7 @@ function ioPassear(index){
     if (Math.abs(d) > 4) ioRolar(d);
     ioFocar(el, 'pouso'); ioPasso = setTimeout(ir, pausa);
   };
-  ioPasso = setTimeout(ir, 3000);
+  ioPasso = setTimeout(ir, 1500);
 }
 // a pessoa rolou (roda, dedo, teclado ou barra): a moldura vai para o que ela está vendo
 let ioRolou;
