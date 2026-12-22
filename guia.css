@@ -353,3 +353,9 @@ small{font-size:12px}
 .guia .controles button:hover{background:#0b1b3312;color:#0b1b33}.guia .controles #proximo{color:#a94d00}
 .guia-top span{font-size:12px;bottom:14px;color:#4a5b75}
 @media(max-width:740px){.guia{width:auto;flex:1;padding:9px 13px 5px;border-radius:16px}.guia p{min-height:4.1em}.guia h2{font-size:14px}}
+
+/* mouse sobre um quadro: contorno laranja imediato */
+.metric,.panel,.module,.persona,.equipe-pontos li{transition:border-color .15s}
+@media(hover:hover){body:not(:has(#io-foco.on.mao)) :is(.metric,.panel:not(.engenharia):not(.flow-map),.module,.persona):hover{border-color:#fa8534}}
+#io-foco.passeando.mao{transition:left .22s ease-out,top .22s ease-out,width .22s,height .22s,opacity .15s}
+@media(prefers-reduced-motion:reduce){#io-foco.passeando.mao{transition:none}}

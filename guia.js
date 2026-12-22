@@ -219,6 +219,16 @@ function ioPassear(index){
   };
   ioPasso = setTimeout(ir, 1500);
 }
+// mouse sobre um quadro: a moldura vai para ele na hora, a IO. vai junto e o passeio espera
+let ioMao = -1e9;
+const ioComMouse = ()=> performance.now() - ioMao < 3500;
+addEventListener('mousemove', e=>{
+  if (cenaAtual || !(e.movementX || e.movementY) || !e.target.closest) return;   // página rolando sob o mouse parado não conta
+  const el = e.target.closest(ioItens); if (!el) { ioFoco.classList.remove('mao'); return; }
+  ioMao = performance.now(); if (el === ioAlvo && ioFoco.classList.contains('mao')) return;
+  clearTimeout(ioPasso); ioFoco.classList.add('mao'); ioFocar(el, 'pouso');
+  ioPasso = setTimeout(function volta(){ if (ioComMouse()) ioPasso = setTimeout(volta, 600); else { ioFoco.classList.remove('mao'); ioSeguir(); } }, 3500);
+}, {passive:true});
 // a pessoa rolou (roda, dedo, teclado ou barra): a moldura vai para o que ela está vendo
 let ioRolou;
 function ioPessoaRolou(){ if (cenaAtual) return; clearTimeout(ioPasso); ioPasso = 1; clearTimeout(ioRolou); ioRolou = setTimeout(ioSeguir, 260); }
@@ -275,7 +285,7 @@ function present(index, scroll=true) {
   byId('proximo').textContent = index === lessons.length-1 ? 'Concluir' : 'Avançar';
   byId('pausa').textContent = playing ? 'Pausar' : 'Retomar';
   ioIr(index, scroll);
-  if(playing) timer = setTimeout(()=>index+1<lessons.length ? present(index+1) : finish(),16000);
+  if(playing) timer = setTimeout(function segue(){ if (ioComMouse()) { timer = setTimeout(segue, 1500); return; } index+1<lessons.length ? present(index+1) : finish(); },16000);
 }
 function finish() {
   clearTimeout(timer);
