@@ -44,11 +44,25 @@ const equipe = [
     ],
     personas:[
       ['Dandara','Nuvem Go., atacado digital B2B','Cliente nº 1 · em operação','assets/equipe/dandara-sorrindo.jpg'],
-      ['Duda','DiBox Distribuidora, atacado B2B','Cliente nº 2 · piloto','']
+      ['Duda','DiBox Distribuidora, atacado B2B','Cliente nº 2 · piloto','assets/equipe/duda-sorrindo.jpg']
     ],
     zap:{titulo:'· Nuvem Go.', avatar:'assets/equipe/dandara-sorrindo.jpg', rotulo:'Conversa ilustrativa', quem:'Cliente', quemEn:'Customer', pt:'Oi! Quero comprar no atacado, pode me ajudar?', en:'Dandara, say hi to Meta!'},
     expressoes:[['neutra','Neutra'],['sorrindo','Sorrindo'],['explicando','Explicando'],['surpresa','Surpresa positiva'],['piscando','Piscando'],['apontando','Apontando']],
     pasta:'dandara', vozes:{pt:'assets/vozes/dandara-pt.mp3', en:'assets/vozes/dandara-en.mp3'}, videos:{pt:'assets/videos/dandara-pt.mp4?v=2', en:'assets/videos/dandara-en.mp4?v=2'}, nomeVoz:'Dandara', legendaExpressoes:'Ficha oficial da Dandara · seis expressões de referência'
+  },
+  {
+    id:'eq-duda', canal:'WhatsApp comercial', nome:'Duda', cargo:'Atendente de IA · DiBox Distribuidora',
+    foto:'assets/equipe/duda-celular.jpg', alt:'Duda, atendente da DiBox Distribuidora: jovem morena de cabelo castanho preso, com polo azul-marinho da DiBox e crachá, segurando o celular',
+    resumo:'A Duda é exclusiva da DiBox Distribuidora: rosto, voz e regras criados só para ela. Atende o lojista no WhatsApp, monta o orçamento e chama a equipe quando precisa.',
+    pontos:[
+      ['Entende texto e áudio','O cliente escreve ou manda áudio, e ela responde do mesmo jeito.'],
+      ['Monta o pedido','Consulta a loja, confere preço e mínimo e envia o link de compra.'],
+      ['Segue as regras da DiBox','Pagamento, prazo, garantia e quantidade mínima por produto.'],
+      ['Chama o setor humanizado','A equipe assume a conversa pelo painel e devolve quando terminar.']
+    ],
+    zap:{titulo:'· DiBox Distribuidora', avatar:'assets/equipe/duda-sorrindo.jpg', rotulo:'Conversa ilustrativa', quem:'Cliente', quemEn:'Customer', pt:'Oi! Tenho uma loja e quero comprar no atacado.', en:'Hi! I own a shop and want to buy wholesale.'},
+    expressoes:[['neutra','Neutra'],['sorrindo','Sorrindo'],['explicando','Explicando'],['surpresa','Surpresa positiva'],['piscando','Piscando'],['apontando','Apontando']],
+    pasta:'duda', videos:{pt:'assets/videos/duda-pt.mp4', en:'assets/videos/duda-en.mp4'}, vozes:{pt:'assets/vozes/duda-pt.mp3', en:'assets/vozes/duda-en.mp3'}, legendaExpressoes:'Ficha oficial da Duda · seis expressões de referência'
   }
 ];
 
