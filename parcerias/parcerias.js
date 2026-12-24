@@ -22,13 +22,13 @@ function ciclo(g) {
 }
 // Vozes: só tocam com clique, uma de cada vez, e param ao trocar de tela ou de etapa
 const pedido = (new URLSearchParams(location.search).get('partner') || '').toLowerCase();
-const parceiro = Object.hasOwn(AUDIOS, pedido) ? pedido : 'meta', vozes = {}, existe = {};
+const parceiro = Object.hasOwn(AUDIOS, pedido) ? pedido : /^\/meta(\/|$)/.test(location.pathname) ? 'meta' : 'geral', comVideo = parceiro !== 'google', vozes = {}, existe = {};
 // Versão Google: a esteira segue o mesmo padrão dos cards do Google (Resultados)
 if (parceiro === 'google') for (const [l, gestor, financeiro, retorno] of [
   ['pt','Cria, sobe e ajusta as campanhas dentro da esteira, via Google Ads API.','Pedido liberado para a Expedição e conversão devolvida ao Google.','Conversão real de volta à mídia'],
   ['en','Creates, launches and adjusts campaigns inside the pipeline, through the Google Ads API.','Order released to Shipping and conversion sent back to Google.','Real conversion back to the media'],
 ]) { const q = TEXTOS[l].arq; q.etapas[1][2] = gestor; q.etapas[3][6] = financeiro; q.retorno = retorno; }
-const pilula = id => `<button class="voz" type="button" data-voz="${id}"${AUDIOS[parceiro].conferir && !existe[id] ? ' hidden' : ''}><i aria-hidden="true"></i><span>${esc(TEXTOS[lang].voz[id])}</span></button>`;
+const pilula = id => `<button class="voz" type="button" data-voz="${id}"${AUDIOS[parceiro].conferir && !existe[id] && !(comVideo && PERSONAGENS[id]) ? ' hidden' : ''}><i aria-hidden="true"></i><span>${esc(TEXTOS[lang].voz[id])}</span></button>`;
 function pintaVoz(id) {
   const a = vozes[id]?.isConnected === false ? null : vozes[id], toca = !!a && !a.paused && !a.ended;
   $$(`[data-voz="${id}"]`).forEach(b => { b.classList.toggle('tocando', toca); b.style.setProperty('--p', a && a.duration ? a.currentTime / a.duration : 0);
@@ -42,7 +42,7 @@ function tocaVoz(id) {
   if (!a.paused) return a.pause();
   calaVozes(id); a.play().catch(() => pintaVoz(id));
 }
-if (AUDIOS[parceiro].conferir) for (const id of ['io','diretor','comercial']) fetch(ASSETS + AUDIOS[parceiro][id], {method:'HEAD'}).then(r => {
+if (AUDIOS[parceiro].conferir) for (const id of comVideo ? ['io'] : ['io','diretor','comercial']) fetch(ASSETS + AUDIOS[parceiro][id], {method:'HEAD'}).then(r => {
   if (r.ok) { existe[id] = true; $$(`[data-voz="${id}"]`).forEach(b => b.hidden = false); } }).catch(() => {});
 
 const rosto = id => `<em class="rosto ${id}"><i><img src="${ASSETS}${PERSONAGENS[id].foto}" alt=""></i>${marca(PERSONAGENS[id].nome)}</em>`;
@@ -61,10 +61,10 @@ const telas = [
     <section class="faixa"><h2>${assinaMarca(r.h2)}</h2><table><thead><tr>${r.cab.map(c => `<th scope="col">${marca(c)}</th>`).join('')}</tr></thead><tbody>${r.linhas.map(([k,t,m,n,ph,rot]) => {
       const v = METRICAS[k]; return `<tr><th scope="row">${esc(t)}</th><td data-l="${esc(r.cab[1])}">${esc(m)}</td><td class="nossa" data-l="${esc(r.cab[2])}">${esc(n)}</td><td class="num" data-l="${esc(rot)}">${v || noAr ? `<strong>${esc(v || r.medicao)}</strong>` : `<input id="m-${k}" aria-label="${esc(rot)}" placeholder="${ph}" maxlength="14" value="${esc(guarda('nio-m-'+k) || '')}">`}</td></tr>`; }).join('')}</tbody></table>
       <p class="nota">${noAr ? r.notaNo : r.notaEd}</p></section>
-    <section class="faixa bloco"><h2>${assina(r.teseT)}</h2><p class="lead">${marca(r.teseL)}</p><div class="teses">${r.teses.filter(t => t[0] === (parceiro === 'google' ? 'googleads' : 'meta')).map(t => `<article class="vidro"><header><img src="${ASSETS}marcas/${t[0]}.png" alt=""><h3>${marca(t[1])}</h3></header><p>${marca(t[2])}</p></article>`).join('')}</div></section>
+    <section class="faixa bloco"><h2>${assina(r.teseT)}</h2><p class="lead">${marca(r.teseL)}</p><div class="teses${parceiro === 'geral' ? ' geral' : ''}">${r.teses.filter(t => parceiro === 'geral' ? t[3] === 'geral' : !t[3] && t[0] === (parceiro === 'google' ? 'googleads' : 'meta')).map(t => `<article class="vidro"><header><img src="${ASSETS}marcas/${t[0]}.png" alt=""><h3>${marca(t[1])}</h3></header><p>${marca(t[2])}</p></article>`).join('')}</div></section>
     <section class="faixa bloco conversa"><div><h2>${assina(r.contatoT)}</h2><div class="ctas"><a class="botao" href="https://nuvemio.com.br" target="_blank" rel="noopener noreferrer">${r.demo}</a></div>${io()}</div>
     <form class="vidro" id="contato"><label>${f.nome}<input id="f-nome" required autocomplete="name"></label><label>${f.empresa}<input id="f-empresa" required autocomplete="organization"></label><label class="toda">${f.email}<input id="f-email" type="email" required autocomplete="email"></label>
-    <label class="toda">${f.assunto}<select id="f-assunto">${f.opcoes.map((o,i) => `<option value="${i}"${o.toLowerCase() === parceiro ? ' selected' : ''}>${esc(o)}</option>`).join('')}</select></label><label class="toda">${f.msg}<textarea id="f-msg"></textarea></label>
+    <label class="toda">${f.assunto}<select id="f-assunto">${f.opcoes.map((o,i) => `<option value="${i}"${(parceiro === 'geral' ? i === f.opcoes.length-1 : o.toLowerCase() === parceiro) ? ' selected' : ''}>${esc(o)}</option>`).join('')}</select></label><label class="toda">${f.msg}<textarea id="f-msg"></textarea></label>
     <div class="ctas toda"><button class="botao cheio" type="submit">${f.enviar}</button><button class="botao" type="button" id="copiar">${f.copiar}</button></div><p id="retorno-form" class="toda" role="status"></p><p class="nota toda" style="margin:0">${f.nota}</p></form></section>`; }
 ];
 
@@ -80,7 +80,7 @@ function mostra(i, foco) {
   $$('.no').forEach((n,k) => { n.setAttribute('aria-selected', k===i); n.tabIndex = k===i ? 0 : -1; });
   const p = $('#explica'); p.style.order = i*2+1; p.setAttribute('aria-labelledby','no-'+i);
   const quem = AUDIO_ETAPAS[i], per = PERSONAGENS[quem];
-  p.innerHTML = `<div class="explica-topo"><h2>${assina(e[0])}</h2></div><p>${esc(e[2])}</p>${per ? `<div class="persona"><div class="janela ${quem}"${parceiro === 'meta' ? ` data-toca="${quem}"` : ''}>${parceiro === 'meta'
+  p.innerHTML = `<div class="explica-topo"><h2>${assina(e[0])}</h2></div><p>${esc(e[2])}</p>${per ? `<div class="persona"><div class="janela ${quem}"${comVideo ? ` data-toca="${quem}"` : ''}>${comVideo
     ? `<video data-cena="${quem}" poster="${ASSETS}${per.foto}" preload="none" playsinline aria-label="${esc(per.nome)}"></video>`
     : `<img src="${ASSETS}${per.foto}" alt="${esc(per.nome)}">`}</div><div class="quem"><strong>${marca(per.nome)}</strong>${pilula(quem)}</div></div>` : ''}<dl class="tres">${a.rotulos.map((r,k) => `<div><dt>${r}</dt><dd>${esc(e[4+k])}</dd></div>`).join('')}</dl><div class="passos"><button class="botao discreto" type="button" data-ir="${(i+4)%5}">${a.nav[0]}</button><button class="botao discreto" type="button" data-ir="${(i+1)%5}">${a.nav[1]}</button></div>`;
   if (foco) $('#no-'+i).focus({preventScroll:innerWidth>900});
