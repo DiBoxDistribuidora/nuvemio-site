@@ -2,15 +2,16 @@
 // MÉTRICAS: preencha só com número medido, por exemplo "+32%". Enquanto for null, o site no ar mostra "Em medição".
 const METRICAS = { qualificacao:null, tempo:null, atribuicao:null, horas:null };
 
-// ÁUDIOS por parceiro. O link define a versão: ?partner=meta ou ?partner=google. Sem nada no link, vale a versão Meta.
+// ÁUDIOS por parceiro. /parcerias/ sozinho abre a versão geral; /meta/ (ou ?partner=meta) abre a da Meta; ?partner=google, a do Google.
 // Para trocar uma voz, basta substituir o arquivo em /assets/audio com o mesmo nome.
-// Para ativar o Google, basta colocar os três arquivos -google.mp3 na pasta: os botões aparecem sozinhos.
+// Google e geral: ao colocar os arquivos -google.mp3 ou io-geral.mp3 na pasta, os botões aparecem sozinhos.
 const AUDIOS = {
+  geral:  { io:'audio/io-geral.mp3',  diretor:'audio/diretor-geral.mp3',  comercial:'audio/comercial-geral.mp3',  conferir:true },
   meta:   { io:'audio/io-meta.mp3',   diretor:'audio/diretor-meta.mp3',   comercial:'audio/comercial-meta.mp3' },
   google: { io:'audio/io-google.mp3', diretor:'audio/diretor-google.mp3', comercial:'audio/comercial-google.mp3', conferir:true }
 };
 const AUDIO_ETAPAS = { 0:'diretor', 2:'comercial' };
-// PERSONAGENS das etapas. Na versão Meta o botão toca o vídeo; nas outras, fica a foto.
+// PERSONAGENS das etapas. Na versão geral e na da Meta o botão toca o vídeo; na do Google, fica a foto.
 const PERSONAGENS = {
   diretor:  { nome:'DIO.',    foto:'equipe/dio-celular.jpg',     video:'videos/dio-en.mp4' },
   comercial:{ nome:'Dandara', foto:'equipe/dandara-celular.jpg', video:'videos/dandara-en.mp4' }
@@ -69,7 +70,7 @@ pt:{
     medicao:'Em medição', notaEd:'Clique em um valor para preencher.', notaNo:'',
     teseT:'Tese de Parceria',
     teseL:'A parceria acelera a adoção das APIs oficiais por pequenos e médios atacadistas brasileiros, que passam a recebê-las prontas dentro da operação.',
-    teses:[['meta','App Nuvem\u00a0IO. aprovado','O aplicativo Nuvem\u00a0IO. foi aprovado no App Review da Meta para mensagens e gestão do WhatsApp Business.'],['meta','CAPI','Próximo passo: levar a compra confirmada de volta para a Meta.'],['googleads','Google Ads API','Cria, sobe e ajusta as campanhas dentro da esteira.'],['googleads','Conversões Offline (Data Manager API)','Leva o pedido pago no atacado de volta para o Google.']],
+    teses:[['whatsapp','WhatsApp oficial','Somos Tech Provider da Meta, com o aplicativo aprovado para mensagens e gestão do WhatsApp Business.','geral'],['n8n','Fluxos em n8n','A ligação entre anúncio, WhatsApp, pedidos e financeiro roda em n8n, em produção.','geral'],['supabase','Dados na Supabase','Os dados da operação ficam na Supabase e alimentam os painéis.','geral'],['nuvemshop','Loja conectada','Os pedidos da loja online entram na operação e aparecem no painel do dono.','geral'],['meta','App Nuvem\u00a0IO. aprovado','O aplicativo Nuvem\u00a0IO. foi aprovado no App Review da Meta para mensagens e gestão do WhatsApp Business.'],['meta','CAPI','Próximo passo: levar a compra confirmada de volta para a Meta.'],['googleads','Google Ads API','Cria, sobe e ajusta as campanhas dentro da esteira.'],['googleads','Conversões Offline (Data Manager API)','Leva o pedido pago no atacado de volta para o Google.']],
     contatoT:'Agende uma conversa técnica de parceria', contatoL:'', demo:'Testar a demo interativa',
     form:{nome:'Nome',empresa:'Empresa',email:'E-mail corporativo',assunto:'Interesse',opcoes:['Google','Meta','Outra parceria'],msg:'Mensagem (opcional)',enviar:'Agendar conversa',copiar:'Copiar mensagem',
       pronto:'Mensagem pronta no seu aplicativo de e-mail. Se ele não abriu, copie a mensagem e envie para contato@nuvemio.com.br.',copiado:'Mensagem copiada. Envie para contato@nuvemio.com.br.',falhou:'Não foi possível copiar. Escreva para contato@nuvemio.com.br.',titulo:'Conversa técnica de parceria',nota:'O envio é feito pelo seu e-mail.'}}
@@ -121,7 +122,7 @@ en:{
     medicao:'Being measured', notaEd:'Click a value to fill it in.', notaNo:'',
     teseT:'Partnership Thesis',
     teseL:'The partnership speeds up the adoption of official APIs by small and mid-sized Brazilian wholesalers, who receive them ready to use inside their operation.',
-    teses:[['meta','Nuvem\u00a0IO. app approved','The Nuvem\u00a0IO. app passed Meta App Review for WhatsApp Business messaging and management.'],['meta','CAPI','Next step: send the confirmed purchase back to Meta.'],['googleads','Google Ads API','Creates, launches and adjusts campaigns inside the pipeline.'],['googleads','Offline Conversions (Data Manager API)','Sends the paid wholesale order back to Google.']],
+    teses:[['whatsapp','Official WhatsApp','We are a Meta Tech Provider, with an app approved for WhatsApp Business messaging and management.','geral'],['n8n','Workflows on n8n','The connection between ads, WhatsApp, orders and finance runs on n8n, in production.','geral'],['supabase','Data on Supabase','Operational data lives on Supabase and feeds the dashboards.','geral'],['nuvemshop','Connected store','Online store orders flow into the operation and show up on the owner’s dashboard.','geral'],['meta','Nuvem\u00a0IO. app approved','The Nuvem\u00a0IO. app passed Meta App Review for WhatsApp Business messaging and management.'],['meta','CAPI','Next step: send the confirmed purchase back to Meta.'],['googleads','Google Ads API','Creates, launches and adjusts campaigns inside the pipeline.'],['googleads','Offline Conversions (Data Manager API)','Sends the paid wholesale order back to Google.']],
     contatoT:'Schedule a technical partnership conversation', contatoL:'', demo:'Try the interactive demo',
     form:{nome:'Name',empresa:'Company',email:'Work email',assunto:'Interest',opcoes:['Google','Meta','Other partnership'],msg:'Message (optional)',enviar:'Schedule a conversation',copiar:'Copy message',
       pronto:'The message is ready in your email app. If it did not open, copy the message and send it to contato@nuvemio.com.br.',copiado:'Message copied. Send it to contato@nuvemio.com.br.',falhou:'Could not copy. Please write to contato@nuvemio.com.br.',titulo:'Technical partnership conversation',nota:'It is sent from your own email.'}}

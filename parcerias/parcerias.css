@@ -120,3 +120,5 @@ form .ctas{margin:0}#retorno-form{font-size:16px;color:var(--claro)}#retorno-for
  table,tbody,tr,th,td{display:block;width:auto}thead{display:none}tbody tr{padding:18px 0;border-bottom:1px solid var(--linha)}tbody th,td{border:0;padding:6px 0}td.num{width:auto}tbody th{width:auto}td.nossa{padding:10px 12px;border-radius:10px}td[data-l]::before{content:attr(data-l);display:block;font-size:14px;color:var(--apoio)}}
 @media(max-width:520px){form{grid-template-columns:minmax(0,1fr)}.ctas .botao{width:100%}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+/* versão geral: quatro cartões, dois por linha */
+@media(min-width:701px){.teses.geral{grid-template-columns:1fr 1fr}}
