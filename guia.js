@@ -1,29 +1,14 @@
-const day = '2026-12-18';
-const at = day + 'T13:44:00Z';
-const records = [];
-function record(modulo, origem, dados) {
-  records.push({modulo, origem, dados, ocorrido_em:at});
-}
-record('trafego','google_ads',{gasto_centavos:4000,cliques:20,impressoes:800,leads:1});
-record('trafego','meta_ads',{gasto_centavos:0,cliques:0,impressoes:0,leads:0});
-record('trafego','leads',{leads:1,leads_qualificados:1});
-record('atendimento','demo',{tipo_evento:'Cotação de dois kits preparada',conversas_ativas:1,aguardando:0,fora_sla:0,sla_minutos:5,tempo_resposta_ia_segundos:14});
-record('financeiro','bling',{pedido_erp:'1042',status:'pago',bruto_centavos:80335,referencia_integracao:'NG-DEMO-1042',confirmado_erp:true});
-record('financeiro','bling',{pedido_erp:'1042',status:'conciliado',bruto_centavos:80335,taxas_centavos:2000,estornos_centavos:0,chargebacks_centavos:0,creditos_centavos:0,custo_centavos:40000,logistica_centavos:5135,despesas_operacionais_centavos:3000,impostos_centavos:4000});
-record('atribuicao','google_ads',{pedido_erp:'1042',erp:'bling',campanha_id:'demo',campanha_nome:'Kits de atacado'});
-record('estoque','bling',{sku:'LEF-1032',categoria:'Kits',deposito:'Estoque SP',estoque_fisico:500,estoque_disponivel:480,kit_unidades:10,estoque_minimo:50,baixa_sem_duplicidade:true});
-record('marketplaces','site_proprio',{pedidos:1,faturamento_centavos:80335,status:'ok'});
-record('saude','n8n',{status:'ok',servico:'Demonstração da sincronização'});
+// Painel de demonstração: empresa, pedidos e valores fictícios, gerados em exemplo.js
 const toggles = Object.fromEntries(sections.filter(s=>s.optional).map(s=>[s.key,true]));
-start.value = day.slice(0,8)+'01';
-end.value = day;
+end.value = exemplo.hoje();
+start.value = exemplo.diaDe(Date.now() - 29*864e5);
+start.min = end.min = exemplo.primeiro;
+function lerExemplo() {
+  dashboard = {mode:'preview',toggles,data:summarize(exemplo.ler(start.value,end.value),tenant)};
+}
 function loadExample() {
-  const inPeriod = start.value <= day && end.value >= day;
-  dashboard = {mode:'preview',toggles,data:summarize({
-    lido_em:at,fontes:inPeriod ? records : [],
-    atendimento:inPeriod ? {conversas:1,recebidas:2,enviadas:1,ultimo:at} : {}
-  },tenant)};
-  environment.textContent = 'Demonstração · dados fictícios';
+  lerExemplo();
+  environment.textContent = 'Demonstração ao vivo · dados fictícios';
   render();
 }
 byId('period').addEventListener('submit', event=>{
@@ -33,25 +18,56 @@ byId('period').addEventListener('submit', event=>{
   loadExample();
 });
 loadExample();
+
+// Ao vivo: algo acontece a cada poucos segundos e só os números que mudaram são trocados na tela.
+const modulosVivos = new Set(['executiva','atendimento','trafego','marketplaces','financeiro','estoque','saude']);
+const textosDe = no => { const w = document.createTreeWalker(no,NodeFilter.SHOW_TEXT), lista = []; while (w.nextNode()) lista.push(w.currentNode); return lista; };
+function atualizarAoVivo() {
+  if (document.hidden || (typeof cenaAtual !== 'undefined' && cenaAtual)) return;
+  exemplo.acontecer();
+  if (end.value < exemplo.hoje()) return;           // período antigo não muda
+  lerExemplo();
+  if (!modulosVivos.has(current)) return;
+  const antes = [...content.children], foco = document.activeElement;
+  if (antes.some(no=>no.classList.contains('chart') && no.contains(foco))) return;
+  disposeView?.(); disposeView = undefined;
+  desenhar();
+  const depois = [...content.children];
+  if (antes.length !== depois.length) return;
+  content.replaceChildren(...antes.map((velho,i)=>{
+    const novo = depois[i];
+    if (novo.classList.contains('chart')) return novo;
+    const a = textosDe(velho), b = textosDe(novo);
+    if (a.length !== b.length) return novo;
+    a.forEach((t,k)=>{
+      if (t.data === b[k].data) return;
+      t.data = b[k].data;
+      const alvo = t.parentElement; alvo.classList.remove('mudou'); void alvo.offsetWidth; alvo.classList.add('mudou');
+    });
+    return velho;
+  }));
+  if (foco && foco.isConnected && foco !== document.activeElement && foco !== document.body) foco.focus({preventScroll:true});
+}
+setInterval(atualizarAoVivo,8000);
 const lessons = [
-  ['executiva','Como ler o painel','Comece pelo período: altere as datas e clique em Aplicar. Depois me acompanhe pelos cartões: faturamento, pedidos, leads, investimento, retorno, ticket médio e repasse. Os exemplos são de 18 de dezembro.'],
+  ['executiva','Como ler o painel','Essa é a sua empresa em uma única tela! Seja bem-vindo à Nuvem IO. - Inteligência Operacional. Comece pelo período: altere as datas e clique em Aplicar. Depois me acompanhe pelos cartões: faturamento, pedidos, leads, investimento, retorno, ticket médio e repasse. Os números são fictícios e mudam ao vivo.'],
   ['executiva','Receita, retorno e tendência','Leia o faturamento junto com o investimento. O ROAS relaciona receita atribuída e gasto de mídia. Explore o gráfico e confira no fim da tela quando cada fonte informou dados.'],
   ['equipe','Conheça a equipe de IA','Agora conheça quem trabalha na operação. Cada canal tem um personagem com ficha oficial, o mesmo em todo lugar. Começo pelo DIO., o diretor de IA: ele fala com o dono pelo WhatsApp e só age com o seu “ok”.'],
   ['equipe','IO. · prazer, sou eu!','Essa sou eu, a IO.! Moro no painel, explico cada tela e aviso quando algo pede atenção. Repare na minha estrela: ela só pulsa quando há um alerta de verdade.'],
   ['equipe','Personas do Comercial','No WhatsApp comercial, a atendente vende no número da própria empresa. A Dandara atende a Nuvem Go. e a Duda atende a DiBox Distribuidora, nosso cliente nº 2, em piloto. A sua empresa ganha a sua, com nome, voz e regras próprias.'],
-  ['esteira','Workflow · siga um pedido','Esta é a Esteira de IA. Clique nos blocos para ler sua função e o último sinal. IO.ADS capta o contato, a Dandara atende e o IO.ORD prepara o pedido.'],
+  ['esteira','Workflow · siga um pedido','Esta é a Esteira de IA. Clique nos blocos para ler sua função e o último sinal. IO.ADS capta o contato, a atendente de IA conversa e o IO.ORD prepara o pedido.'],
   ['esteira','Workflow · quem confirma cada etapa?','O Bling registra o pedido e o estoque. Em IO.GOV, Telegram trata aprovações e Supabase guarda os eventos. Consulte o status de cada bloco antes de interpretar a operação.', 'bling'],
-  ['bastidores','IO.AGT // Dandara · Como a conversa entra','A operação nasceu de uma dificuldade do atacado: seguir a mesma venda entre anúncios, conversas, estoque e pagamento. Aqui você pode abrir os nós do n8n. A entrada do Chatwoot verifica a assinatura e separa a cotação autorizada do registro da mensagem.', 'entrada'],
-  ['bastidores','IO.ORD · Antes de criar o pedido','O M19 recebe um carrinho confirmado. Siga as duas saídas de “Reserva obtida?”. Só o ramo autorizado chega à criação do pedido pendente na Nuvemshop. O outro retorna a disputa pela reserva.', 'pedido'],
-  ['bastidores','IO.ERP · O que entra na receita','A entrada do Bling valida a assinatura e enfileira o evento. Em outro ramo, o consumidor consulta o ERP e confere a loja antes de atualizar o financeiro. No T02 o pedido #101 foi cancelado. A receita paga ficou em zero.', 'financeiro'],
-  ['bastidores','IO.GOV · Como a conciliação recupera alterações','Este fluxo complementar consulta o Bling a cada cinco minutos e recoloca os pedidos alterados na fila. Ele foi observado em execução. A chegada de um webhook nativo do Bling é uma verificação separada.', 'conciliar'],
+  ['bastidores','IO.AGT · Como a conversa entra','A Nuvem IO. nasceu de uma dificuldade do atacado: seguir a mesma venda entre anúncios, conversas, estoque e pagamento. Aqui você abre os nós de um fluxo de exemplo no n8n. A mensagem chega, a atendente de IA responde e a equipe é avisada quando precisa.', 'entrada'],
+  ['bastidores','IO.ORD · Antes de criar o pedido','O motor de pedidos recebe um carrinho confirmado. Siga as duas saídas de “Tem estoque?”. Só com o item reservado o fluxo chega à criação do pedido na loja. Sem estoque, ele sugere outro produto.', 'pedido'],
+  ['bastidores','IO.ERP · O que entra na receita','O aviso de pagamento chega, é conferido e encontra o pedido no ERP. Só pagamento confirmado entra na receita e libera a separação. O que não foi pago fica como pendente.', 'financeiro'],
+  ['bastidores','IO.GOV · Como a conferência evita furos','De tempos em tempos, este fluxo compara o ERP com a Central. Se um pedido mudou, o registro é corrigido sozinho. Assim o painel continua batendo com a operação.', 'conciliar'],
   ['atendimento','Quando assumir uma conversa','Veja a fila, o tempo médio de resposta e o histórico. Um alerta de gargalo indica quem está esperando além do prazo. Assumir no Chatwoot abre a caixa da equipe no produto.'],
   ['trafego','Google Ads, Meta Ads e GA4','Compare investimento, cliques e vendas atribuídas por fonte. GA4 mede a navegação. Se houver uma venda paga vinculada a uma campanha Meta, a tabela abaixo identifica o pedido.'],
   ['marketplaces','Onde a empresa vende','Compare faturamento, pedidos e ticket médio por canal. Cada cartão informa a situação da conexão. Adicionar um canal permite planejar a integração.'],
   ['marketplaces','Como ativar um módulo','O menu indica quais módulos estão ligados. Use a chave acima dos cartões para experimentar desativar e reativar este módulo na demonstração. As preferências valem só nesta visita.'],
   ['financeiro','Quanto entrou e quanto sobrou','Leia, em ordem, valor bruto, taxas, frete e repasse. Depois confira as margens. Um traço indica que a fonte ainda precisa fornecer algum valor para o cálculo.'],
   ['estoque','Quanto posso vender?','Localize o SKU e o depósito. Compare o saldo físico com o disponível antes de prometer os kits. As últimas colunas mostram o alerta, a confirmação da baixa e a atualização.'],
-  ['saude','Como investigar um alerta','Procure a integração, leia o status e a hora do último sinal. Consulte as sincronizações e a conferência do prefixo NG- no Bling. Ausência de sinal pede verificação.']
+  ['saude','Como investigar um alerta','Procure a integração, leia o status e a hora do último sinal. Consulte as sincronizações e a conferência da referência IO- no Bling. Ausência de sinal pede verificação.']
 ];
 
 // ===== IO. oficial: vai até o que está explicando, fala e muda de expressão =====

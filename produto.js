@@ -20,11 +20,11 @@ const sum = (rows, field) => !rows.length || rows.some(row => row[field] === nul
 const divide = (count,total) => count === null || total === null || total <= 0 ? null : count / total;
 const trafficSources = {google_ads:'Google Ads',meta_ads:'Meta Ads',ga4:'GA4',site_proprio:'Site próprio'};
 const salesChannels = {site_proprio:'Site próprio',mercado_livre:'Mercado Livre',shopee:'Shopee',tiktok:'TikTok Shop',amazon:'Amazon'};
-const pipelineOrigins = new Set(['google_ads','meta_ads','ga4','leads','whatsapp','chatwoot','agente_ia','carrinho','m19','pedidos_dibox','loja','bling','olist','telegram','supabase','n8n']);
-const nuvemGoHealthServices = [
+const pipelineOrigins = new Set(['google_ads','meta_ads','ga4','leads','whatsapp','chatwoot','agente_ia','carrinho','motor_pedidos','loja','bling','telegram','supabase','n8n']);
+const servicosAcompanhados = [
   ['n8n','monitor_n8n'], ['n8n','alerta_n8n'],
   ['bling','consulta_bling'], ['bling','processamento_financeiro'], ['bling','webhook_bling'],
-  ['whatsapp','chatwoot_caixa_165178']
+  ['whatsapp','caixa_whatsapp']
 ];
 
 function trend(entries, name, read) {
@@ -60,8 +60,8 @@ function settlement(values) {
 
 function summarize(raw, tenant) {
   const sourceRows = Array.isArray(raw.fontes) ? raw.fontes : [];
-  const limited = sourceRows.length > 1000;
-  const rows = sourceRows.slice(0,1000).filter(row => row && row.dados && typeof row.dados === 'object');
+  const limited = sourceRows.length > 12000;
+  const rows = sourceRows.slice(0,12000).filter(row => row && row.dados && typeof row.dados === 'object');
   const get = (module, origin) => rows.filter(row => row.modulo === module && row.origem === origin);
   const financeRows = get('financeiro',tenant.erpKey);
   const paid = [...new Map(financeRows.filter(row=>row.dados.status === 'pago' && label(row.dados.pedido_erp))
@@ -84,7 +84,7 @@ function summarize(raw, tenant) {
     const order = label(row.dados.pedido_erp);
     if (tenant.erpKey === 'bling' && order && row.dados.confirmado_erp === true) {
       const reference = label(row.dados.referencia_integracao);
-      if (reference.startsWith('NG-') && reference.length > 3) sentOrders.add(order);
+      if (reference.startsWith('IO-') && reference.length > 3) sentOrders.add(order);
       else if (reference) invalidOrders.add(order);
     }
     const campaigns = campaignNames.get(order);
@@ -130,7 +130,7 @@ function summarize(raw, tenant) {
   const queue = get('atendimento',tenant.source)[0];
   const healthRecord = row=>({origin:row.origem,state:['ok','atencao','erro','pausado','rascunho'].includes(row.dados.status)
     ? row.dados.status : null,at:date(row.ocorrido_em),service:label(row.dados.servico)});
-  const signals = Object.fromEntries([...pipelineOrigins].filter(origin=>origin !== 'bling' && origin !== 'olist' || origin === tenant.erpKey)
+  const signals = Object.fromEntries([...pipelineOrigins].filter(origin=>origin !== 'bling' || origin === tenant.erpKey)
     .flatMap(origin=>get('saude',origin).slice(0,1).map(row=>[origin,healthRecord(row)])));
   const latestByService = new Map();
   if (tenant.erpKey === 'bling') {
@@ -144,7 +144,7 @@ function summarize(raw, tenant) {
       }
     }
   }
-  const healthByService = tenant.erpKey === 'bling' ? nuvemGoHealthServices.map(([origin,service])=>{
+  const healthByService = tenant.erpKey === 'bling' ? servicosAcompanhados.map(([origin,service])=>{
     const key = JSON.stringify([origin,service]);
     const record = latestByService.get(key);
     latestByService.delete(key);
@@ -205,9 +205,8 @@ function el(tag,text,className) {
 }
 
 function pipeline(container,tenant,id,result,selected,onSelect) {
-  const go = id === 'nuvemgo';
   const data = result.data;
-  const live = result.mode === 'live';
+  const live = true; // demonstração: os sinais são fictícios e gerados na hora
   const lanes = [
     ['IO.ADS · Captação e mídia',[
       ['google_ads','Google Ads','Campanhas de busca e Shopping podem direcionar para a loja ou para o atendimento.'],
@@ -218,17 +217,15 @@ function pipeline(container,tenant,id,result,selected,onSelect) {
     ['Atendimento WhatsApp',[
       ['whatsapp','WhatsApp Business','Canal da empresa • ' + tenant.phone + '.'],
       ['chatwoot','Chatwoot','Recebe mensagens nesta caixa. Um atendente pode assumir a conversa.'],
-      ['agente_ia',go ? 'IO.AGT // Dandara' : 'IO.AGT // Duda','Qualifica o atendimento e transfere exceções para a equipe.']
+      ['agente_ia','IO.AGT // Atendente de IA','Qualifica o atendimento e transfere exceções para a equipe.']
     ]],
     ['IO.ORD · Fechamento e conversor de pedidos',[
       ['carrinho','Fechamento de carrinho','Consolida o pedido e verifica as condições comerciais.'],
-      [go ? 'm19' : 'pedidos_dibox',go ? 'Motor n8n · M19' : 'Motor n8n · DiBox',go
-        ? 'Usa a referência NG- e a reserva do estoque. A publicação depende do T01.'
-        : 'O fluxo da DiBox encaminha pedidos ao Olist e registra sinais de sincronização.'],
-      ['loja',go ? 'Nuvemshop' : 'Loja virtual',go ? 'O checkout direto também pode gerar um pedido para integração com o Bling.' : 'O canal de venda usa seu checkout e encaminha o pedido ao ERP.']
+      ['motor_pedidos','Motor de pedidos','Dá uma referência IO- a cada pedido e reserva os itens antes de criar a venda.'],
+      ['loja','Nuvemshop','O checkout da loja também gera pedidos para o ERP.']
     ]],
     ['IO.ERP · Sincronização do ERP',[
-      [tenant.erpKey,tenant.erp,go ? 'Registra o pedido, valida NG- quando a referência chega ao ERP e atualiza a posição de estoque.' : 'Registra os pedidos exclusivos da DiBox e fornece estoque e repasses.']
+      [tenant.erpKey,tenant.erp,'Registra o pedido, confere a referência IO- e atualiza a posição de estoque.']
     ]],
     ['IO.GOV · Governança, Telegram e telemetria ao vivo',[
       ['telegram','Aprovações Telegram','Decisões acima do limite seguem para aprovação humana. Recusas e bloqueios são registrados.'],
@@ -236,13 +233,11 @@ function pipeline(container,tenant,id,result,selected,onSelect) {
       ['painel','Painel Nuvem IO.','Os indicadores são consultados periodicamente pela função privada da empresa.']
     ]]
   ];
-  const known = go ? {agente_ia:'Desligada até T01',m19:'Rascunho até T01',loja:'Fechada até T01'} : {};
   const status = key => {
-    if (known[key]) return {label:known[key],state:'atencao'};
     if (live && ['painel','supabase'].includes(key) && data.readAt) return {label:'Ao vivo',state:'ok',at:data.readAt};
     const now = Date.now();
     const isFresh = signal => live && signal.at && Math.abs(now - Date.parse(signal.at)) <= ageLimit;
-    const services = go ? (data.healthByService ?? []).filter(row=>row.origin === key && row.state && isFresh(row)) : [];
+    const services = (data.healthByService ?? []).filter(row=>row.origin === key && row.state && isFresh(row));
     const signal = services.find(row=>row.state === 'erro')
       ?? services.find(row=>row.state === 'atencao') ?? data.signals[key];
     if (signal?.state) {
@@ -286,7 +281,7 @@ function pipeline(container,tenant,id,result,selected,onSelect) {
       const button = el('button',null,'flow-node');
       button.type = 'button';
       button.append(el('strong',name),badge(signal));
-      const brandKey = {google_ads:'googleads',meta_ads:'meta',ga4:'ga4',whatsapp:'whatsapp',chatwoot:'chatwoot',m19:'n8n',loja:'nuvemshop',bling:'bling',telegram:'telegram',supabase:'supabase'}[key];
+      const brandKey = {google_ads:'googleads',meta_ads:'meta',ga4:'ga4',whatsapp:'whatsapp',chatwoot:'chatwoot',motor_pedidos:'n8n',loja:'nuvemshop',bling:'bling',telegram:'telegram',supabase:'supabase'}[key];
       if (brandKey) button.firstElementChild.prepend(iconeMarca(brandKey));
       button.addEventListener('click',()=>{ onSelect(key); display(key); });
       nodes.set(key,{key,name,description,signal,button});
@@ -402,8 +397,8 @@ function chart(container,title,series,format,number,selection,onSelect) {
 
 return { pipeline, chart };
 })();
-const id = 'nuvemgo';
-const tenant = {name:'Nuvem Go.',erp:'Bling',erpKey:'bling',source:'demo',phone:'canal de demonstração',logo:'logo-nuvem-go.svg'};
+const id = 'exemplo';
+const tenant = {name:'Sua Empresa',erp:'Bling',erpKey:'bling',source:'demo',phone:'canal de demonstração',logo:'logo-sua-empresa.svg'};
 
 const divide = (count,total) => count == null || total == null || total <= 0 ? null : count / total;
 const byId = key => document.getElementById(key);
@@ -423,7 +418,7 @@ const states = {ok:'Operante',atencao:'Atenção',erro:'Falha informada',pausado
 const healthServiceLabels = {
   monitor_n8n:'Monitor n8n', alerta_n8n:'Alertas de falha',
   consulta_bling:'Consulta ao Bling', processamento_financeiro:'Processamento financeiro',
-  webhook_bling:'Webhook nativo do Bling', chatwoot_caixa_165178:'Recebimento no Chatwoot'
+  webhook_bling:'Webhook nativo do Bling', caixa_whatsapp:'Recebimento no Chatwoot'
 };
 const percent = new Intl.NumberFormat('pt-BR',{style:'percent',maximumFractionDigits:1});
 const pct = input=>input == null ? '—' : percent.format(input);
@@ -539,6 +534,12 @@ function render() {
     const status = button.querySelector('.menu-status');
     if (status) { const ligado = !!dashboard?.toggles[button.dataset.key]; status.textContent = ligado ? 'Ligado' : 'Desativado'; status.title = 'Módulo '+status.textContent.toLowerCase(); status.classList.toggle('on', ligado); }
   }
+  desenhar();
+}
+
+// Só o miolo do módulo: a atualização ao vivo redesenha isto sem mexer no título nem no menu.
+function desenhar() {
+  const section = sections.find(item=>item.key === current);
   content.replaceChildren();
   if (!dashboard) return;
   if (section.optional) {
@@ -610,9 +611,9 @@ function render() {
           value(row.sessions),value(row.leads),money(divide(row.spend,row.leads)),money(row.spend),value(row.sales),
           roas(divide(row.gross,row.spend))]));
       table('Meta Ads até a venda paga',['Pedido no ' + tenant.erp,'Campanha vinculada','Venda bruta'],
-        data.attribution.filter(row=>row.source === 'meta_ads').map(row=>[row.order,row.campaign,money(row.gross)]),
+        data.attribution.filter(row=>row.source === 'meta_ads').slice(0,8).map(row=>[row.order,row.campaign,money(row.gross)]),
         'Aguardando pedidos pagos com vínculo confirmado a uma campanha.');
-      if (data.attributionTotal > data.attribution.length) actionBox('Vendas rastreadas',data.attributionTotal + ' vendas com campanha no período. A tabela exibe as primeiras 50.');
+      if (data.attributionTotal > data.attribution.length) actionBox('Vendas rastreadas',data.attributionTotal + ' vendas com campanha no período. A tabela mostra as mais recentes.');
       break;
     }
     case 'marketplaces': {
@@ -659,7 +660,7 @@ function render() {
       if (data.stockTotal > data.stock.length) actionBox('Posições no período',data.stockTotal + ' posições. A tabela exibe as primeiras 100.');
       break;
     case 'saude':
-      if (id === 'nuvemgo' && data.healthByService?.length) {
+      if (data.healthByService?.length) {
         table('Sinais das integrações',['Integração','Serviço','Status','Último sinal','Evidência'],data.healthByService.map(row=>[
           sourceLabel(row.origin),Object.hasOwn(healthServiceLabels,row.service) ? healthServiceLabels[row.service] : row.service || '—',
           states[row.state] ?? 'Aguardando sinal',stamp(row.at),row.evidence || '—'
@@ -674,8 +675,8 @@ function render() {
       ]),'Sem sincronizações registradas no período.');
       if (tenant.erpKey === 'bling') {
         const counts = data.bling;
-        actionBox('Prefixo NG- no Bling',counts.valid || counts.invalid
-          ? counts.valid + ' pedidos confirmados com NG- • ' + counts.invalid + ' com divergência registrada.'
+        actionBox('Referência IO- no Bling',counts.valid || counts.invalid
+          ? counts.valid + ' pedidos confirmados com a referência IO- • ' + counts.invalid + ' com divergência registrada.'
           : 'Aguardando confirmação de pedido com a referência no Bling.');
       }
       break;
@@ -683,9 +684,9 @@ function render() {
 }
 
 function sourceLabel(origin) {
-  return {n8n:'n8n',whatsapp:'WhatsApp',chatwoot:'Chatwoot',agente_ia:id === 'nuvemgo' ? 'Dandara' : 'Duda',
-    telegram:'Telegram',supabase:'Supabase',m19:'M19',loja:'Loja virtual',carrinho:'Carrinho',leads:'Leads',
-    bling:'Bling',olist:'Olist',pedidos_dibox:'Pedidos DiBox',...trafficSources}[origin] ?? origin;
+  return {n8n:'n8n',whatsapp:'WhatsApp',chatwoot:'Chatwoot',agente_ia:'Atendente de IA',
+    telegram:'Telegram',supabase:'Supabase',motor_pedidos:'Motor de pedidos',loja:'Loja virtual',carrinho:'Carrinho',leads:'Leads',
+    bling:'Bling',...trafficSources}[origin] ?? origin;
 }
 
 for (const section of sections) {
