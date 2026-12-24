@@ -12,10 +12,10 @@ const equipe = [
     ],
     conversa:[
       ['eu','Diretor, mudou alguma coisa nas lojas?'],
-      ['ele','Tudo em ordem! Às 19h16 a ronda confirmou 1.234 ofertas ativas nas 4 vitrines. Nenhuma entrou ou saiu.'],
-      ['fonte','Quadro da operação · 20/12 · 19h16']
+      ['ele','Tudo em ordem! A ronda da tarde confirmou 480 ofertas ativas nas 5 vitrines. Nenhuma entrou ou saiu.'],
+      ['fonte','Exemplo com dados fictícios']
     ],
-    zap:{titulo:'· Diretor de IA', avatar:'assets/equipe/dio-sorriso.jpg', rotulo:'Conversa ilustrativa · dados da ronda de 20/12', quem:'Dono da loja', quemEn:'Store owner', pt:'Diretor, como foi a semana? Me manda o relatório?', en:'DIO., introduce yourself to Meta!'},
+    zap:{titulo:'· Diretor de IA', avatar:'assets/equipe/dio-sorriso.jpg', rotulo:'Conversa ilustrativa · dados fictícios', quem:'Dono da loja', quemEn:'Store owner', pt:'Diretor, como foi a semana? Me manda o relatório?', en:'DIO., introduce yourself to Meta!'},
     expressoes:[['analisando','Analisando números'],['sorriso','Sorriso padrão'],['pensativo','Pensativo'],['comemorando','Comemorando'],['piscadinha','Piscadinha']],
     pasta:'dio', vozes:{pt:'assets/vozes/dio-pt.mp3?v=2', en:'assets/vozes/dio-en.mp3?v=2'}, videos:{pt:'assets/videos/dio-pt.mp4?v=2', en:'assets/videos/dio-en.mp4?v=2'}
   },

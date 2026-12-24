@@ -359,3 +359,12 @@ small{font-size:12px}
 @media(hover:hover){body:not(:has(#io-foco.on.mao)) :is(.metric,.panel:not(.engenharia):not(.flow-map),.module,.persona):hover{border-color:#fa8534}}
 #io-foco.passeando.mao{transition:left .22s ease-out,top .22s ease-out,width .22s,height .22s,opacity .15s}
 @media(prefers-reduced-motion:reduce){#io-foco.passeando.mao{transition:none}}
+
+/* número que acabou de mudar na demonstração ao vivo */
+@keyframes mudou{0%{color:#ff9a4d}100%{color:inherit}}
+.mudou{animation:mudou 1.8s ease-out}
+@media(prefers-reduced-motion:reduce){.mudou{animation:none}}
+/* valor grande cabe numa linha só dentro do cartão */
+#content .metric{container-type:inline-size}
+#content .metric strong{white-space:nowrap;font-size:min(var(--valor,30px),13.4cqi)}
+@media(max-width:740px){#content .metric{--valor:22px}}

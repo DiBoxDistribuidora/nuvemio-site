@@ -25,15 +25,15 @@ function faixaMarcas(items) {
 }
 const marcasDoFluxo={
   entrada:[['whatsapp','Canal do comprador'],['chatwoot','Evento da conversa'],['supabase','Registro do atendimento']],
-  pedido:[['supabase','Reserva do carrinho'],['nuvemshop','Catálogo e criação do pedido'],['bling','Referência no ERP do teste']],
-  financeiro:[['bling','Origem financeira'],['nuvemshop','Conferência do pagamento'],['supabase','Fila e registro financeiro']],
-  conciliar:[['bling','Consulta de alterações'],['supabase','Fila privada']]
+  pedido:[['supabase','Reserva do carrinho'],['nuvemshop','Catálogo e criação do pedido'],['bling','Pedido registrado no ERP']],
+  financeiro:[['bling','Origem financeira'],['nuvemshop','Conferência do pagamento'],['supabase','Registro financeiro']],
+  conciliar:[['bling','Consulta de alterações'],['supabase','Registro da conferência']]
 };
 const roteirosTecnicos = {
-  entrada:['IO.AGT // Dandara','Entrada do WhatsApp','O export de entrada termina a trilha T02 na conferência da cotação e do saldo. O acionamento histórico do M19 pertence à janela controlada do teste.'],
-  pedido:['IO.ORD','Reserva e criação','M19 em rascunho após o teste. A referência NG-T02B8C1ECF91269 acompanhou o pedido #101 até a venda nº 2 no Bling.'],
-  financeiro:['IO.ERP','Ingestão financeira','A assinatura foi ensaiada com uma sonda. O registro cancelado do #101 foi conferido no financeiro. A entrega nativa do webhook do Bling ainda carecia de confirmação.'],
-  conciliar:['IO.GOV','Conciliação complementar','A consulta periódica ao Bling recupera IDs alterados e os devolve à fila privada. Na conferência histórica, o #101 permaneceu com uma única linha.']
+  entrada:['IO.AGT','Entrada do WhatsApp','A atendente de IA responde na hora e chama a equipe quando o assunto pede uma pessoa.'],
+  pedido:['IO.ORD','Reserva e criação','Cada pedido recebe uma referência IO- que acompanha a venda da conversa até o ERP.'],
+  financeiro:['IO.ERP','Entrada no financeiro','Só o pagamento confirmado conta como receita. O restante fica visível como pendente.'],
+  conciliar:['IO.GOV','Conferência automática','A conferência periódica compara o ERP com a Central e corrige o que mudou, sem repetir pedidos.']
 };
 const tiposNo = {if:'Decisão',code:'Transformação',postgres:'PostgreSQL',httpRequest:'Requisição HTTP',webhook:'Webhook',respondToWebhook:'Resposta HTTP',scheduleTrigger:'Agendamento',manualTrigger:'Início manual',executeWorkflowTrigger:'Subworkflow',crypto:'Assinatura'};
 function mostrarBastidores(container) {
@@ -41,8 +41,8 @@ function mostrarBastidores(container) {
   container.append(area);
   const mapa = mapasN8n[mapaAtual];
   const [agente,assunto,evidencia] = roteirosTecnicos[mapaAtual];
-  byId('subtitle').textContent = 'Explore os nós e as conexões dos fluxos exportados da Nuvem Go.';
-  const familia = element('p','IO.ADS · Captação e mídia  →  IO.AGT // Dandara · Atendimento  →  IO.ORD · Pedidos  →  IO.ERP · Bling  →  IO.GOV · Governança','familia');
+  byId('subtitle').textContent = 'Explore os nós e as conexões de fluxos de exemplo, no padrão da Nuvem IO.';
+  const familia = element('p','IO.ADS · Captação e mídia  →  IO.AGT · Atendimento  →  IO.ORD · Pedidos  →  IO.ERP · Bling  →  IO.GOV · Governança','familia');
   const tabs = element('div',null,'abas-fluxo');
   for(const [key,[sigla,nome]] of Object.entries(roteirosTecnicos)){
     const button = element('button',sigla+' · '+nome,'button');
@@ -88,11 +88,11 @@ function mostrarBastidores(container) {
   });
   viewport.append(board);area.append(detail,viewport,element('p',evidencia,'nota-tecnica'));
   area.append(element('h2','Canais e infraestrutura da operação'),
-    faixaMarcas([['framer','Vitrine da Nuvem Go.'],['nuvemshop','Catálogo e checkout'],['railway','Hospedagem do painel']]),
+    faixaMarcas([['framer','Vitrine da loja'],['nuvemshop','Catálogo e checkout'],['railway','Hospedagem do painel']]),
     element('h3','Aquisição e governança na jornada'),
-    faixaMarcas([['googleads','Pesquisa paga na demo'],['meta','Instagram e Facebook na demo'],['ga4','Medição do site'],['telegram','Aprovações previstas no fluxo']]),
-    element('h3','Marketplaces previstos no hub'),
-    faixaMarcas([['mercadolivre','Canal previsto'],['shopee','Canal previsto'],['amazon','Canal previsto'],['tiktok','Canal previsto']]));
-  area.append(element('small','Leitura dos exports · IO.ADS aparece no contexto da jornada. Os quatro mapas exibidos cobrem atendimento, pedidos, financeiro e governança.'));
+    faixaMarcas([['googleads','Pesquisa paga'],['meta','Instagram e Facebook'],['ga4','Medição do site'],['telegram','Aprovações do dono']]),
+    element('h3','Marketplaces do hub'),
+    faixaMarcas([['mercadolivre','Canal de venda'],['shopee','Canal de venda'],['amazon','Canal de venda'],['tiktok','Canal de venda']]));
+  area.append(element('small','Fluxos ilustrativos, criados para esta demonstração. Os quatro mapas cobrem atendimento, pedidos, financeiro e governança.'));
   select(0);
 }
