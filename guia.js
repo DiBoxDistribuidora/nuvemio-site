@@ -50,7 +50,7 @@ function atualizarAoVivo() {
 }
 setInterval(atualizarAoVivo,8000);
 const lessons = [
-  ['executiva','Como ler o painel','Comece pelo período: altere as datas e clique em Aplicar. Depois me acompanhe pelos cartões: faturamento, pedidos, leads, investimento, retorno, ticket médio e repasse. Imagine a sua empresa aqui: os números são fictícios e mudam ao vivo.'],
+  ['executiva','Como ler o painel','Essa é a sua empresa em uma única tela! Seja bem-vindo à Nuvem IO. - Inteligência Operacional. Comece pelo período: altere as datas e clique em Aplicar. Depois me acompanhe pelos cartões: faturamento, pedidos, leads, investimento, retorno, ticket médio e repasse. Os números são fictícios e mudam ao vivo.'],
   ['executiva','Receita, retorno e tendência','Leia o faturamento junto com o investimento. O ROAS relaciona receita atribuída e gasto de mídia. Explore o gráfico e confira no fim da tela quando cada fonte informou dados.'],
   ['equipe','Conheça a equipe de IA','Agora conheça quem trabalha na operação. Cada canal tem um personagem com ficha oficial, o mesmo em todo lugar. Começo pelo DIO., o diretor de IA: ele fala com o dono pelo WhatsApp e só age com o seu “ok”.'],
   ['equipe','IO. · prazer, sou eu!','Essa sou eu, a IO.! Moro no painel, explico cada tela e aviso quando algo pede atenção. Repare na minha estrela: ela só pulsa quando há um alerta de verdade.'],
