@@ -43,8 +43,8 @@ const equipe = [
       ['Coexistência','O número continua no WhatsApp do celular da empresa.']
     ],
     personas:[
-      ['Dandara','Nuvem Go., atacado digital B2B','Cliente nº 1 · em operação','assets/equipe/dandara-sorrindo.jpg'],
-      ['Duda','DiBox Distribuidora, atacado B2B','Cliente nº 2 · piloto','assets/equipe/duda-sorrindo.jpg']
+      ['Dandara','Nuvem Go., atacado digital B2B','Cliente nº 1','assets/equipe/dandara-sorrindo.jpg'],
+      ['Duda','DiBox Distribuidora, atacado B2B','Cliente nº 2','assets/equipe/duda-sorrindo.jpg']
     ],
     zap:{titulo:'· Nuvem Go.', avatar:'assets/equipe/dandara-sorrindo.jpg', rotulo:'Conversa ilustrativa', quem:'Cliente', quemEn:'Customer', pt:'Oi! Quero comprar no atacado, pode me ajudar?', en:'Dandara, say hi to Meta!'},
     expressoes:[['neutra','Neutra'],['sorrindo','Sorrindo'],['explicando','Explicando'],['surpresa','Surpresa positiva'],['piscando','Piscando'],['apontando','Apontando']],
