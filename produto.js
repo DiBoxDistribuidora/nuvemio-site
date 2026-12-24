@@ -398,7 +398,7 @@ function chart(container,title,series,format,number,selection,onSelect) {
 return { pipeline, chart };
 })();
 const id = 'exemplo';
-const tenant = {name:'Empresa Modelo',erp:'Bling',erpKey:'bling',source:'demo',phone:'canal de demonstração',logo:'logo-empresa-modelo.svg'};
+const tenant = {name:'Sua Empresa',erp:'Bling',erpKey:'bling',source:'demo',phone:'canal de demonstração',logo:'logo-sua-empresa.svg'};
 
 const divide = (count,total) => count == null || total == null || total <= 0 ? null : count / total;
 const byId = key => document.getElementById(key);
